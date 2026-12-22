@@ -366,8 +366,8 @@
   .private-item p{margin:0;font-size:14.5px;color:#b9a8c9}
   .private-item .p-tag{margin-left:auto;font-size:13.5px;color:#b9a8c9;white-space:nowrap}
   @media (max-width:560px){.private-item .p-tag{display:none}}
-</style>
-</head>
+.retro-strip{display:flex;gap:10px;align-items:stretch;margin:10px 0;flex-wrap:wrap}.odo{background:#111;border:2px ridge #888;color:#9f9;padding:8px 10px;font:700 12px monospace;text-align:center;letter-spacing:2px}.odo b{display:inline-block;background:#000;border:1px inset #555;color:#7cfc00;padding:2px 3px;margin:3px 1px;font-size:18px}.ad{flex:1;min-width:260px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ff0 0 16px,#f0f 16px 32px);color:#000;font:900 19px Arial,sans-serif;text-decoration:none;border:3px outset #fff;padding:10px;text-align:center}.ad small{display:block;font-size:11px;letter-spacing:2px;margin-top:3px}.ad>span{background:#fff;padding:5px 12px;animation:adblink 1s steps(2) infinite}@keyframes adblink{50%{background:#0ff}}.ad-box{flex:none;margin-top:14px;min-width:0}.catday{margin-top:14px;background:#fff8dc;border:3px ridge #d4a017;padding:10px;text-align:center;color:#333}.catday h2{margin:0 0 8px;font-size:20px}.catday img{width:100%;height:220px;object-fit:cover;border:2px inset #999;display:block}.catday p{margin:8px 0;font-weight:700}.catday button{font:700 13px Arial;padding:6px 14px;border:2px outset #ddd;background:#ffe4f1;cursor:pointer}.webring{margin:18px 0 4px;text-align:center;background:#e8e8ff;border:3px ridge #66c;padding:12px;color:#223;font:700 14px Arial,sans-serif}.webring a{margin:0 8px}.webring small{display:block;margin-top:6px;font-weight:400}.cat-rain{position:fixed;top:-130px;z-index:9999;pointer-events:none;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.4);animation-name:catfall;animation-timing-function:linear;animation-fill-mode:forwards}@keyframes catfall{to{transform:translateY(118vh) rotate(540deg)}}@media(prefers-reduced-motion:reduce){.ad>span{animation:none}.cat-rain{display:none}} </style>
+</style></head>
 <body>
 <div class="page" id="top">
 
@@ -400,7 +400,7 @@
     <span class="as-btn">Open App Store mode <span aria-hidden="true">»</span></span>
   </a>
 
-  <main class="portal">
+  <div class="retro-strip"><div class="odo" aria-label="Fake visitor counter">VISITORS<br><span id="odoDigits"></span><br><small>since 2003 (not really)</small></div><a class="ad" href="https://tampabluemoonstudios.com/" target="_blank" rel="noopener"><span>★ YOUR AD HERE ★<small>BLUE MOON PHOTOBOOTH · WEDDINGS! BIRTHDAYS! PROPS!</small></span></a></div><main class="portal">
 
     <section class="panel cats" aria-label="Game categories">
       <div class="cat-row">
@@ -532,7 +532,7 @@
         <span class="side-title ">COZY TV</span>
         <span class="sr-only">Cozy TV <em>118 trivia questions</em></span>
       </a>
-    </aside>
+    <section class="catday"><h2>🐱 Cat of the Day</h2><img id="catDayImg" alt="Cat of the day"><p id="catDayName"></p><button type="button" id="catShuffle">Shuffle cat</button></section><a class="ad ad-box" href="https://tampabluemoonstudios.com/" target="_blank" rel="noopener"><span>📸 PHOTOBOOTH!<small>CLICK HERE!!1!</small></span></a></aside>
 
     <div class="panels">
       <section class="panel box" id="about">
@@ -570,7 +570,7 @@
     </div>
   </main>
 
-  <footer>
+  <nav class="webring" aria-label="TechnoBoyWonder webring">🌐 TECHNOBOYWONDER WEBRING 🌐<br><a id="ringPrev" href="#" target="_blank" rel="noopener">« Prev</a>·<a id="ringRandom" href="#" target="_blank" rel="noopener">Random</a>·<a id="ringNext" href="#" target="_blank" rel="noopener">Next »</a><small id="ringNow"></small></nav><footer>
     <nav class="f-links" aria-label="Footer">
       <a href="#top">Homepage</a><a href="#about">Community</a><a href="#descriptions">Forum</a>
       <button type="button" data-open-vault>Sign in</button>
@@ -1067,5 +1067,5 @@
   });
 })();
 </script>
-</body>
+<script>(function(){var cats=[{src:'cats/59228FA5-E266-4876-B9E1-0039428108E1-photo-52A517F1-77FA-4E86-98EB-53FA17B4E556.jpg',name:'Grey Cat'},{src:'cats/3A727C38-F7D1-41C8-8A71-868CAD75217D-photo-C20EC795-10AB-4C07-9A8E-EA221FAAC39C.jpg',name:'Orange Cat'},{src:'cats/D09D40EB-E2CC-45C1-AA22-96EB64AFA0E8-photo-DA48BD3E-DF67-4042-896C-C74AA8157EA0.jpg',name:'Tabby Cat'},{src:'cats/BD2FE05C-AE6B-42AB-84DD-40D679BC21FD-photo-E2A9AC5A-FE16-452D-A459-C8BD4DD9BB2C.jpg',name:'Grey Cat II'}];var odo=document.getElementById('odoDigits');var visits=1337042;try{visits=parseInt(localStorage.getItem('tbwVisitors')||visits,10)||visits;}catch(e){}visits+=Math.floor(Math.random()*7)+1;function renderOdo(){odo.innerHTML=String(visits).padStart(7,'0').split('').map(function(d){return '<b>'+d+'</b>';}).join('');try{localStorage.setItem('tbwVisitors',visits);}catch(e){}}renderOdo();setInterval(function(){visits+=Math.floor(Math.random()*3)+1;renderOdo();},2600);var catImg=document.getElementById('catDayImg'),catName=document.getElementById('catDayName'),catIdx=-1;function shuffleCat(){var next;do{next=Math.floor(Math.random()*cats.length);}while(next===catIdx&&cats.length>1);catIdx=next;catImg.src=cats[catIdx].src;catImg.alt=cats[catIdx].name+', cat of the day';catName.textContent=cats[catIdx].name;}shuffleCat();document.getElementById('catShuffle').addEventListener('click',shuffleCat);var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile[href]'));var ringIdx=Math.floor(Math.random()*tiles.length);function tileName(t){var el=t.querySelector('.t-title');return el?el.textContent.trim():'Tile';}function updateRing(){var n=tiles.length;document.getElementById('ringPrev').href=tiles[(ringIdx-1+n)%n].href;document.getElementById('ringNext').href=tiles[(ringIdx+1)%n].href;document.getElementById('ringRandom').href=tiles[Math.floor(Math.random()*n)].href;document.getElementById('ringNow').textContent='Now visiting: '+tileName(tiles[ringIdx])+' ('+(ringIdx+1)+' of '+n+')';}if(tiles.length){updateRing();document.getElementById('ringPrev').addEventListener('click',function(){ringIdx=(ringIdx-1+tiles.length)%tiles.length;setTimeout(updateRing,50);});document.getElementById('ringNext').addEventListener('click',function(){ringIdx=(ringIdx+1)%tiles.length;setTimeout(updateRing,50);});document.getElementById('ringRandom').addEventListener('click',function(){setTimeout(updateRing,50);});}function catRain(){for(var i=0;i<36;i++){var img=document.createElement('img');var size=48+Math.random()*64;img.src=cats[Math.floor(Math.random()*cats.length)].src;img.alt='';img.className='cat-rain';img.style.left=(Math.random()*96)+'vw';img.style.width=size+'px';img.style.height=size+'px';img.style.animationDuration=(3+Math.random()*3)+'s';img.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(img);(function(el){setTimeout(function(){el.remove();},8000);})(img);}}var konami=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],kIdx=0;document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select'))return;var key=e.key.length===1?e.key.toLowerCase():e.key;if(key===konami[kIdx]){kIdx++;if(kIdx===konami.length){kIdx=0;catRain();}}else{kIdx=key===konami[0]?1:0;}});})();</script></body>
 </html>
