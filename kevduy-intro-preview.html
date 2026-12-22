@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>kevduy.com</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Roboto, "Segoe UI", Arial, Helvetica, sans-serif;
+    background: #fff; color: #202124;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font: inherit; cursor: pointer; background: none; border: 0; min-height: 36px; }
+  .stage { display: none; min-height: 100dvh; }
+  .stage.active { display: block; }
+  /* Hidden field: tapping anywhere focuses it so the phone keyboard pops.
+     Not display:none (iOS won't open the keyboard for that), font-size 16px
+     so iOS doesn't zoom. It stores nothing and submits nowhere. */
+  #kbd {
+    position: fixed; left: 50%; top: 8px; width: 2px; height: 2px;
+    border: 0; outline: 0; padding: 0;
+    font-size: 16px; color: transparent; background: transparent;
+    caret-color: transparent;
+  }
+
+  /* ---------- 1 · Chrome: Your connection is not private ---------- */
+  #s-chrome { background: #fff; }
+  .chrome-wrap {
+    max-width: 600px; margin: 0 auto; padding: 12vh 24px 48px;
+  }
+  .chrome-icon { width: 72px; height: 72px; margin-bottom: 28px; }
+  .chrome-wrap h1 {
+    font-size: 26px; font-weight: 400; line-height: 1.3; color: #202124;
+    margin-bottom: 16px;
+  }
+  .chrome-wrap p { font-size: 15px; line-height: 1.55; color: #5f6368; }
+  .chrome-wrap p strong { color: #202124; font-weight: 500; }
+  .chrome-wrap a { color: #1a73e8; text-decoration: none; }
+  .chrome-code {
+    margin-top: 18px; font-size: 13px; color: #5f6368; letter-spacing: .2px;
+  }
+  .chrome-actions {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 64px; gap: 16px;
+  }
+  .btn-advanced { color: #1a73e8; font-size: 14px; font-weight: 500; padding: 8px 4px; }
+  .btn-back {
+    background: #1a73e8; color: #fff; font-size: 14px; font-weight: 500;
+    padding: 10px 24px; border-radius: 999px;
+  }
+  .btn-back:active { background: #1765cc; }
+
+  /* ---------- 2 · 404 ---------- */
+  #s-404 { background: #fff; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
+  .nf-wrap { max-width: 640px; margin: 0 auto; padding: 16vh 24px 48px; text-align: center; }
+  .nf-num {
+    font-size: clamp(110px, 26vw, 180px); font-weight: 200; line-height: 1;
+    color: #111; letter-spacing: -4px;
+  }
+  .nf-wrap h1 { font-size: 24px; font-weight: 600; color: #111; margin: 18px 0 12px; }
+  .nf-wrap p { font-size: 15px; line-height: 1.55; color: #555; }
+  .nf-rule { border: 0; border-top: 1px solid #ddd; margin: 36px 0 14px; }
+  .nf-server { font-size: 13px; font-style: italic; color: #888; }
+
+  /* ---------- 3 · Microsoft sign-in ---------- */
+  #s-ms { background: #f2f2f2; font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, Arial, sans-serif; }
+  .ms-main {
+    min-height: 100dvh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px 16px 64px;
+  }
+  .ms-card {
+    width: 440px; max-width: 100%; background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 44px;
+  }
+  .ms-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .ms-squares { display: grid; grid-template-columns: 11px 11px; gap: 2px; }
+  .ms-squares i { width: 11px; height: 11px; display: block; }
+  .ms-squares i:nth-child(1) { background: #f25022; }
+  .ms-squares i:nth-child(2) { background: #7fba00; }
+  .ms-squares i:nth-child(3) { background: #00a4ef; }
+  .ms-squares i:nth-child(4) { background: #ffb900; }
+  .ms-logo span { font-size: 17px; font-weight: 600; color: #737373; letter-spacing: .2px; }
+  .ms-card h1 { font-size: 24px; font-weight: 600; color: #1b1b1b; margin-bottom: 16px; }
+  .ms-field {
+    width: 100%; border: 0; border-bottom: 1px solid #666; border-radius: 0;
+    padding: 6px 0 8px; font-size: 15px; font-family: inherit; color: #1b1b1b;
+    outline: 0; background: transparent; min-height: 36px;
+  }
+  .ms-field::placeholder { color: #666; }
+  .ms-links { margin-top: 16px; font-size: 13px; color: #1b1b1b; line-height: 1.9; }
+  .ms-links a { color: #0067b8; text-decoration: none; }
+  .ms-next-row { display: flex; justify-content: flex-end; margin-top: 28px; }
+  .btn-next {
+    background: #0067b8; color: #fff; font-size: 15px; font-weight: 600;
+    min-width: 108px; padding: 6px 12px; min-height: 36px;
+  }
+  .btn-next:active { background: #005da6; }
+  .ms-options {
+    width: 440px; max-width: 100%; background: #fff; margin-top: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 14px 44px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 15px; color: #1b1b1b; text-align: left;
+  }
+  .ms-footer {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; justify-content: flex-end; gap: 24px;
+    padding: 12px 24px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    font-size: 12px; color: #1b1b1b;
+  }
+  .ms-footer a { color: inherit; text-decoration: none; padding: 4px 0; }
+
+  /* ---------- Hub placeholder ---------- */
+  #s-hub { background: #0a0a0c; color: #f5f5f7; }
+  .hub-wrap {
+    min-height: 100dvh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 32px 24px calc(32px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .hub-k {
+    font-family: Georgia, "Times New Roman", serif; font-size: 120px; line-height: 1;
+    color: #d4af37; text-shadow: 0 0 44px rgba(212,175,55,.35);
+  }
+  .hub-wrap h1 { font-size: 22px; font-weight: 600; margin: 20px 0 8px; letter-spacing: .2px; }
+  .hub-wrap p { font-size: 15px; color: #a1a1aa; line-height: 1.55; max-width: 340px; }
+  .btn-restart {
+    margin-top: 28px; border: 1px solid #3f3f46; color: #f5f5f7;
+    padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  }
+  .btn-restart:active { background: #18181b; }
+
+  @media (max-width: 600px) {
+    .chrome-wrap { padding-top: 9vh; }
+    .chrome-icon { width: 60px; height: 60px; margin-bottom: 22px; }
+    .chrome-wrap h1 { font-size: 23px; }
+    .chrome-actions { margin-top: 52px; }
+    .nf-wrap { padding-top: 13vh; }
+    #s-ms { background: #fff; }
+    .ms-main { justify-content: flex-start; padding: 10vh 0 64px; }
+    .ms-card { box-shadow: none; padding: 24px; }
+    .ms-options { box-shadow: none; border: 1px solid #e0e0e0; margin: 16px 24px 0; width: auto; align-self: stretch; padding: 14px 18px; }
+    .ms-footer { position: static; align-self: stretch; justify-content: flex-start; padding: 20px 24px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  }
+</style>
+</head>
+<body data-stage="0">
+
+<!-- 1 · Chrome interstitial -->
+<section class="stage active" id="s-chrome" aria-label="Your connection is not private">
+  <div class="chrome-wrap">
+    <svg class="chrome-icon" viewBox="0 0 72 72" aria-hidden="true">
+      <path d="M36 6 L68 62 a4 4 0 0 1 -3.5 6 H7.5 A4 4 0 0 1 4 62 Z" fill="none" stroke="#d93025" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="33.4" y="27" width="5.2" height="20" rx="2.6" fill="#d93025"/>
+      <circle cx="36" cy="55" r="3.1" fill="#d93025"/>
+    </svg>
+    <h1>Your connection is not private</h1>
+    <p>Attackers might be trying to steal your information from <strong>kevduy.com</strong> (for example, passwords, messages, or credit cards). <a href="#" data-inert>Learn more about this warning</a></p>
+    <div class="chrome-code">NET::ERR_CERT_AUTHORITY_INVALID</div>
+    <div class="chrome-actions">
+      <button type="button" class="btn-advanced" data-inert>Advanced</button>
+      <button type="button" class="btn-back" data-inert>Back to safety</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · 404 -->
+<section class="stage" id="s-404" aria-label="404 Not Found" hidden>
+  <div class="nf-wrap">
+    <div class="nf-num">404</div>
+    <h1>Not Found</h1>
+    <p>The requested URL was not found on this server.</p>
+    <hr class="nf-rule" />
+    <div class="nf-server">Apache/2.4 Server at kevduy.com Port 443</div>
+  </div>
+</section>
+
+<!-- 3 · Microsoft sign-in (visual only: the field is read-only, nothing is entered, sent, or stored) -->
+<section class="stage" id="s-ms" aria-label="Sign in" hidden>
+  <div class="ms-main">
+    <div class="ms-card">
+      <div class="ms-logo" aria-hidden="true">
+        <span class="ms-squares"><i></i><i></i><i></i><i></i></span>
+        <span>Microsoft</span>
+      </div>
+      <h1>Sign in</h1>
+      <input class="ms-field" type="text" placeholder="Email, phone, or Skype" readonly tabindex="-1" aria-hidden="true" />
+      <div class="ms-links">
+        <div>No account? <a href="#" data-inert>Create one!</a></div>
+        <div><a href="#" data-inert>Can&rsquo;t access your account?</a></div>
+      </div>
+      <div class="ms-next-row">
+        <button type="button" class="btn-next" data-inert>Next</button>
+      </div>
+    </div>
+    <button type="button" class="ms-options" data-inert>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="1.6" aria-hidden="true">
+        <circle cx="8" cy="15" r="4.5"/>
+        <path d="M11.2 11.8 L20 3 M16.5 6.5 L19.5 9.5 M13.8 9.2 L16 11.4"/>
+      </svg>
+      Sign-in options
+    </button>
+    <div class="ms-footer">
+      <a href="#" data-inert>Terms of use</a>
+      <a href="#" data-inert>Privacy &amp; cookies</a>
+      <a href="#" data-inert aria-label="More">&hellip;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Hub placeholder -->
+<section class="stage" id="s-hub" aria-label="kevduy.com hub" hidden>
+  <div class="hub-wrap">
+    <div class="hub-k" aria-hidden="true">K</div>
+    <h1>kevduy.com hub</h1>
+    <p>Preview only. All three intro screens passed, this is where the real hub loads.</p>
+    <button type="button" class="btn-restart" id="restart">Restart intro</button>
+  </div>
+</section>
+
+<input id="kbd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off"
+       spellcheck="false" enterkeyhint="go" aria-label="Type K D D to continue" />
+
+<script>
+(function () {
+  var SEQUENCE = "kdd";
+  var stage = 0;      // 0 chrome, 1 404, 2 microsoft, 3 hub
+  var progress = 0;   // letters of KDD matched on the current screen
+  var stages = ["s-chrome", "s-404", "s-ms", "s-hub"];
+  var kbd = document.getElementById("kbd");
+
+  function show(next) {
+    stage = next;
+    progress = 0;
+    stages.forEach(function (id, i) {
+      var el = document.getElementById(id);
+      var on = i === stage;
+      el.classList.toggle("active", on);
+      el.hidden = !on;
+    });
+    document.body.setAttribute("data-stage", String(stage));
+    window.scrollTo(0, 0);
+    if (stage < 3) focusKbd();
+    else kbd.blur();
+  }
+
+  function feed(rawKey) {
+    if (stage >= 3) return;
+    var key = String(rawKey || "").toLowerCase();
+    if (key.length !== 1) { progress = 0; return; }
+    if (key === SEQUENCE.charAt(progress)) {
+      progress += 1;
+      if (progress === SEQUENCE.length) show(stage + 1);
+    } else {
+      // Wrong key resets the sequence. A fresh K still counts as the
+      // first letter, so K-K-D-D gets through.
+      progress = key === SEQUENCE.charAt(0) ? 1 : 0;
+    }
+  }
+
+  function focusKbd() {
+    // Must run inside the tap/click gesture for iOS to pop the keyboard.
+    try { kbd.focus({ preventScroll: true }); } catch (e) { kbd.focus(); }
+  }
+
+  // Physical keyboard. preventDefault stops the letter also landing in the
+  // hidden field and being counted twice via the input event.
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Shift" || e.key === "CapsLock") return;
+    if (e.key && e.key.length === 1) {
+      e.preventDefault();
+      feed(e.key);
+    } else if (e.key !== "Unidentified") {
+      feed(""); // Enter, Backspace, arrows etc. reset like any wrong key
+    }
+    // "Unidentified" (Android virtual keyboards) falls through to input.
+  });
+
+  // Phone virtual keyboard: letters arrive as input events.
+  kbd.addEventListener("input", function () {
+    var value = kbd.value;
+    kbd.value = "";
+    if (value) feed(value.charAt(value.length - 1));
+  });
+
+  // Tap anywhere on an intro screen pops the keyboard. Buttons and links
+  // on the fake screens are inert: K-D-D is the only way through.
+  document.addEventListener("pointerdown", function (e) {
+    if (stage >= 3) return;
+    if (e.target.closest && e.target.closest("#restart")) return;
+    focusKbd();
+  });
+  document.addEventListener("click", function (e) {
+    var inert = e.target.closest && e.target.closest("[data-inert]");
+    if (inert) { e.preventDefault(); if (stage < 3) focusKbd(); }
+  });
+
+  document.getElementById("restart").addEventListener("click", function () {
+    show(0);
+  });
+
+  // Test hook for the preview: lets a probe verify reset-on-wrong-key
+  // without reaching into the closure. Harmless in production.
+  window.__kdd = {
+    feed: feed,
+    state: function () { return { stage: stage, progress: progress }; }
+  };
+})();
+</script>
+</body>
+</html>
