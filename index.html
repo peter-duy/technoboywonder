@@ -228,7 +228,7 @@
 (function () {
   var SEQUENCE = "kdd";
   var stage = 0;      // 0 chrome, 1 404, 2 microsoft, 3 hub
-  var progress = 0;   // letters of KDD matched on the current screen
+  var progress = 0;   // 1 once this screen's key is matched; wrong key resets to 0
   var stages = ["s-chrome", "s-404", "s-ms", "s-hub"];
   var kbd = document.getElementById("kbd");
 
@@ -251,13 +251,13 @@
     if (stage >= 3) return;
     var key = String(rawKey || "").toLowerCase();
     if (key.length !== 1) { progress = 0; return; }
-    if (key === SEQUENCE.charAt(progress)) {
-      progress += 1;
-      if (progress === SEQUENCE.length) show(stage + 1);
+    if (key === SEQUENCE.charAt(stage)) { // one key per screen: K, D, D
+      progress = 1;
+      show(stage + 1);
     } else {
-      // Wrong key resets the sequence. A fresh K still counts as the
-      // first letter, so K-K-D-D gets through.
-      progress = key === SEQUENCE.charAt(0) ? 1 : 0;
+      // Wrong key resets this screen; press its key (K, then D, then D).
+      // Case-insensitive.
+      progress = 0; // wrong key resets this screen
     }
   }
 
