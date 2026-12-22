@@ -233,7 +233,7 @@
   var kbd = document.getElementById("kbd");
 
   function show(next) {
-    stage = next;
+    if (next >= 3) { window.location.href = "hub.html"; return; } stage = next;
     progress = 0;
     stages.forEach(function (id, i) {
       var el = document.getElementById(id);
