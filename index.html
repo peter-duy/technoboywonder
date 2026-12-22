@@ -247,7 +247,7 @@
     else kbd.blur();
   }
 
-  function feed(rawKey) {
+  var lastChar = "", lastTime = 0; function feedOnce(rawKey, source) { var k = String(rawKey || "").toLowerCase(); if (k.length !== 1) return; var now = Date.now(); if (source === "keyup") { if (k === lastChar && now - lastTime < 2000) { lastChar = ""; return; } feed(k); return; } if (k === lastChar && now - lastTime < 60) return; lastChar = k; lastTime = now; feed(k); } function feed(rawKey) {
     if (stage >= 3) return;
     var key = String(rawKey || "").toLowerCase();
     if (key.length !== 1) { progress = 0; return; }
@@ -266,14 +266,14 @@
     try { kbd.focus({ preventScroll: true }); } catch (e) { kbd.focus(); }
   }
 
-  // Physical keyboard. preventDefault stops the letter also landing in the
-  // hidden field and being counted twice via the input event.
+  // Robust typing, case-insensitive: keydown/beforeinput/input/keyup all
+  // feed the last char once (deduped); no preventDefault while #kbd focused.
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Shift" || e.key === "CapsLock") return;
     if (e.key && e.key.length === 1) {
-      e.preventDefault();
-      feed(e.key);
+      if (document.activeElement !== kbd) e.preventDefault();
+      feedOnce(e.key, "keydown");
     } else if (e.key !== "Unidentified") {
       feed(""); // Enter, Backspace, arrows etc. reset like any wrong key
     }
@@ -281,10 +281,10 @@
   });
 
   // Phone virtual keyboard: letters arrive as input events.
-  kbd.addEventListener("input", function () {
-    var value = kbd.value;
+  kbd.addEventListener("beforeinput", function (e) { if (e.data) feedOnce(e.data.charAt(e.data.length - 1), "beforeinput"); }); document.addEventListener("keyup", function (e) { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key && e.key.length === 1) feedOnce(e.key, "keyup"); }); kbd.addEventListener("input", function (e) {
+    var value = kbd.value || e.data || "";
     kbd.value = "";
-    if (value) feed(value.charAt(value.length - 1));
+    if (value) feedOnce(value.charAt(value.length - 1), "input");
   });
 
   // Tap anywhere on an intro screen pops the keyboard. Buttons and links
