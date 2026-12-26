@@ -130,6 +130,7 @@ h1 i{width:.74em;height:.74em;border-radius:50%;margin:0 .03em;background:repeat
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .rules div{font-size:14px;line-height:1.2}.rules svg{width:42px;height:42px;margin:0 auto 3px}
 .rules b{display:block;font-size:17px;font-weight:900}
+.how{}#costs{display:flex;justify-content:space-between;gap:6px;margin:0 6px 10px;font-size:15px;font-weight:900;animation:rise .6s .8s both}#costs span{display:flex;align-items:center;gap:4px;white-space:nowrap}#costs svg{width:17px;height:17px}#costs svg:first-child{width:30px;height:20px}
 .how p{margin:0 0 12px;font-size:15px;line-height:1.35}
 .go{width:100%;max-width:430px;height:70px;position:relative;isolation:isolate;font-size:30px;font-weight:900;margin-bottom:7px}
 .go::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:24px;background:var(--pink);box-shadow:0 7px 0 #b30a4c;transition:box-shadow .12s}.go{transition:transform .16s cubic-bezier(.3,1.8,.5,1)}.go{animation-name:fade!important}.go:active{transform:translateY(6px) scale(1.02,.95)}.go:active::before{box-shadow:0 2px 0 #b30a4c}
@@ -145,7 +146,7 @@ h1 i{width:.74em;height:.74em;border-radius:50%;margin:0 .03em;background:repeat
 #rows{width:100%;max-width:380px;display:grid;grid-template-columns:1fr auto;gap:5px 14px;text-align:left;font-size:17px;margin:0}
 #rows dd{margin:0;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}#rows dt{font-weight:600}
 @media (max-height:640px){.rules svg{width:46px;height:46px}.how p{margin-bottom:8px}.scr{gap:8px}#end{gap:9px}#rows{font-size:15px}}
-@media (max-height:480px){.go{height:52px;font-size:24px}.rules{margin-bottom:6px}.rules svg{width:34px;height:34px}h1{font-size:17vh}h1 span{display:inline-flex;margin:0 .1em}.how{max-width:640px}#end .tot{font-size:46px}#end h2{font-size:34px}#rows{max-width:600px;grid-template-columns:1fr auto 1fr auto}}
+@media (max-height:480px){#costs{display:none}.go{height:52px;font-size:24px}.rules{margin-bottom:6px}.rules svg{width:34px;height:34px}h1{font-size:17vh}h1 span{display:inline-flex;margin:0 .1em}.how{max-width:640px}#end .tot{font-size:46px}#end h2{font-size:34px}#rows{max-width:600px;grid-template-columns:1fr auto 1fr auto}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e08a00"/><circle cx="12" cy="11" r="10" fill="#ffc61a"/><circle cx="12" cy="11" r="7.4" fill="#ffdd5c"/><path fill="#e08a00" d="m12 5.6 1.6 3.5 3.8.4-2.8 2.6.8 3.7-3.4-1.9-3.4 1.9.8-3.7-2.8-2.6 3.8-.4z"/></symbol>
@@ -163,6 +164,7 @@ h1 i{width:.74em;height:.74em;border-radius:50%;margin:0 .03em;background:repeat
    <div><svg viewBox="0 0 64 64" style="--a:#8b3dff"><g transform="translate(-9 0)"><use href="#ring"/></g><circle cx="56" cy="14" r="7.500" fill="#fff" stroke="#43268a" stroke-width="3"/></svg><b>+30</b>close dodge</div>
    <div><svg viewBox="0 0 64 64" style="--a:#ff2d78"><use href="#ring"/><circle cx="51" cy="19" r="8" fill="#fff" stroke="#43268a" stroke-width="3"/><path stroke="#ff0f4b" stroke-width="5" stroke-linecap="round" d="m43 11 16 16m0-16L43 27"/></svg><b style="color:#ff9dbd">Lose a heart</b>touch the rim</div>
   </div>
+  <div id="costs" aria-label="What coins buy"></div>
   <p id="ctl">Drag to steer. Save coins, then drop a car on the rings below.</p>
   <button class="go" id="bGo">Jump</button>
   <div class="best" id="best0"></div>
@@ -187,9 +189,9 @@ const START=4000,CHUTE=190,AREA=7,HP=5,AHEAD=300,BODY=.3,COOL=5,COIN_BONUS=1,SMA
 const speedAt=k=>lerp(26,60,k**.85),gapAt=k=>lerp(1.12,.9,k*k); // fall speed, and seconds between ring waves
 const RINGC=['#ff3f8e','#ff3f8e','#ff7d1f','#8d4dff'].map(hex);
 const SUMMONS=[
- {name:'Car',cost:26,rad:2.8,range:230,c:'#ff5f9b',d:'#d0326f'},
- {name:'Piano',cost:45,rad:6,range:290,c:'#a673ff',d:'#7440d1'},
- {name:'Meteor',cost:75,rad:30,range:420,c:'#ff9142',d:'#d4621a'}];
+ {name:'Car',cost:12,rad:4.200,range:280,acc:75,big:1.500,c:'#ff5f9b',d:'#d0326f'},
+ {name:'Piano',cost:25,rad:9,range:300,acc:95,big:1.700,c:'#a673ff',d:'#7440d1'},
+ {name:'Meteor',cost:45,rad:30,range:300,acc:120,big:2.200,c:'#ff9142',d:'#d4621a'}];
 
 /* ---------- WebGL ---------- */
 const cv=$('gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -472,7 +474,7 @@ const mkD=()=>({roll:sg(110,7),pitch:sg(95,7),yaw:sg(70,6),head:sg(62,5.500),fla
 let NEXT=[];const GO={a:0,on:0};
 const K={p:sg(14,undefined,PI/2),d:sg(12,undefined,8.6),la:sg(9),f:sg(9,undefined,.82),sh:sg(7),yaw:sg(4),fov:sg(12,undefined,.5),x:sg(95,18),z:sg(95,18),roll:sg(50,12)};
 function reset(m,y=START){
- mode=m;GEN={layers:[],rejected:0,fallback:0,y:0};S={stag:0,shaken:0,air:0,airH:0,cd:0,smash3:0,v:24,hp:HP,coins:0,score:0,combo:0,best:0,thread:0,dodge:0,smash:0,got:0,inv:0,slowV:0,t:0,chute:0,next:y-85,trail:y-45,heart:y-900,n:0,overT:0,tip:0,landed:0,coinT:0,coinN:0};
+ mode=m;GEN={layers:[],rejected:0,fallback:0,y:0};S={stag:0,shaken:0,air:0,airH:0,cd:0,smash3:0,v:24,hp:HP,coins:0,score:0,combo:0,best:0,thread:0,dodge:0,smash:0,got:0,inv:0,slowV:0,t:0,chute:0,next:y-85,trail:y-150,heart:y-900,n:0,overT:0,tip:0,landed:0,coinT:0,coinN:0};
  Object.assign(P,{x:0,z:0,y,tx:0,tz:0,vx:0,vz:0,roll:0});rings=[];coins=[];hearts=[];drops=[];bits=[];puffs=[];ghosts=[];fly=[];props=[];
  clouds=Array.from({length:8},(_,i)=>newCloud(P.y-rnd(-10,600),i%4===0));streaks=Array.from({length:14},()=>({a:rnd(TAU),r:rnd(5,13),y:P.y-rnd(-10,110),l:rnd(3,9)}));shake=slow=0;if(m!=='menu')gen()}
 function newCloud(y,far=false){const a=rnd(TAU),r=far?rnd(300,520):rnd(130,260);return{far,w:rnd(-.05,.05),x:P.x+cos(a)*r,z:P.z+sin(a)*r,y,s:far?rnd(45,85):rnd(14,34),k:0,a:rnd(-.25,.25)}}
@@ -515,7 +517,7 @@ function gen(){
   if(mode==='play'&&n<2)for(let i=-1;i<2;i++)coins.push({x:r.x,z:r.z,y:y+i*3});
   else if(!r.amp&&Math.random()<.45)coins.push({x:r.x,z:r.z,y});
   S.next-=speedAt(min(1,k+.014))*max(HUMAN.minGap,gapAt(k)*rnd(.98,1.14))}
- while(S.trail>lim){const y=S.trail,a=rnd(TAU),d=rnd(5.5),b=a+rnd(-2,2),x=cos(a)*d,z=sin(a)*d,n=4,sw=rnd(-2.5,2.5);if(y<START-150||mode==='menu')for(let i=0;i<n;i++){const u=i/(n-1);coins.push(offRim({x:x+cos(b)*u*3+sin(u*PI)*sw*-sin(b),z:z+sin(b)*u*3+sin(u*PI)*sw*cos(b),y:y-i*3.4}))}S.trail-=rnd(118,142)}
+ while(S.trail>lim){const y=S.trail,a=rnd(TAU),d=rnd(5.5),b=a+rnd(-2,2),x=cos(a)*d,z=sin(a)*d,n=mode==='menu'?4:6,sw=rnd(-2.5,2.5);if(y<START-60||mode==='menu')for(let i=0;i<n;i++){const u=i/(n-1);coins.push(offRim({x:x+cos(b)*u*3+sin(u*PI)*sw*-sin(b),z:z+sin(b)*u*3+sin(u*PI)*sw*cos(b),y:y-i*3.4}))}S.trail-=mode==='menu'?rnd(118,142):y>START-900?rnd(74,92):rnd(104,128)}
  while(S.heart>max(lim,3000)){hearts.push({x:rnd(-5,5),z:rnd(-5,5),y:S.heart});S.heart-=rnd(480,650)}
 }
 /* the one rule: distance from the ring's centre when you cross its height */
@@ -536,7 +538,7 @@ function cross(r){
 function shatter(r,force=1,fx=0,fz=0){
  for(let i=0;i<12;i++){const a=r.spin+i/12*TAU,s=rnd(5,15)*force;bits.push({x:r.x+cos(a)*r.R,z:r.z+sin(a)*r.R,y:r.y,vx:cos(a)*s+fx,vz:sin(a)*s+fz,vy:-S.v*rnd(.25,.7),r:[0,-a,0],w:[rnd(-9,9),rnd(-9,9),rnd(-9,9)],s:r.R,c:r.c,l:rnd(.9,1.6)})}
  for(let i=0;i<0;i++){const a=0,s=0;bits.push({k:1,x:r.x+cos(a)*r.R*.8,z:r.z+sin(a)*r.R*.8,y:r.y,vx:cos(a)*s+fx,vz:sin(a)*s+fz,vy:-S.v*rnd(.3,.8),r:[rnd(6),rnd(6),0],w:[rnd(-9,9),rnd(-9,9),rnd(-9,9)],s:rnd(.2,.5),c:pick(CANDY),l:rnd(.8,1.500)})}
- const near=max(r.R,2.6);puffs.push({k:5,x:r.x,y:r.y+.5,z:r.z,vy:-S.v*.8,s:near*.7,gs:12*force,l:.5,m:.5,c:[.9,.96,1],op:.55});
+ const near=max(r.R,2.6);puffs.push({k:5,x:r.x,y:r.y+.5,z:r.z,vy:-S.v*.8,s:near*.7,gs:12*force,l:.5,m:.5,c:[.9,.96,1],op:force>1.5?.3:.55});
  for(let i=0;i<0;i++){const a=0,s=0;puffs.push({k:i<5?6:7,x:r.x,z:r.z,y:r.y,vx:cos(a)*s,vz:sin(a)*s,vy:-S.v*.45,s:i<5?rnd(.4,1):rnd(1.2,2.4),gs:i<5?-.4:3,l:.8,m:.8,a:rnd(6),w:rnd(-7,7),dr:1.5,c:i<5?pick([[1,.9,.3],r.c,[1,1,1]]):[.95,.95,1],op:i<5?1:.26})}}
 function summon(i){
  const d=SUMMONS[i];if(mode!=='play'||paused||S.overT||S.landed||S.cd>0||S.coins<d.cost)return false;
@@ -549,15 +551,15 @@ let smT;function smashText(t,n,pts){setTip('');const e=$('smash'),[a,c]=e.childr
 /* crash sound and buzz: at most once per drop per 150 ms */
 function thud(o,g){if(o.t<o.quiet)return;o.quiet=o.t+.15;snd.crash(o.i,g);navigator.vibrate?.(25)}
 function stepDrops(dt){
- for(const o of drops){const d=SUMMONS[o.i];o.t+=dt;o.v+=48*dt;o.sq.to(1+clamp((o.v-S.v)/90,0,.32),dt);const py=o.y;o.y-=o.v*dt;const q=min(1,dt*13)*(P.y<CHUTE?min(1,o.t*3):ramp(1,-5,P.y-o.y>0?o.y-P.y:1));o.x=lerp(o.x,o.tx,q);o.z=lerp(o.z,o.tz,q);for(let i=0;i<3;i++){o.w[i]+=(o.wt[i]-o.w[i])*min(1,dt*3.5);o.r[i]+=o.w[i]*dt}
-  for(const r of rings)if(!r.dead&&r.y<=py+1&&r.y>=o.y-1&&r.y<P.y+2&&hypot(r.x-o.x,r.z-o.z)<r.R+d.rad){r.dead=1;o.n++;S.smash++;if(!S.shaken)S.smash3+=SMASH_COMBO;if(S.smash3>.999){S.smash3-=1;S.combo++;S.best=max(S.best,S.combo)}{const q=(60+o.i*10)*mult();S.score+=q;o.pts+=q}shatter(r,1+o.i*.35);const g=clamp(1.2-(P.y-r.y)/170,.15,1);shake=max(shake,g*(calm?0:.75+o.i*.15));o.sq.v-=5;if(o.n===1&&!calm)slow=.17;thud(o,g);smashText('Bonk ×'+o.n,o.n,o.pts);for(let i=0;i<3;i++){o.w[i]+=rnd(-3,3);o.wt[i]=rnd(-1.8,1.8)}}
-  if(o.i===2){if(Math.random()<.5)puffs.push({k:7,x:o.x+rnd(-1.4,1.4),z:o.z+rnd(-1.4,1.4),y:o.y+rnd(1,3),vy:-o.v*.72,vx:rnd(-2,2),vz:rnd(-2,2),s:rnd(1.6,3),gs:-3,l:.5,m:.5,w:rnd(-4,4),c:pick([[1,.55,.08],[1,.8,.2],[1,.3,.05]]),add:1,a:rnd(6)})}
+ for(const o of drops){const d=SUMMONS[o.i];o.t+=dt;o.v+=d.acc*dt;o.sq.to(1+clamp((o.v-S.v)/90,0,.32),dt);const py=o.y;o.y-=o.v*dt;if(o.i)o.y=max(o.y,P.y-AHEAD);if(!o.past&&o.y<P.y-9){o.past=1;for(let n=0;n<(calm?1:min(2,o.i+1));n++)puffs.push({k:5,flat:1,x:o.tx,z:o.tz,y:P.y-12-n*9,vy:-S.v*.9,s:2,gs:[16,30,46][o.i],l:.55+n*.14,m:.55+n*.14,c:[1,1,1],op:calm?.2:[.6,.45,.4][o.i]});if(o.i){shake=max(shake,calm?0:.8+o.i*.2);thud(o,1)}}const q=min(1,dt*13)*(P.y<CHUTE?min(1,o.t*3):ramp(1,-5,P.y-o.y>0?o.y-P.y:1));o.x=lerp(o.x,o.tx,q);o.z=lerp(o.z,o.tz,q);for(let i=0;i<3;i++){o.w[i]+=(o.wt[i]-o.w[i])*min(1,dt*3.5);o.r[i]+=o.w[i]*dt}
+  for(const r of rings)if(!r.dead&&r.y<=py+1&&r.y>=o.y-1&&r.y<P.y+2&&hypot(r.x-o.x,r.z-o.z)<r.R+d.rad){r.dead=1;o.n++;S.smash++;if(!S.shaken)S.smash3+=SMASH_COMBO;if(S.smash3>.999){S.smash3-=1;S.combo++;S.best=max(S.best,S.combo)}{const q=(60+o.i*10)*mult();S.score+=q;o.pts+=q}shatter(r,1+o.i*.35);const g=clamp(1.2-(P.y-r.y)/170,.15,1);shake=max(shake,g*(calm?0:.9+o.i*.15));o.sq.v-=5;if(o.n===1&&!calm)slow=.17;thud(o,g);smashText('Smash ×'+o.n,o.n,o.pts);for(let i=0;i<3;i++){o.w[i]+=rnd(-3,3);o.wt[i]=rnd(-1.8,1.8)}}
+  if(P.y-o.y>200);else if(o.i===2){if(Math.random()<.5)puffs.push({k:7,x:o.x+rnd(-1.4,1.4),z:o.z+rnd(-1.4,1.4),y:o.y+rnd(1,3),vy:-o.v*.72,vx:rnd(-2,2),vz:rnd(-2,2),s:rnd(1.6,3),gs:-3,l:.5,m:.5,w:rnd(-4,4),c:pick([[1,.55,.08],[1,.8,.2],[1,.3,.05]]),add:1,a:rnd(6)})}
   else if(Math.random()<(o.i?.14:.1)){const a=o.t*9,q=o.i?2.4:1.2;puffs.push({k:o.i?11:7,x:o.x+cos(a)*q,z:o.z+sin(a)*q,y:o.y+1.5,vx:cos(a)*(o.i?5:1),vz:sin(a)*(o.i?5:1),vy:-o.v*.86,s:o.i?.35:.4,gs:o.i?1.200:1.200,l:.6,m:.6,a:rnd(-.4,.4),w:o.i?rnd(-2,2):0,c:o.i?pick(RINGC):[1,1,1],op:o.i?.95:.4})}
   if(o.y<1.2){o.dead=1;shake=max(shake,calm?0:1);thud(o,1);if(!calm)slow=.12;props.push({i:o.i,x:o.x,y:1.2,z:o.z,vy:13,r:o.r,t:0,sq:sg(170,6.500,.4)});
    puffs.push({k:5,flat:1,x:o.x,y:.6,z:o.z,s:3,gs:28,l:.75,m:.75,c:[1,.93,.75],op:.9});
    for(let i=0;i<12;i++){const a=i/12*TAU,s=i%2?rnd(16,26):rnd(4,12);puffs.push({k:7,x:o.x,y:1,z:o.z,vx:cos(a)*s,vz:sin(a)*s,vy:i%2?rnd(0,2):rnd(8,17),dr:2,s:rnd(1,2),gs:3,l:rnd(.9,1.500),m:1.500,a:rnd(6),w:rnd(-1,1),c:i%5?[.88,.8,.64]:[1,.6,.25],op:.75})}
    S.score+=250;smashText('Boing!',8,o.pts+250)}
-  if(o.y0-o.y-(o.y0-P.y)>d.range)o.dead=1}
+  if(o.i?o.t>[0,6,9][o.i]:P.y-o.y>d.range)o.dead=1}
  drops=drops.filter(o=>!o.dead)}
 function lose(){S.overT=.001;S.slowV=1;setTip('')}
 function land(){S.landed=.001;P.y=0;const d=hypot(P.x-TX,P.z-TZ),b=d<1.300?[1000,'Bullseye!']:d<3?[500,'Right on target!']:d<6.200?[250,'On the target']:[100,'Safe on the ground'];S.land=b;S.score+=b[0]+S.hp*100+S.coins*COIN_BONUS;shake=calm?0:.4;D.cr.v=-8.500;D.sq.v-=3;D.pack.v-=8;snd.noise(.3,700,120,.5);[0,4,7,12].forEach((n,i)=>snd.tone(523*2**(n/12),.5,'triangle',.18,523*2**(n/12),i*.11));
@@ -766,7 +768,7 @@ function drawDiver(X,Z){
 let HAIRON=-1;const stage=(X,Z)=>ACT.filter(a=>a.i===who||a.k>=.03).sort((a,b)=>(a.i===who)-(b.i===who)).map(a=>[a.i,mode==='menu'||a.i!==who&&mode==='play'?a.x:X,mode==='menu'||a.i!==who&&mode==='play'?a.z:Z]);
 const onStage=(X,Z,f)=>{const c=clock;for(const[i,x,z]of stage(X,Z)){act(i);clock=c+i*5.3;f(x,z)}clock=c;act(who)};
 const RAIN=['#ff7c86','#ffa95c','#ffe06a','#7fe0a0','#7cc6ff','#c39bff'].map(hex);
-const DSCALE=[1.5,1.65,1.8],DMESH=[mCar,mPiano,mMeteor],MARK=[2.8,6,9],MC=[[1,.3,.55],[.72,.45,1],[1,.55,.15]];
+const DSCALE=[1.5,1.65,1.8],DMESH=[mCar,mPiano,mMeteor],MARK=[4.200,8,11],MC=[[1,.3,.55],[.72,.45,1],[1,.55,.15]];
 const stretch=(s,M,k)=>mul(sc(k/Math.sqrt(s),k*s,k/Math.sqrt(s)),M);
 function render(){
  const gy=mode==='menu'?P.y-START:0,alt=P.y-gy;camera();sharpen(alt);const k=clamp(alt/START,0,1),lo=1-k;
@@ -790,9 +792,9 @@ function render(){
  for(const c of coins){const d=P.y-c.y,ph=clock*3.2+c.y,s=1.05*back(c.g)*(1-.25*min(1,(c.m||0)*4)),y=c.y+sin(clock*4+c.y)*.18;draw(mCoin,rot(sin(ph)*.85,0,cos(ph)*.55,max(.01,s)),c.x,y,c.z,undefined,[.12,.08,0]);const gl_=max(0,sin(ph*.8))**14;if(false)put(y+.4,()=>board(c.x+.3,y+.4,c.z-.3,.75*gl_,6,[1,1,.85],gl_,1,ph*.3));if(false)put(y+.2,()=>line(c.x,y-.9,c.z,1,.1,[1,.85,.3],.55))}
  for(const h of hearts){const b=max(0,sin(clock*6))**4*.16;draw(mHeart,rot(sin(clock*3)*.3,0,sin(clock*2)*.3,max(.01,1.15*back(h.g)*(1+b))),h.x,h.y+sin(clock*3)*.2,h.z,undefined,[.15+b,0,0]);if(P.y-h.y<150)put(h.y-.5,()=>flat(h.x,h.y-.5,h.z,2+b*5,4,[1,.35,.55],.5,1))}
  for(const b of bits)draw(b.k?mChunk:mArc,rot(...b.r,b.s*out3(b.l*1.8)),b.x,b.y,b.z,b.c);
- for(const o of drops){const i=o.i,far=o.y0-o.y-(o.y0-P.y),s=back(o.t/.3)*inOut((SUMMONS[i].range-far)/28),q=clamp(o.sq.x,.5,1.6),wb=sin(o.t*9)*.16;draw(DMESH[i],stretch(q,i===2?rot(wb,wb*.6,wb):i?rot(.22+wb,.35*sin(o.t*3),wb*1.3):rot(o.r[0]*.45,o.r[1],o.r[2]*.6+wb),max(.01,DSCALE[i]*s)),o.x,o.y,o.z,undefined);
+ for(const o of drops){const i=o.i,far=o.y0-o.y-(o.y0-P.y),s=back(o.t/.3)*inOut((SUMMONS[i].range-far)/28)*lerp(1,SUMMONS[i].big,ramp(2,22,far)),q=clamp(o.sq.x,.5,1.6),wb=sin(o.t*9)*.16;draw(DMESH[i],stretch(q,i===2?rot(wb,wb*.6,wb):i?rot(.22+wb,.35*sin(o.t*3),wb*1.3):rot(o.r[0]*.45,o.r[1],o.r[2]*.6+wb),max(.01,DSCALE[i]*s)),o.x,o.y,o.z,undefined);
   if(S.v&&o.t>.18){const k=min(1,(o.t-.18)*3)*s,w=[1.35,2.2,2.7][i],c=[[.75,.86,1],[.85,.78,1],[1,.62,.25]][i];put(o.y+6,()=>{for(const e of[-.4,.4])line(o.x+e*w,o.y+2.2+(9+o.v*.05)*k+abs(e)*2,o.z,(9+o.v*.05)*k,w*(e?.5:.9),c,.13*k)})}
-  if(i===2)put(o.y+4.500,()=>board(o.x,o.y+4.500,o.z,8*s,4,[1,.62,.3],.3,1));
+  if(i===2)put(o.y+4.500,()=>board(o.x,o.y+4.500,o.z,8*min(s,1),4,[1,.62,.3],.3,1));
   // telegraph: a lane of reticles that lock on ahead of the drop and vanish as it passes
   if(P.y>12&&!S.landed)for(let n=0;n<4;n++){const y=P.y-[9,22,38,58][n],t=(o.t-n*.07)/.28;if(t<=0||y<1)continue;const al=min(1,t)*clamp(1+(o.y-y)/7,0,1)*(1-ramp(1.5,2,o.t));if(al>.01)put(y,()=>{flat(o.tx,y,o.tz,MARK[i]*(1.7-.7*back(t)),15,MC[i],al*.95,0,clock*1.500+n);flat(o.tx,y,o.tz,MARK[i]*.92,8,MC[i],al*.22)})}
   if(o.tz!==undefined&&o.y<170){const u=1-clamp(o.y/170,0,1);put(.36,()=>{flat(o.tx,.36,o.tz,lerp(9,3.500,u*u),4,[0,0,.08],.25+.6*u*u);flat(o.tx,.4,o.tz,lerp(12,5,out3(u)),15,MC[i],.9*min(1,u*3),0,clock*2)})}}
@@ -820,6 +822,7 @@ const anim=(e,kf,ms,easing='ease-out')=>{if(!calm&&auto)return e.animate?.(kf,{d
 const seen={},U={score:0,c:0,ct:0,alt:0,end:null};const put=(id,v)=>{if(seen[id]!==v){seen[id]=v;$(id).textContent=v}},fmt=n=>Math.round(n).toLocaleString('en-US');
 $('hearts').innerHTML=Array(HP).fill('<svg viewBox="0 0 24 24"><path fill="#ff2d5e" stroke="#fff" stroke-width="2" d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 8-10 13z"/><ellipse cx="7" cy="7.500" rx="2.300" ry="1.500" transform="rotate(-35 7 7.500)" fill="#fff" opacity=".65"/></svg>').join('');
 $('sum').innerHTML=SUMMONS.map((s,i)=>`<button id="s${i}" style="--c:${s.c};--d:${s.d}" aria-label="Drop a ${s.name.toLowerCase()} for ${s.cost} coins" disabled><span class="k">${i+1}</span><svg class="i"><use href="#i${i}"/></svg><span class="n">${s.name}</span><span class="c"><svg><use href="#coin"/></svg>${s.cost}</span><span class="w"></span><span class="p"></span><span class="s"></span></button>`).join('');
+$('costs').innerHTML=SUMMONS.map((s,i)=>`<span><svg><use href="#i${i}"/></svg>${s.name}<svg><use href="#coin"/></svg>${s.cost}</span>`).join('');
 const sb=SUMMONS.map((s,i)=>{const b=$('s'+i);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();summon(i)});b.addEventListener('click',e=>{if(e.detail===0)summon(i)});return b});
 const [wipes,bars,secs]=['w','p','s'].map(c=>sb.map(b=>b.querySelector('.'+c)));
 const el={fill:document.querySelector('#alt .fill'),mark:document.querySelector('#alt .mark'),gnd:document.querySelector('#alt .gnd'),h:[...$('hearts').children],bar:$('cmb')};
