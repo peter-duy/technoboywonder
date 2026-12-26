@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Look Out Below 2D</title>
+<meta name="description" content="Fall 4,000 metres with Arwen or Tiff. Thread rings, grab coins, drop cars, pianos and meteors.">
+<meta property="og:title" content="Look Out Below 2D">
+<meta property="og:description" content="Thread rings, grab coins, drop a car on the rings below.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪂</text></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#79c7f2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none;user-select:none}
@@ -25,25 +29,29 @@ button small{display:block;font-size:13px;margin-top:2px}
 .pick.sel{border-color:#fff;background:rgba(255,255,255,.32)}
 .pick canvas{position:static;width:86px;height:104px;margin:0 auto}
 #jump{background:#ff4f7b;font-size:26px;padding:16px 64px;border-radius:999px}
+body.menu .hud,body.menu #coins,body.menu #btns,body.menu #pauseBtn{visibility:hidden}
+#pauseBtn{position:absolute;top:calc(52px + env(safe-area-inset-top));right:12px;background:rgba(38,50,77,.55);padding:7px 13px;border-radius:999px;font-size:15px;z-index:4}
+#best{font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 #end{z-index:6;position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:rgba(35,80,150,.35)}
 #end h2{font-size:42px;margin:0 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
 #again{background:#ff4f7b;font-size:22px;padding:14px 44px;border-radius:999px;margin-top:14px}
-</style></head><body>
+</style></head><body class="menu">
 <div id="wrap">
 <canvas id="game"></canvas>
 <div class="hud"><div id="hearts">♥♥♥♥♥</div><div id="score">0</div><div id="alt">4,000 m<br>0 km/h</div></div>
+<button id="pauseBtn" aria-label="Pause">⏸</button>
 <div id="coins">🪙 0</div>
 <div id="btns">
-<button id="car">🚗 Car<small>🪙 26</small><span class="cd"></span></button>
-<button id="piano">🎹 Piano<small>🪙 45</small><span class="cd"></span></button>
-<button id="meteor">☄️ Meteor<small>🪙 75</small><span class="cd"></span></button>
+<button id="car" aria-label="Summon car, 26 coins">🚗 Car<small>🪙 26</small><span class="cd"></span></button>
+<button id="piano" aria-label="Summon piano, 45 coins">🎹 Piano<small>🪙 45</small><span class="cd"></span></button>
+<button id="meteor" aria-label="Summon meteor, 75 coins">☄️ Meteor<small>🪙 75</small><span class="cd"></span></button>
 </div>
 <div id="menu"><h1>LOOK OUT<br>BELOW <span style="color:#ffe45e">2D</span></h1>
 <div id="pick">
-<button class="pick sel" data-girl="0"><canvas width="172" height="208"></canvas>Boots girl</button>
-<button class="pick" data-girl="1"><canvas width="172" height="208"></canvas>Sunny girl</button>
+<button class="pick sel" data-girl="0"><canvas width="172" height="208"></canvas>Arwen</button>
+<button class="pick" data-girl="1"><canvas width="172" height="208"></canvas>Tiff</button>
 </div>
-<p>Drag to steer. Thread rings, grab coins,<br>drop a car on the rings below.</p>
+<div id="best"></div><p>Drag to steer. Thread rings, grab coins,<br>drop a car on the rings below.</p>
 <button id="jump">Jump</button></div>
 <div id="end"><h2 id="endTitle">Landed!</h2><div id="endStats"></div><button id="again">Fall again</button></div>
 </div>
@@ -55,14 +63,14 @@ addEventListener('resize',resize);
 const $=id=>document.getElementById(id);
 let mode='menu',girl=+(localStorage.getItem('lob2d_girl')||0),t=0,last=performance.now();
 let S;
-function reset(){S={x:.5,tx:.5,alt:4000,hp:5,coins:0,score:0,combo:1,speed:26,rings:[],coinArr:[],drops:[],clouds:[],nextRing:3880,nextCoin:3820,cd:0,inv:0,tumble:0,smash:0,thread:0,chute:false,landed:false};
-for(let i=0;i<14;i++)S.clouds.push({x:Math.random(),y:Math.random(),s:.6+Math.random(),v:.008+Math.random()*.02});}
+function reset(){S={x:.5,tx:.5,alt:4000,hp:5,coins:0,score:0,combo:1,speed:26,rings:[],coinArr:[],drops:[],clouds:[],nextRing:3900,nextCoin:3860,cd:0,inv:0,tumble:0,smash:0,thread:0,chute:false,landed:false};
+for(let i=0;i<8;i++)S.clouds.push({x:Math.random(),y:Math.random(),s:.6+Math.random(),v:.008+Math.random()*.02});}
 reset();
 const COSTS={car:26,piano:45,meteor:75};
-function spawnRing(){const a=S.nextRing;const gap=Math.max(330,560-(4000-a)*.04);S.nextRing=a-gap*(0.95+Math.random()*.35);
+function spawnRing(){const a=S.nextRing;const gap=Math.max(215,330-(4000-a)*.03);S.nextRing=a-gap*(0.95+Math.random()*.35);
 const n=S.alt<2600&&Math.random()<.3?2:1;const cols=[['#ff7a59','#fff'],['#ffb020','#fff'],['#37c978','#fff'],['#ff4f9a','#fff'],['#4f8cff','#fff']];
 for(let i=0;i<n;i++){const c=cols[(Math.random()*cols.length)|0];S.rings.push({alt:a-i*8,x:.18+Math.random()*.64,r:.13+Math.random()*.035,c1:c[0],c2:c[1],judged:false,smashed:false,wob:0});}}
-function spawnCoins(){const a=S.nextCoin;S.nextCoin=a-420-Math.random()*260;const x=.15+Math.random()*.7,dir=Math.random()<.5?-1:1;
+function spawnCoins(){const a=S.nextCoin;S.nextCoin=a-300-Math.random()*200;const x=.15+Math.random()*.7,dir=Math.random()<.5?-1:1;
 for(let i=0;i<6;i++)S.coinArr.push({alt:a-i*34,x:x+dir*i*.035,taken:false});}
 function summon(kind){if(mode!=='play'||S.cd>0||S.coins<COSTS[kind])return;S.coins-=COSTS[kind];S.cd=5;
 S.drops.push({kind,x:S.x,alt:S.alt-70,vy:0,rot:0});}
@@ -77,12 +85,15 @@ function move(e){const r=cv.getBoundingClientRect();S.tx=Math.max(.06,Math.min(.
 document.querySelectorAll('.pick').forEach(b=>{b.classList.toggle('sel',+b.dataset.girl===girl);
 b.onclick=()=>{girl=+b.dataset.girl;localStorage.setItem('lob2d_girl',girl);
 document.querySelectorAll('.pick').forEach(x=>x.classList.toggle('sel',x===b));drawPicks();};});
-function start(){reset();mode='play';$('menu').style.display='none';$('end').style.display='none';}
+function start(){reset();mode='play';document.body.classList.remove('menu');$('menu').style.display='none';$('end').style.display='none';}
+$('best').textContent=localStorage.getItem('lob2d_best')?'Best score: '+localStorage.getItem('lob2d_best'):'';
+let paused=false;$('pauseBtn').onclick=()=>{if(mode!=='play')return;paused=!paused;$('pauseBtn').textContent=paused?'▶':'⏸'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'){paused=true;$('pauseBtn').textContent='▶'}});
 $('jump').onclick=start;$('again').onclick=start;
-function end(win){mode='end';$('end').style.display='flex';
+function end(win){mode='end';const best=Math.max(S.score,+(localStorage.getItem('lob2d_best')||0));localStorage.setItem('lob2d_best',best);$('end').style.display='flex';
 $('endTitle').textContent=win?'Landed! 🎉':'Wiped out!';
-$('endStats').innerHTML=`Score <b>${S.score}</b> · Coins ${S.coins}<br>Rings threaded ${S.thread} · Smashed ${S.smash}`;}
-function update(dt){t+=dt;
+$('endStats').innerHTML=`Score <b>${S.score}</b> · Best ${best} · Coins ${S.coins}<br>Rings threaded ${S.thread} · Smashed ${S.smash}`;}
+function update(dt){if(paused)return;t+=dt;
 for(const c of S.clouds){c.y-=c.v*dt*(mode==='play'?3:1);if(c.y<-.15){c.y=1.12;c.x=Math.random()}}
 if(mode!=='play')return;
 S.speed=S.alt<320?14:Math.min(58,26+(4000-S.alt)*.009);S.chute=S.alt<320;
@@ -102,15 +113,15 @@ S.coinArr=S.coinArr.filter(c=>c.alt<S.alt+500&&!c.taken);
 S.drops=S.drops.filter(d=>d.alt>S.alt-900);
 if(S.alt<=0){S.alt=0;S.score+=S.hp*100+Math.max(0,200-Math.abs(S.x-.5)*600|0);end(true);}
 $('hearts').textContent='♥'.repeat(Math.max(0,S.hp))+'♡'.repeat(Math.max(0,5-S.hp));
-$('score').textContent=S.score;$('coins').textContent='🪙 '+S.coins;
+$('score').textContent=S.score+(S.combo>1?'  ×'+S.combo:'');$('coins').textContent='🪙 '+S.coins;
 $('alt').innerHTML=Math.max(0,Math.round(S.alt)).toLocaleString()+' m<br>'+Math.round(S.speed*3.6)+' km/h';
 for(const k of['car','piano','meteor']){const b=$(k);b.disabled=S.coins<COSTS[k]||S.cd>0;
 b.querySelector('.cd').style.width=(S.cd/5*100)+'%';}}
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function drawGirl(c,x,y,s,g,flap,wob){c.save();c.translate(x,y);c.scale(s*(1+wob*.06),s*(1-wob*.06));
 const hair=g?'#2b2320':'#b97a45',skin=g?'#e8b08a':'#f6c9a0',top=g?'#2e3a67':'#9a7d68',bot=g?'#7a8450':'#5b4030';
-c.strokeStyle=hair;c.lineWidth=13;c.lineCap='round';
-for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*9,-34);c.quadraticCurveTo(i*16+Math.sin(t*7+i)*6,-78,i*20+Math.sin(t*9+i*2)*9,-104-Math.abs(i)*-8);c.stroke();}
+c.strokeStyle=hair;c.lineWidth=8;c.lineCap='round';
+for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(i*6,-34);c.quadraticCurveTo(i*10+Math.sin(t*7+i)*5,-76,i*13+Math.sin(t*9+i*2)*7,-100+Math.abs(i)*4);c.stroke();}
 c.strokeStyle=skin;c.lineWidth=11;
 const fa=Math.sin(t*10)*flap;
 c.beginPath();c.moveTo(-20,-6);c.lineTo(-52,-22-fa);c.stroke();
@@ -137,8 +148,8 @@ c.clearRect(0,0,172,208);drawGirl(c,86,118,1.05,i,8,0);});}
 function draw(){const sky=ctx.createLinearGradient(0,0,0,H);
 const warm=Math.max(0,1-S.alt/4000);sky.addColorStop(0,'#5fb2ee');sky.addColorStop(1,warm>.8?'#bfe6ff':'#a5dcff');
 ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-ctx.fillStyle='rgba(255,255,255,.92)';
-for(const c of S.clouds){const x=c.x*W,y=c.y*H,s=c.s*34;ctx.beginPath();
+ctx.fillStyle='rgba(255,255,255,.75)';
+for(const c of S.clouds){const x=c.x*W,y=c.y*H,s=c.s*24;ctx.beginPath();
 ctx.ellipse(x,y,s*1.5,s*.62,0,0,7);ctx.ellipse(x-s*.7,y+6,s*.9,s*.5,0,0,7);ctx.ellipse(x+s*.7,y+6,s*.9,s*.5,0,0,7);ctx.fill();}
 const gy=H*.42,scale=H/900;
 const yOf=alt=>gy+(S.alt-alt)/900*H;
