@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Center</title>
+  
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ── COZY LO-FI VARIABLES ── */
+    :root {
+      --bg-grad:          linear-gradient(135deg, #2a2422, #38302c, #2d2624, #2a2422);
+      --surface:          rgba(60, 50, 45, 0.4);
+      --surface-hover:    rgba(80, 68, 62, 0.5);
+      --border:           rgba(220, 200, 180, 0.1);
+      --border-hover:     rgba(220, 200, 180, 0.25);
+      
+      --accent:           #cfa88a;
+      --accent-dim:       rgba(207, 168, 138, 0.15);
+      --secondary:        #9ab993; /* Soft sage */
+      
+      --text-main:        #f0e6db;
+      --text-muted:       #b8a69a;
+      --text-subtle:      #8c7d73;
+      
+      --danger:           #d98a8a;
+      --success:          #9ab993;
+      --warning:          #d4b27a;
+      
+      --nav-height:       64px;
+      --radius-lg:        20px;
+      --radius-md:        12px;
+      --radius-sm:        8px;
+      --transition:       0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-grad:          linear-gradient(135deg, #fdfbf7, #f2ece4, #e8dfd5, #fdfbf7);
+      --surface:          rgba(255, 255, 255, 0.55);
+      --surface-hover:    rgba(255, 255, 255, 0.85);
+      --border:           rgba(150, 130, 110, 0.15);
+      --border-hover:     rgba(150, 130, 110, 0.3);
+      --accent:           #8b6d5c;
+      --accent-dim:       rgba(139, 109, 92, 0.1);
+      --secondary:        #7a9374;
+      --text-main:        #4a3e38;
+      --text-muted:       #786a63;
+      --text-subtle:      #998a82;
+    }
+
+    /* ── BASE STYLES ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; color: var(--text-main); font-size: 14px; }
+    body { background: var(--bg-grad); background-size: 300% 300%; animation: gradientBG 24s ease infinite; transition: color 0.6s, background 0.6s; }
+    @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    /* Typography */
+    h1, h2, h3, .serif { font-family: 'Lora', serif; font-weight: 400; }
+
+    #app-shell { position: relative; z-index: 10; width: 100%; height: 100vh; display: flex; flex-direction: column; transition: filter 0.8s ease; }
+    body.focus-mode #app-shell { filter: brightness(0.65) saturate(0.85); }
+
+    /* ── TOP NAVIGATION ── */
+    header.top-nav {
+      height: var(--nav-height); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 30px; background: rgba(0, 0, 0, 0.02); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 50;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text-main); }
+    .brand-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; opacity: 0.9; }
+    .nav-brand i.fallback-icon { color: var(--accent); font-size: 1.2rem; }
+    
+    .nav-center { display: flex; gap: 8px; }
+    .nav-btn {
+      background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 0.85rem; font-weight: 500;
+      padding: 8px 16px; border-radius: 20px; cursor: pointer; transition: var(--transition);
+    }
+    .nav-btn:hover { color: var(--text-main); background: var(--surface); }
+    .nav-btn.active { color: var(--text-main); background: var(--surface-hover); border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+
+    .nav-media { display: flex; align-items: center; gap: 14px; }
+    .media-icon { color: var(--text-muted); font-size: 1.1rem; transition: var(--transition); text-decoration: none; cursor: pointer; }
+    .media-icon:hover { color: var(--text-main); transform: translateY(-1px); }
+    .sidebar-trigger { color: var(--text-muted); padding: 8px 10px; background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); }
+    .sidebar-trigger:hover { background: var(--surface-hover); color: var(--text-main); }
+
+    /* ── SIDEBAR (QUICK LINKS) ── */
+    #sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: var(--transition); z-index: 99; }
+    #sidebar-overlay.active { opacity: 1; pointer-events: auto; }
+    #quick-sidebar {
+      position: fixed; top: 0; right: -320px; width: 300px; height: 100vh; background: var(--surface);
+      border-left: 1px solid var(--border); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      box-shadow: -4px 0 24px rgba(0,0,0,0.05); z-index: 100; transition: var(--transition); padding: 30px 24px;
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    #quick-sidebar.active { right: 0; }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-weight: 500; color: var(--text-main); font-size: 0.95rem; }
+    .close-sidebar { background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; transition: var(--transition); }
+    .close-sidebar:hover { color: var(--text-main); }
+    
+    .sb-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; background: transparent; border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 400; transition: var(--transition); }
+    .sb-link i { font-size: 1rem; width: 20px; text-align: center; color: var(--text-muted); transition: var(--transition); }
+    .sb-link:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: translateX(-2px); }
+    .sb-link:hover i { color: var(--accent); }
+
+    /* GLOWING BLUE LINK (Muse.ai) */
+    .sb-link.glowing-blue {
+      color: #8ab4f8;
+      border-color: rgba(138, 180, 248, 0.4);
+      box-shadow: 0 0 10px rgba(138, 180, 248, 0.1);
+      background: rgba(138, 180, 248, 0.05);
+    }
+    .sb-link.glowing-blue i {
+      color: #8ab4f8;
+      text-shadow: 0 0 8px rgba(138, 180, 248, 0.8);
+    }
+    .sb-link.glowing-blue:hover {
+      background: rgba(138, 180, 248, 0.15);
+      border-color: #8ab4f8;
+      box-shadow: 0 0 15px rgba(138, 180, 248, 0.3);
+      text-shadow: 0 0 5px rgba(138, 180, 248, 0.5);
+    }
+
+    /* GLOWING BLUE APP TILE (Muse.ai) */
+    .app-tile.glowing-blue .app-icon {
+      color: #8ab4f8;
+      border-color: rgba(138, 180, 248, 0.4);
+      box-shadow: 0 0 10px rgba(138, 180, 248, 0.1);
+      background: rgba(138, 180, 248, 0.05);
+      text-shadow: 0 0 8px rgba(138, 180, 248, 0.8);
+    }
+    .app-tile.glowing-blue .app-label {
+      color: #8ab4f8;
+    }
+    .app-tile.glowing-blue:hover .app-icon {
+      background: rgba(138, 180, 248, 0.15);
+      border-color: #8ab4f8;
+      box-shadow: 0 0 15px rgba(138, 180, 248, 0.3);
+      color: #8ab4f8;
+    }
+    .app-tile.glowing-blue:hover .app-label {
+      color: #8ab4f8;
+      text-shadow: 0 0 5px rgba(138, 180, 248, 0.5);
+    }
+
+    /* ── FOCUS TIMER POPUP ── */
+    #timer-popup { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: var(--transition); }
+    #timer-popup.active { opacity: 1; pointer-events: auto; }
+    .timer-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; text-align: center; position: relative; min-width: 320px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transform: scale(0.95); transition: var(--transition); backdrop-filter: blur(20px); }
+    #timer-popup.active .timer-panel { transform: scale(1); }
+    .close-timer { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
+    .close-timer:hover { color: var(--text-main); }
+    .timer-panel h2 { color: var(--text-main); font-size: 1.5rem; margin-bottom: 24px; font-style: italic;}
+    .timer-display { font-size: 5rem; font-weight: 300; color: var(--text-main); font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 32px; letter-spacing: -0.02em;}
+    .timer-controls { display: flex; gap: 12px; justify-content: center; }
+    .pomo-btn { background: var(--surface-hover); color: var(--text-main); border: 1px solid var(--border); padding: 10px 24px; border-radius: 24px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: var(--transition); }
+    .pomo-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pomo-btn.alt { background: transparent; color: var(--text-muted); }
+    .pomo-btn.alt:hover { color: var(--text-main); border-color: var(--border-hover); background: var(--surface-hover); }
+
+    /* ── MAIN CONTENT ── */
+    main.content-area { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 40px; position: relative; }
+    main.content-area::-webkit-scrollbar { width: 4px; }
+    main.content-area::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 4px; }
+
+    .view-section { display: none; animation: slideFade 0.5s ease forwards; max-width: 1100px; margin: 0 auto; }
+    .view-section.active { display: block; }
+    @keyframes slideFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .dashboard-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .greeting-area .sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: block; letter-spacing: 0.03em; }
+    .greeting-area .title { font-size: 2.2rem; letter-spacing: 0.01em; color: var(--text-main); font-style: italic; }
+    
+    .time-display { text-align: right; cursor: pointer; transition: var(--transition); user-select: none; }
+    .time-display h1 { font-size: 2.2rem; letter-spacing: -0.02em; line-height: 1; display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; font-family: 'Inter', sans-serif; font-weight: 300;}
+    .time-display h1 span.ampm { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+    .time-display p { color: var(--text-subtle); font-size: 0.85rem; margin-top: 8px; }
+
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 300px; gap: 32px; }
+    
+    .section-title { font-size: 0.75rem; font-weight: 500; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; font-family: 'Inter', sans-serif; display: flex; justify-content: space-between; align-items: center; }
+    .panel { background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(12px); padding: 20px; border-radius: var(--radius-lg); transition: var(--transition); }
+    .panel:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+
+    /* Cozy focus card */
+    .cozy-card { background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 32px; text-align: center; }
+    .cozy-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text-main); font-style: italic;}
+    .cozy-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; font-family: 'Inter', sans-serif; }
+
+    /* ── WIDGETS (LEFT) ── */
+    .day-progress-container { margin-bottom: 32px; }
+    .progress-track { width: 100%; height: 6px; background: var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 6px; width: 0%; transition: width 1s ease-out; opacity: 0.8; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-subtle); font-weight: 500; }
+
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .app-tile { display: flex; flex-direction: column; align-items: center; text-decoration: none; gap: 10px; outline: none; }
+    .app-icon { width: 50px; height: 50px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-muted); transition: var(--transition); }
+    .app-tile:hover .app-icon { transform: translateY(-3px); background: var(--surface-hover); border-color: var(--border-hover); color: var(--text-main); }
+    .app-label { font-size: 0.75rem; font-weight: 400; color: var(--text-subtle); transition: var(--transition); }
+    .app-tile:hover .app-label { color: var(--text-main); }
+
+    .divider { text-align: center; letter-spacing: 12px; font-size: 0.8rem; margin: 10px 0 30px; color: var(--text-subtle); opacity: 0.5; }
+
+    /* ── SPLIT GRID (SCRATCHPAD & REMINDERS) ── */
+    .split-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .widget-col { display: flex; flex-direction: column; }
+    .widget-col .panel { flex: 1; display: flex; flex-direction: column; }
+    @media (max-width: 800px) { .split-widgets { grid-template-columns: 1fr; } }
+
+    /* Scratchpad */
+    .scratchpad-wrap { position: relative; padding-bottom: 40px; }
+    .scratchpad { flex: 1; width: 100%; min-height: 120px; background: transparent; border: none; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 0.85rem; resize: none; outline: none; line-height: 1.6; }
+    .scratchpad::placeholder { color: var(--text-subtle); font-style: italic; }
+    .copy-btn { position: absolute; bottom: 12px; right: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.75rem; cursor: pointer; transition: var(--transition); }
+    .copy-btn:hover { background: var(--surface-hover); color: var(--text-main); border-color: var(--border-hover); }
+
+    /* Reminders */
+    .reminders-list { flex: 1; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 5px; margin-bottom: 12px; }
+    .reminder-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: transparent; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: var(--transition); }
+    .reminder-item:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .reminder-item.removing { opacity: 0; transform: translateX(10px); }
+    .checkbox { width: 16px; height: 16px; border: 1.5px solid var(--text-subtle); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition); }
+    .reminder-item:hover .checkbox { border-color: var(--accent); }
+    .reminder-item.removing .checkbox { background: var(--accent); border-color: var(--accent); }
+    .reminder-text { font-size: 0.85rem; font-weight: 400; color: var(--text-main); }
+    .add-reminder input { width: 100%; background: transparent; border: none; border-bottom: 1px dashed var(--border); padding: 8px 4px; color: var(--text-main); font-family: inherit; font-size: 0.85rem; transition: var(--transition); }
+    .add-reminder input:focus { border-color: var(--accent); outline: none; }
+    .add-reminder input::placeholder { color: var(--text-subtle); font-style: italic; }
+
+    /* ── WIDGETS (RIGHT) ── */
+    .weather-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .weather-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; display: flex; align-items: center; gap: 16px; transition: var(--transition); }
+    .weather-card:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .wx-icon { font-size: 1.4rem; color: var(--text-muted); width: 30px; text-align: center; }
+    .wx-info { flex: 1; }
+    .wx-temp { font-size: 1.1rem; font-weight: 500; color: var(--text-main); line-height: 1; margin-bottom: 4px; }
+    .wx-loc { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 500; }
+    .wx-desc { font-size: 0.75rem; color: var(--text-subtle); margin-top: 2px; }
+
+    .traffic-widget { margin-bottom: 32px; }
+    .traffic-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; transition: var(--transition); }
+    .traffic-card:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .traffic-header { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 500; margin-bottom: 12px; color: var(--text-main); }
+    .traffic-header i { color: var(--text-muted); }
+    .traffic-actions { display: flex; gap: 10px; }
+    .live-map-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid var(--border); color: var(--text-main); text-decoration: none; padding: 10px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500; transition: var(--transition); }
+    .live-map-btn:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--accent); }
+
+    /* ── STATS TAB ── */
+    #view-stats .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .chart-panel { display: flex; flex-direction: column; }
+    .chart-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px;}
+    .chart-val { color: var(--text-main); }
+    .chart-box { height: 100px; display: flex; align-items: flex-end; gap: 4px; padding-bottom: 4px; }
+    .chart-bar { flex: 1; border-radius: 4px 4px 0 0; transition: height 0.4s ease; opacity: 0.6; }
+    .chart-bar.cpu { background: var(--accent); }
+    .chart-bar.ram { background: var(--secondary); }
+    
+    .sys-diag-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; font-family: monospace; font-size: 0.85rem;}
+    .diag-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); color: var(--text-main); }
+    .diag-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .diag-item span.lbl { color: var(--text-muted); }
+
+    /* ── SECRET PAGE (KONAMI) ── */
+    #view-secret { display: none; animation: slideFade 0.5s ease forwards; max-width: 700px; margin: 0 auto; text-align: center;}
+    #view-secret.active { display: block; }
+    .secret-header { color: var(--text-main); font-size: 1.6rem; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font-style: italic;}
+    #secret-notes { width: 100%; height: 250px; background: rgba(0,0,0,0.1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; color: var(--text-main); font-family: monospace; font-size: 0.85rem; resize: none; outline: none; margin-bottom: 20px; line-height: 1.6;}
+    #secret-notes:focus { border-color: var(--accent); }
+    .bank-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-main); padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: var(--transition); }
+    .bank-btn:hover { background: var(--surface); border-color: var(--accent); }
+
+    /* ── STANDBY MODE ── */
+    #standby-screen { position: fixed; inset: 0; background: var(--bg-grad); z-index: 99999; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+    #standby-screen.active { opacity: 1; pointer-events: auto; }
+    #standby-clock { font-size: 6rem; font-weight: 300; letter-spacing: -0.02em; color: var(--text-main); font-family: 'Lora', serif; }
+    .standby-msg { margin-top: 16px; font-size: 1rem; color: var(--text-muted); font-style: italic; letter-spacing: 0.02em;}
+  </style>
+</head>
+<body>
+
+<!-- ── POPUP TIMER OVERLAY ── -->
+<div id="timer-popup" class="overlay-popup">
+  <div class="timer-panel">
+    <button class="close-timer" onclick="closeTimer()"><i class="fa-solid fa-xmark"></i></button>
+    <h2>Focus Session</h2>
+    <div class="timer-display" id="popup-pomo-display">25:00</div>
+    <div class="timer-controls">
+      <button class="pomo-btn" id="popup-pomo-btn" onclick="togglePomodoro()">Start Session</button>
+      <button class="pomo-btn alt" onclick="resetPomodoro()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<aside id="quick-sidebar">
+  <div class="sidebar-header">
+    <span><i class="fa-solid fa-compass" style="color:var(--text-muted); margin-right:8px;"></i> Quick Hub</span>
+    <button class="close-sidebar" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="https://muse.ai/" target="_blank" class="sb-link glowing-blue"><i class="fa-solid fa-play"></i> Muse.ai</a>
+  <a href="https://www.remove.bg/" target="_blank" class="sb-link sb-removebg"><i class="fa-solid fa-eraser"></i> Remove.bg</a>
+  <a href="https://chat.openai.com/" target="_blank" class="sb-link sb-chatgpt"><i class="fa-solid fa-robot"></i> ChatGPT</a>
+  <a href="https://claude.ai/" target="_blank" class="sb-link sb-claude"><i class="fa-solid fa-brain"></i> Claude</a>
+  <a href="https://tidycal.com/" target="_blank" class="sb-link sb-tidycal"><i class="fa-regular fa-calendar-check"></i> TidyCal</a>
+  <a href="https://tampabluemoonstudios.com/" target="_blank" class="sb-link sb-bluemoon"><i class="fa-solid fa-moon"></i> Blue Moon</a>
+  <a href="https://docs.google.com/" target="_blank" class="sb-link sb-docs"><i class="fa-solid fa-file-word"></i> Docs</a>
+  <a href="https://sheets.google.com/" target="_blank" class="sb-link sb-sheets"><i class="fa-solid fa-table-cells"></i> Sheets</a>
+  <a href="https://mail.yahoo.com/" target="_blank" class="sb-link sb-yahoo"><i class="fa-brands fa-yahoo"></i> Yahoo</a>
+  <a href="https://reddit.com/" target="_blank" class="sb-link sb-reddit"><i class="fa-brands fa-reddit-alien"></i> Reddit</a>
+  <a href="https://instagram.com/" target="_blank" class="sb-link sb-ig"><i class="fa-brands fa-instagram"></i> Instagram</a>
+</aside>
+
+<div id="app-shell">
+  <header class="top-nav">
+    <div class="nav-brand">
+      <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+      <i class="fa-solid fa-leaf fallback-icon" style="display: none;"></i> 
+      Command Center
+    </div>
+    
+    <nav class="nav-center">
+      <button class="nav-btn active" data-target="view-home">Dashboard</button>
+      <button class="nav-btn" data-target="view-reminders">Reminders</button>
+      <button class="nav-btn" data-target="view-stats">Metrics</button>
+    </nav>
+    
+    <div class="nav-media">
+      <a href="https://youtube.com" target="_blank" class="media-icon youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://spotify.com" target="_blank" class="media-icon spotify" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
+      <button class="media-icon" id="theme-toggle" title="Toggle Theme" style="background:none; border:none;"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button class="media-icon" id="standby-toggle" title="Rest Mode" style="background:none; border:none;"><i class="fa-solid fa-moon"></i></button>
+      <button class="media-icon" onclick="openTimer()" title="Focus Timer" style="background:none; border:none;"><i class="fa-solid fa-stopwatch"></i></button>
+      <button class="sidebar-trigger" onclick="toggleSidebar()" title="Open Hub" style="margin-left: 5px;"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </header>
+
+  <main class="content-area">
+    
+    <!-- DASHBOARD VIEW -->
+    <section id="view-home" class="view-section active">
+      <header class="dashboard-header">
+        <div class="greeting-area">
+          <span class="sub">Personal Workspace</span>
+          <span class="title" id="greeting-text">Welcome back.</span>
+        </div>
+        <div class="time-display" id="time-widget" title="Click to toggle 12h/24h time">
+          <h1 id="clock">00:00 <span class="ampm" id="ampm"></span></h1>
+          <p id="date">Loading date...</p>
+        </div>
+      </header>
+
+      <div class="dashboard-grid">
+        <!-- MAIN COLUMN (Left) -->
+        <div class="main-column">
+          <h2 class="section-title"><span>Day Progress</span><span id="day-progress-text">0%</span></h2>
+          <div class="day-progress-container">
+            <div class="progress-track"><div class="progress-fill" id="day-progress-bar"></div></div>
+            <div class="progress-labels"><span>Sunrise</span><span>Sunset</span></div>
+          </div>
+
+          <h2 class="section-title">Essentials</h2>
+          <div class="apps-grid">
+            <a class="app-tile gemini" href="https://gemini.google.com/" target="_blank"><div class="app-icon"><i class="fa-solid fa-star"></i></div><span class="app-label">Gemini</span></a>
+            <a class="app-tile gmail" href="https://mail.google.com" target="_blank"><div class="app-icon"><i class="fa-solid fa-envelope"></i></div><span class="app-label">Gmail</span></a>
+            <a class="app-tile muse glowing-blue" href="https://muse.ai/" target="_blank"><div class="app-icon"><i class="fa-solid fa-play"></i></div><span class="app-label">Muse.ai</span></a>
+            <a class="app-tile amazon" href="https://amazon.com" target="_blank"><div class="app-icon"><i class="fa-brands fa-amazon"></i></div><span class="app-label">Amazon</span></a>
+          </div>
+
+          <div class="divider">✦ ✦ ✦</div>
+
+          <!-- SPLIT GRID FOR SCRATCHPAD & REMINDERS -->
+          <div class="split-widgets">
+            <div class="widget-col">
+              <h2 class="section-title">Scratchpad</h2>
+              <div class="panel scratchpad-wrap">
+                <textarea class="scratchpad" id="quick-pad" placeholder="Jot down quick thoughts..."></textarea>
+                <button class="copy-btn" onclick="copyScratchpad(this)">Copy</button>
+              </div>
+            </div>
+
+            <div class="widget-col">
+              <h2 class="section-title">Up Next</h2>
+              <div class="panel">
+                <div class="reminders-list" id="dashboard-reminders"></div>
+                <div class="add-reminder">
+                  <input type="text" id="dash-new-reminder" placeholder="Add a quick task..." onkeypress="if(event.key==='Enter') addReminder(this)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDE COLUMN (Right) -->
+        <aside class="side-column">
+          <div class="cozy-card">
+            <h3>Moment of Calm</h3>
+            <p>Take things one step at a time. Clear your mind, maintain focus, and navigate the day with intention.</p>
+          </div>
+
+          <h2 class="section-title">Atmosphere</h2>
+          <div class="weather-stack">
+            <div class="weather-card">
+              <i class="fa-solid fa-spinner fa-spin wx-icon" id="wx-icon-wc"></i>
+              <div class="wx-info"><div class="wx-temp" id="wx-temp-wc">--°</div><div class="wx-loc">Wesley Chapel</div><div class="wx-desc" id="wx-desc-wc">Fetching...</div></div>
+            </div>
+            <div class="weather-card">
+              <i class="fa-solid fa-spinner fa-spin wx-icon" id="wx-icon-tpa"></i>
+              <div class="wx-info"><div class="wx-temp" id="wx-temp-tpa">--°</div><div class="wx-loc">Tampa</div><div class="wx-desc" id="wx-desc-tpa">Fetching...</div></div>
+            </div>
+          </div>
+
+          <h2 class="section-title">Navigation</h2>
+          <div class="traffic-widget">
+            <div class="traffic-card">
+              <div class="traffic-header"><i class="fa-solid fa-location-dot"></i> Frequent Routes</div>
+              <div class="traffic-actions">
+                <a href="https://www.google.com/maps/dir//31188+Pendleton+Landing+Cir,+Wesley+Chapel,+FL" target="_blank" class="live-map-btn">Home</a>
+                <a href="https://www.google.com/maps/dir//SOFWERX,+Ybor,+Tampa,+FL" target="_blank" class="live-map-btn">Work</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- REMINDERS VIEW -->
+    <section id="view-reminders" class="view-section">
+      <h2 class="section-title serif" style="font-size: 1.4rem; margin-bottom: 24px; text-transform: none; letter-spacing: 0;">Master Task List</h2>
+      <div class="panel" style="max-width: 600px;">
+        <div class="reminders-list" id="full-reminders-list" style="max-height: 60vh; overflow-y: auto;"></div>
+        <div class="add-reminder" style="margin-top: 15px;">
+          <input type="text" id="full-new-reminder" placeholder="Add a new task... (Press Enter)" onkeypress="if(event.key==='Enter') addReminder(this)">
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="view-section">
+      <h2 class="section-title serif" style="font-size: 1.4rem; margin-bottom: 24px; text-transform: none; letter-spacing: 0;">System Metrics</h2>
+      
+      <div class="stats-grid">
+        <div class="panel chart-panel">
+          <div class="chart-header"><span>CPU Load</span> <span class="chart-val" id="cpu-chart-val">12%</span></div>
+          <div class="chart-box" id="cpu-chart"></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="chart-header"><span>Memory Alloc</span> <span class="chart-val" id="ram-chart-val">45%</span></div>
+          <div class="chart-box" id="ram-chart"></div>
+        </div>
+      </div>
+
+      <div class="sys-diag-panel">
+        <div id="adv-telemetry-dump"></div>
+      </div>
+    </section>
+
+    <!-- SECRET KONAMI VIEW -->
+    <section id="view-secret" class="view-section">
+      <h2 class="secret-header">The Vault <i class="fa-solid fa-key" style="font-size: 1rem; color: var(--text-muted);"></i></h2>
+      <div class="panel" style="max-width: 600px; margin: 0 auto;">
+        <textarea id="secret-notes" placeholder="Private notes (Auto-saves locally)..."></textarea>
+        <div style="text-align: right;">
+          <a href="https://www.growfinancial.org/" target="_blank" class="bank-btn"><i class="fa-solid fa-building-columns"></i> Financial Portal</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- STANDBY SCREEN -->
+<div id="standby-screen">
+  <div id="standby-clock">00:00</div>
+  <div class="standby-msg">Resting... Press any key to awaken.</div>
+</div>
+
+<script>
+/* ── SIDEBAR LOGIC ── */
+function toggleSidebar() {
+  document.getElementById('quick-sidebar').classList.toggle('active');
+  document.getElementById('sidebar-overlay').classList.toggle('active');
+}
+
+/* ── THEME, TIME & PROGRESS ── */
+let isMilitaryTime = localStorage.getItem('tbw_military') === 'true';
+
+function applyTheme(theme) {
+  if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+}
+
+function updateTime() {
+  const now = new Date(); const hrs24 = now.getHours(); const mins = now.getMinutes().toString().padStart(2, '0');
+  let displayHrs = hrs24; let ampmStr = "";
+  if (!isMilitaryTime) { displayHrs = hrs24 % 12 || 12; ampmStr = hrs24 >= 12 ? "PM" : "AM"; } 
+  else { displayHrs = displayHrs.toString().padStart(2, '0'); }
+  
+  document.getElementById('clock').innerHTML = `${displayHrs}:${mins} <span class="ampm">${ampmStr}</span>`;
+  document.getElementById('date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('standby-clock').textContent = `${displayHrs}:${mins}`;
+
+  let greeting = "Welcome back";
+  if (hrs24 >= 5 && hrs24 < 12) greeting = "Good morning"; else if (hrs24 >= 12 && hrs24 < 17) greeting = "Good afternoon"; else if (hrs24 >= 17 && hrs24 < 22) greeting = "Good evening"; else greeting = "Late night ops";
+  document.getElementById('greeting-text').textContent = `${greeting}, Kevin.`;
+
+  if (!localStorage.getItem('theme_override')) { if (hrs24 >= 7 && hrs24 < 18) applyTheme('light'); else applyTheme('dark'); }
+
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const percentComplete = ((now - startOfDay) / 86400000) * 100;
+  document.getElementById('day-progress-bar').style.width = `${percentComplete}%`;
+  document.getElementById('day-progress-text').textContent = `${Math.floor(percentComplete)}%`;
+}
+
+document.getElementById('time-widget').addEventListener('click', () => { isMilitaryTime = !isMilitaryTime; localStorage.setItem('tbw_military', isMilitaryTime); updateTime(); });
+document.getElementById('theme-toggle').addEventListener('click', () => { const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; applyTheme(newTheme); localStorage.setItem('theme_override', newTheme); });
+
+if(localStorage.getItem('theme_override')) applyTheme(localStorage.getItem('theme_override'));
+setInterval(updateTime, 1000); updateTime();
+
+/* ── WEATHER ── */
+const wmoCodes = { 0: { i: 'fa-sun', text: 'Clear' }, 1: { i: 'fa-cloud-sun', text: 'Mostly Clear' }, 2: { i: 'fa-cloud-sun', text: 'Partly Cloudy' }, 3: { i: 'fa-cloud', text: 'Overcast' }, 45: { i: 'fa-smog', text: 'Fog' }, 51: { i: 'fa-cloud-rain', text: 'Drizzle' }, 61: { i: 'fa-cloud-rain', text: 'Rain' }, 65: { i: 'fa-cloud-showers-heavy', text: 'Heavy Rain' }, 95: { i: 'fa-cloud-bolt', text: 'Storms' } };
+async function fetchWeather() {
+  try {
+    const [wc, tpa] = await Promise.all([ fetch('https://api.open-meteo.com/v1/forecast?latitude=28.28&longitude=-82.35&current_weather=true&temperature_unit=fahrenheit'), fetch('https://api.open-meteo.com/v1/forecast?latitude=27.95&longitude=-82.45&current_weather=true&temperature_unit=fahrenheit') ]);
+    const dataWC = await wc.json(); const dataTpa = await tpa.json();
+    function applyWx(id, data) {
+      const cw = data.current_weather; const meta = wmoCodes[cw.weathercode] || { i: 'fa-cloud', text: 'Varied' };
+      document.getElementById(`wx-temp-${id}`).textContent = `${Math.round(cw.temperature)}°`; document.getElementById(`wx-desc-${id}`).textContent = meta.text; document.getElementById(`wx-icon-${id}`).className = `fa-solid ${meta.i} wx-icon`;
+    }
+    applyWx('wc', dataWC); applyWx('tpa', dataTpa);
+  } catch (err) { console.log("Weather offline"); }
+}
+fetchWeather(); setInterval(fetchWeather, 30 * 60 * 1000);
+
+/* ── NAVIGATION & SCRATCHPAD ── */
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); e.target.classList.add('active');
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.getElementById(e.target.getAttribute('data-target')).classList.add('active');
+  });
+});
+
+const quickPad = document.getElementById('quick-pad');
+quickPad.value = localStorage.getItem('tbw_quickpad') || '';
+quickPad.addEventListener('input', () => localStorage.setItem('tbw_quickpad', quickPad.value));
+function copyScratchpad(btn) { navigator.clipboard.writeText(quickPad.value); const origText = btn.innerHTML; btn.innerHTML = 'Copied!'; setTimeout(() => { btn.innerHTML = origText; }, 2000); }
+
+/* ── REMINDERS ── */
+let reminders = JSON.parse(localStorage.getItem('tbw_reminders')) || [];
+function saveReminders() { localStorage.setItem('tbw_reminders', JSON.stringify(reminders)); }
+function renderReminders() {
+  const dashList = document.getElementById('dashboard-reminders'); const fullList = document.getElementById('full-reminders-list');
+  if(reminders.length === 0) { dashList.innerHTML = '<div style="color:var(--text-subtle); font-style:italic; font-size: 0.85rem; padding: 5px;">All caught up.</div>'; fullList.innerHTML = '<div style="color:var(--text-subtle); font-style:italic; font-size: 0.9rem; padding: 10px;">Task list is empty.</div>'; return; }
+  dashList.innerHTML = ''; fullList.innerHTML = '';
+  reminders.forEach((rem, i) => {
+    const html = `<div class="reminder-item" id="rem-${rem.id}" onclick="deleteRem(${rem.id})"><div class="checkbox"></div><div class="reminder-text">${rem.text}</div></div>`;
+    fullList.innerHTML += html; if (i < 4) dashList.innerHTML += html; 
+  });
+}
+function deleteRem(id) { const els = document.querySelectorAll(`#rem-${id}`); els.forEach(el => el.classList.add('removing')); setTimeout(() => { reminders = reminders.filter(r => r.id !== id); saveReminders(); renderReminders(); }, 300); }
+function addReminder(inputElement) { const text = inputElement.value.trim(); if (text) { reminders.push({ id: Date.now(), text }); inputElement.value = ''; saveReminders(); renderReminders(); } }
+renderReminders();
+
+/* ── FOCUS TIMER ── */
+let pomoTime = 25 * 60; 
+let pomoInterval = null; 
+let isFocusing = false;
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playAlarm() {
+  if (!audioCtx) return;
+  try {
+    for(let i=0; i<3; i++) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime + i*0.3);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime + i*0.3);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i*0.3 + 0.2);
+      osc.start(audioCtx.currentTime + i*0.3);
+      osc.stop(audioCtx.currentTime + i*0.3 + 0.25);
+    }
+  } catch(e) {}
+}
+
+function formatPomo(seconds) { 
+  const m = Math.floor(seconds / 60).toString().padStart(2, '0'); 
+  const s = (seconds % 60).toString().padStart(2, '0'); 
+  return `${m}:${s}`; 
+}
+
+function openTimer() {
+  document.getElementById('timer-popup').classList.add('active');
+  document.body.classList.add('focus-mode');
+}
+
+function closeTimer() {
+  document.getElementById('timer-popup').classList.remove('active');
+  if (!isFocusing) document.body.classList.remove('focus-mode');
+}
+
+function resetPomodoro() {
+  clearInterval(pomoInterval);
+  isFocusing = false;
+  pomoTime = 25 * 60;
+  document.getElementById('popup-pomo-display').textContent = formatPomo(pomoTime);
+  document.getElementById('popup-pomo-btn').textContent = "Start Session";
+  document.title = "Command Center";
+  if (!document.getElementById('timer-popup').classList.contains('active')) {
+     document.body.classList.remove('focus-mode');
+  }
+}
+
+function togglePomodoro() {
+  initAudio();
+  const btn = document.getElementById('popup-pomo-btn'); 
+  
+  if (isFocusing) { 
+    clearInterval(pomoInterval); 
+    isFocusing = false; 
+    btn.textContent = "Resume"; 
+    document.title = "Paused - " + formatPomo(pomoTime);
+  } 
+  else { 
+    isFocusing = true; 
+    btn.textContent = "Pause"; 
+    document.body.classList.add('focus-mode'); 
+    
+    document.title = formatPomo(pomoTime) + " - Focus";
+    pomoInterval = setInterval(() => { 
+      pomoTime--; 
+      const timeStr = formatPomo(pomoTime);
+      document.getElementById('popup-pomo-display').textContent = timeStr; 
+      document.title = timeStr + " - Focus";
+      
+      if (pomoTime <= 0) { 
+        playAlarm();
+        resetPomodoro();
+        setTimeout(() => alert("Great focus session! Time to rest your eyes."), 100);
+      } 
+    }, 1000); 
+  }
+}
+
+/* ── STATS TAB ── */
+let cpuData = Array(20).fill(10);
+let ramData = Array(20).fill(40);
+
+function drawChart(containerId, data, colorClass) {
+  const html = data.map(val => `<div class="chart-bar ${colorClass}" style="height: ${val}%;"></div>`).join('');
+  document.getElementById(containerId).innerHTML = html;
+}
+
+setInterval(() => {
+  const cpu = Math.floor(Math.random() * 20) + 10; const ram = Math.floor(Math.random() * 15) + 40;
+  cpuData.shift(); cpuData.push(cpu); ramData.shift(); ramData.push(ram);
+  
+  document.getElementById('cpu-chart-val').textContent = `${cpu}%`;
+  document.getElementById('ram-chart-val').textContent = `${ram}%`;
+  
+  if(document.getElementById('view-stats').classList.contains('active')){
+    drawChart('cpu-chart', cpuData, 'cpu');
+    drawChart('ram-chart', ramData, 'ram');
+  }
+}, 2000);
+
+function generateTelemetry() {
+  const dump = document.getElementById('adv-telemetry-dump'); let html = '';
+  const addDiag = (label, val) => { html += `<div class="diag-item"><span class="lbl">${label}</span> <span>${val}</span></div>`; };
+
+  addDiag('Platform', navigator.platform || 'Unknown');
+  addDiag('Logical Cores', navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Cores` : 'Unknown');
+  addDiag('Device Memory', navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'Unknown');
+  addDiag('Resolution', `${window.screen.width} x ${window.screen.height}`);
+  
+  if(navigator.connection) { addDiag('Network', navigator.connection.effectiveType || 'Unknown'); addDiag('Downlink', `${navigator.connection.downlink} Mbps`); } 
+  else { addDiag('Network Status', navigator.onLine ? 'Online' : 'Offline'); }
+
+  dump.innerHTML = html;
+  if ('getBattery' in navigator) {
+    navigator.getBattery().then(bat => {
+      const batDiv = document.createElement('div'); batDiv.className = 'diag-item';
+      const updateBat = () => { const isCharging = bat.charging ? ' (Charging)' : ''; batDiv.innerHTML = `<span class="lbl">Battery</span> <span style="color:${bat.level > 0.2 ? 'var(--text-main)' : 'var(--danger)'};">${Math.round(bat.level * 100)}% ${isCharging}</span>`; };
+      bat.addEventListener('levelchange', updateBat); bat.addEventListener('chargingchange', updateBat); updateBat(); dump.appendChild(batDiv);
+    });
+  }
+}
+generateTelemetry();
+
+/* ── KONAMI & SECRET NOTES ── */
+const notesEl = document.getElementById('secret-notes'); notesEl.value = localStorage.getItem('tbw_secret_notes') || ''; notesEl.addEventListener('input', () => { localStorage.setItem('tbw_secret_notes', notesEl.value); });
+
+const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let konamiIndex = 0;
+document.addEventListener('keydown', (e) => {
+  if (e.key === konamiCode[konamiIndex]) { konamiIndex++; if (konamiIndex === konamiCode.length) { document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active')); document.getElementById('view-secret').classList.add('active'); konamiIndex = 0; } } 
+  else konamiIndex = 0;
+});
+
+/* ── STANDBY MODE ── */
+const standbyScreen = document.getElementById('standby-screen');
+document.getElementById('standby-toggle').addEventListener('click', () => standbyScreen.classList.add('active'));
+standbyScreen.addEventListener('click', () => standbyScreen.classList.remove('active'));
+document.addEventListener('keydown', () => standbyScreen.classList.remove('active'));
+</script>
+
+<!-- Cinematic intro opener: shiny K only -->
+<style>
+#kdIntro{position:fixed;inset:0;z-index:100000;background:radial-gradient(120% 90% at 50% 0%,#4a3b33 0%,#2a2422 58%,#171210 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s}
+#kdIntro.done{opacity:0;pointer-events:none!important;visibility:hidden}
+.kd-logo{width:clamp(160px,30vw,280px);height:auto;filter:drop-shadow(0 0 42px rgba(207,168,138,.65));animation:kdLogo 1.1s cubic-bezier(.22,1,.36,1) both,kdFloat 1.8s ease-in-out infinite alternate}
+.kd-glare{opacity:0;animation:kdGlare 1.7s ease-in-out infinite}
+@keyframes kdLogo{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes kdFloat{from{margin-top:0}to{margin-top:-12px}}
+@keyframes kdGlare{0%,55%{opacity:0;transform:translateX(-46px)}70%{opacity:.85}100%{opacity:0;transform:translateX(46px)}}
+@media (prefers-reduced-motion:reduce){#kdIntro *{animation:none!important;transition:none!important}}
+</style>
+<div id="kdIntro" role="dialog" aria-label="Intro">
+  <svg class="kd-logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="kdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e8"/><stop offset=".45" stop-color="#cfa88a"/><stop offset=".62" stop-color="#fffaf0"/><stop offset="1" stop-color="#8b6d5c"/></linearGradient></defs><text x="60" y="92" text-anchor="middle" font-size="96" font-weight="950" fill="url(#kdGold)" font-family="Inter,system-ui,sans-serif">K</text><path class="kd-glare" d="M28 104L82 8h14L42 104z" fill="#fff"/></svg>
+</div>
+<script>
+(() => {
+  const ci = document.getElementById('kdIntro');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+  const finish = () => { clearTimeout(timer); ci.classList.add('done'); ci.style.pointerEvents='none'; setTimeout(()=>ci.remove(),850); };
+  const play = () => { clearTimeout(timer); if(!ci.isConnected) document.body.appendChild(ci); ci.hidden=false; ci.style.pointerEvents=''; ci.classList.remove('done'); void ci.offsetWidth; timer=setTimeout(finish, reduced?100:2600); };
+  ci.addEventListener('click', finish);
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && ci.isConnected) finish(); });
+  play();
+})();
+</script>
+</body>
+</html>

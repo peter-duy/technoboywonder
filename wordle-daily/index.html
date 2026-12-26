@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wordle</title>
+<style>
+:root{--green:#6aaa64;--yellow:#c9b458;--gray:#787c7e;--key:#d3d6da;--border:#d3d6da;--filled:#878a8c;--bg:#fff;--ink:#1a1a1b;--muted:#5f6368;--line:#d3d6da}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+body.dark{--bg:#121213;--ink:#fff;--key:#818384;--border:#3a3a3c;--filled:#565758;--gray:#3a3a3c;--muted:#b8babb;--line:#3a3a3c}
+body.hc{--green:#f5793a;--yellow:#85c0f9}
+header{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;max-width:1100px;margin:0 auto}
+.icon-btn{background:none;border:0;font-size:22px;width:42px;height:42px;border-radius:50%}
+.icon-btn:hover{background:rgba(128,128,128,.15)}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:34px;letter-spacing:.06em;margin:0;text-align:center}
+.head-side{display:flex;gap:2px;min-width:88px}
+.head-side.right{justify-content:flex-end}
+main{max-width:520px;margin:0 auto;padding:10px 10px 22px;display:flex;flex-direction:column;align-items:center;min-height:calc(100dvh - 58px)}
+#dateLine{font-size:14px;color:var(--muted);text-align:center;margin-top:4px}
+#updatedLine{font-size:12px;color:var(--muted);text-align:center;margin-top:3px}
+#board{display:grid;grid-template-rows:repeat(6,1fr);gap:5px;width:min(330px,86vw);aspect-ratio:5/6;margin:14px auto 18px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.tile{border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;text-transform:uppercase;user-select:none}
+.tile.filled{border-color:var(--filled);animation:pop .1s}
+.tile.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tile.present{background:var(--yellow);border-color:var(--yellow);color:#fff}
+.tile.absent{background:var(--gray);border-color:var(--gray);color:#fff}
+@keyframes pop{50%{transform:scale(1.08)}}
+.row.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#keyboard{width:min(500px,100%);margin-top:auto}
+.kb-row{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.key{flex:1;max-width:46px;height:56px;border:0;border-radius:4px;background:var(--key);font-weight:700;font-size:14px;text-transform:uppercase;padding:0}
+.key.wide{flex:1.55;max-width:72px;font-size:12px}
+.key.correct{background:var(--green);color:#fff}.key.present{background:var(--yellow);color:#fff}.key.absent{background:var(--gray);color:#fff}
+#toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+[hidden]{display:none!important}
+.modal{background:var(--bg);color:var(--ink);width:min(440px,100%);max-height:90dvh;overflow:auto;border-radius:10px;padding:24px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal h2{text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:17px;margin:0 0 18px}
+.close{position:absolute;right:8px;top:8px;background:none;border:0;font-size:24px;width:40px;height:40px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-bottom:20px}
+.stats-grid b{font-size:32px;display:block;font-weight:500}.stats-grid span{font-size:12px;color:var(--muted)}
+.dist-row{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.dist-bar{background:var(--gray);color:#fff;font-weight:700;text-align:right;padding:2px 7px;min-width:24px}
+.dist-bar.hl{background:var(--green)}
+.end-actions{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+#countdown{font-size:26px;font-weight:600;text-align:center}.end-actions small{display:block;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+#shareBtn{background:var(--green);color:#fff;border:0;border-radius:24px;padding:13px 24px;font-weight:700;font-size:16px}
+.example{display:flex;gap:5px;margin:10px 0}.example .tile{width:40px;height:40px;font-size:22px}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.setting small{display:block;color:var(--muted);margin-top:3px}
+.switch{width:52px;height:30px;border-radius:15px;border:0;background:#878a8c;position:relative;flex:none}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true]{background:var(--green)}.switch[aria-checked=true]::after{left:25px}
+#winOverlay{background:radial-gradient(circle at 50% 35%,rgba(255,215,0,.35),rgba(20,0,60,.78) 65%);backdrop-filter:blur(3px);overflow:hidden;z-index:50}
+.win-stage{position:relative;width:min(340px,88vw);perspective:1100px;text-align:center}
+.pack{position:absolute;left:4%;right:4%;height:46%;z-index:3;background:linear-gradient(135deg,#ff2e88,#7b2ff7 45%,#00c2ff);border:3px solid rgba(255,255,255,.75);box-shadow:0 18px 40px rgba(0,0,0,.45);pointer-events:none}
+.pack::after{content:'✦ WORDLE ✦';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;letter-spacing:.22em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.pack-top{top:-4%;border-radius:18px 18px 4px 4px;animation:packTop 1.15s cubic-bezier(.2,.9,.25,1) .25s forwards}
+.pack-bottom{bottom:-4%;border-radius:4px 4px 18px 18px;animation:packBottom 1.15s cubic-bezier(.2,.9,.25,1) .25s forwards}
+@keyframes packTop{to{transform:translate(-58%,-118%) rotate(-24deg);opacity:0}}
+@keyframes packBottom{to{transform:translate(58%,118%) rotate(24deg);opacity:0}}
+.holo-card{position:relative;border-radius:22px;padding:10px;background:conic-gradient(from var(--a,0deg),#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#7b2ff7,#ff00c8,#ff004c);animation:unpack 1.25s cubic-bezier(.18,1.35,.32,1) both,rainbowSpin 3.2s linear 1.25s infinite,floaty 2.6s ease-in-out 1.4s infinite;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 55px rgba(255,0,200,.55),0 0 95px rgba(0,200,255,.45)}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rainbowSpin{to{--a:360deg}}
+@keyframes unpack{0%{transform:translateY(46%) scale(.55) rotateY(88deg) rotateZ(-7deg);opacity:0}55%{opacity:1}100%{transform:translateY(0) scale(1) rotateY(0) rotateZ(0);opacity:1}}
+@keyframes floaty{0%,100%{transform:rotateY(calc(-7deg + var(--tiltY,0deg))) rotateX(calc(3deg + var(--tiltX,0deg))) translateY(0)}50%{transform:rotateY(calc(8deg + var(--tiltY,0deg))) rotateX(calc(-3deg + var(--tiltX,0deg))) translateY(-9px)}}
+.holo-inner{position:relative;overflow:hidden;border-radius:15px;padding:24px 20px 20px;color:#1c1033;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.95),rgba(255,255,255,0) 42%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,240,180,.92) 32%,rgba(180,240,255,.92) 58%,rgba(255,190,240,.94));border:2px solid rgba(255,255,255,.9)}
+.holo-inner::before{content:'';position:absolute;inset:-65%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.95) 48%,rgba(255,0,200,.35) 52%,rgba(0,220,255,.4) 56%,transparent 66%);transform:translateX(-72%) rotate(8deg);animation:gloss 2.1s ease-in-out 1.05s infinite;pointer-events:none}
+.holo-inner::after{content:'✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧';position:absolute;inset:0;padding:10px;color:rgba(255,255,255,.95);font-size:19px;letter-spacing:18px;line-height:2.15;text-shadow:0 0 8px #ff00c8,0 0 14px #00c2ff;opacity:.75;animation:sparkleShift 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes gloss{0%{transform:translateX(-72%) rotate(8deg)}55%,100%{transform:translateX(72%) rotate(8deg)}}
+@keyframes sparkleShift{from{transform:translate(-7px,-5px) scale(1)}to{transform:translate(7px,6px) scale(1.06)}}
+.holo-rarity{position:relative;z-index:1;font-size:13px;font-weight:900;letter-spacing:.28em;background:linear-gradient(90deg,#ff004c,#ff8a00,#00a86b,#007bff,#7b2ff7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.holo-title{position:relative;z-index:1;font-family:Georgia,serif;font-size:39px;margin:8px 0 4px;text-shadow:0 2px 0 #fff,0 5px 16px rgba(123,47,247,.45)}
+.holo-word{position:relative;z-index:1;display:flex;gap:6px;justify-content:center;margin:17px 0 13px}
+.holo-word span{width:47px;height:47px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(145deg,#8ee06f,#3f9e4d);border:2px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 5px rgba(255,255,255,.75),0 6px 14px rgba(0,0,0,.22);color:#fff;font-size:27px;font-weight:900}
+.holo-meta{position:relative;z-index:1;font-weight:700;color:#4a2b7a}
+.holo-stars{position:relative;z-index:1;font-size:24px;letter-spacing:7px;color:#ffb400;text-shadow:0 1px 0 #fff,0 0 13px rgba(255,180,0,.9);margin-top:8px}
+#collectBtn{position:relative;z-index:4;margin-top:24px;border:0;border-radius:999px;padding:14px 34px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff2e88,#7b2ff7,#00a8ff);box-shadow:0 12px 30px rgba(123,47,247,.55),inset 0 2px 4px rgba(255,255,255,.65);animation:collectIn .55s ease 1.15s both}
+#collectBtn:active{transform:scale(.96)}
+@keyframes collectIn{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
+.confetti{position:absolute;top:-4vh;width:10px;height:16px;border-radius:3px;z-index:2;animation:confettiFall linear forwards;pointer-events:none}
+@keyframes confettiFall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}
+.row.almost{animation:almostShake .65s ease}.row.almost .tile{box-shadow:0 0 0 2px rgba(255,180,0,.85),0 0 18px rgba(255,180,0,.75)}@keyframes almostShake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-7px) rotate(-1.2deg)}30%{transform:translateX(7px) rotate(1.2deg)}45%{transform:translateX(-5px) rotate(-.8deg)}60%{transform:translateX(5px) rotate(.8deg)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}#modeBar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:9px;flex-wrap:wrap}.mode-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px}.mode-btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}#modeLine{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;min-height:15px}.holo-card{--tiltX:0deg;--tiltY:0deg;--mx:50%;--my:50%;will-change:transform;touch-action:none} @media(prefers-reduced-motion:reduce){.holo-card,.pack,.holo-inner::before,.holo-inner::after,#collectBtn{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media(min-width:721px){header{height:66px;max-width:1200px;padding:0 22px}header h1{font-size:40px}.icon-btn{width:46px;height:46px;font-size:24px}main{max-width:680px;padding:14px 16px 18px;min-height:0}#dateLine{font-size:16px}#updatedLine{font-size:13px}#board{width:min(410px,92vw,calc((100dvh - 355px)*0.8333));gap:6px;margin:16px auto 20px}.row{gap:6px}.tile{font-size:38px;border-radius:3px}#keyboard{width:min(580px,100%);margin-top:0}.kb-row{gap:7px;margin-bottom:9px}.key{max-width:52px;height:62px;font-size:16px;border-radius:6px}.key.wide{max-width:82px;font-size:13px}.key:hover{filter:brightness(.96)}button:focus-visible{outline:3px solid #4c9aff;outline-offset:2px}.mode-btn{padding:9px 20px;font-size:14px}}@media(min-width:721px) and (max-height:820px){header{height:56px}header h1{font-size:32px}main{padding-top:8px}#board{width:min(340px,92vw,calc((100dvh - 300px)*0.8333));margin:10px auto 14px}.tile{font-size:30px}.key{height:50px}.kb-row{margin-bottom:7px}}@media(max-width:720px){main{min-height:calc(100dvh - 58px)}#keyboard{margin-top:auto}} @media(max-width:480px){header h1{font-size:28px}.head-side{min-width:76px}.key{height:52px}.tile{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+<div class="head-side"><button class="icon-btn" id="helpBtn" aria-label="How to play">?</button></div>
+<h1>Wordle</h1>
+<div class="head-side right"><button class="icon-btn" id="statsBtn" aria-label="Statistics">▦</button><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+</header>
+<main>
+<div id="dateLine"></div>
+<div id="updatedLine">Updated as of Dec 25, 2026 at 4:00 AM EST</div><div id="modeBar"><button class="mode-btn" id="dailyBtn" aria-pressed="true">Daily</button><button class="mode-btn" id="practiceBtn" aria-pressed="false">Practice</button><button class="mode-btn" id="newWordBtn" hidden>↻ New word</button></div><div id="modeLine">Daily puzzle</div><div id="wordCount" style="font-size:11px;color:var(--muted)"></div>
+<div id="board" aria-label="Wordle board"></div>
+<div id="keyboard" aria-label="Keyboard"></div>
+</main>
+<div id="toast" role="status"></div>
+<div class="overlay" id="helpOverlay" hidden><div class="modal"><button class="close" data-close aria-label="Close">×</button><h2>How to play</h2><p>Guess the Wordle in 6 tries.</p><ul><li>Each guess must be a valid 5-letter word.</li><li>The color of the tiles will change to show how close your guess was to the word.</li></ul><p><b>Examples</b></p><div class="example"><div class="tile correct">W</div><div class="tile">E</div><div class="tile">A</div><div class="tile">R</div><div class="tile">Y</div></div><p><b>W</b> is in the word and in the correct spot.</p><div class="example"><div class="tile">P</div><div class="tile present">I</div><div class="tile">L</div><div class="tile">L</div><div class="tile">S</div></div><p><b>I</b> is in the word but in the wrong spot.</p><div class="example"><div class="tile">V</div><div class="tile">A</div><div class="tile">G</div><div class="tile absent">U</div><div class="tile">E</div></div><p><b>U</b> is not in the word in any spot.</p><p>A new puzzle is released daily at midnight Eastern.</p></div></div>
+<div class="overlay" id="statsOverlay" hidden><div class="modal"><button class="close" data-close aria-label="Close">×</button><h2>Statistics</h2><div class="stats-grid"><div><b id="stPlayed">0</b><span>Played</span></div><div><b id="stWin">0</b><span>Win %</span></div><div><b id="stStreak">0</b><span>Current Streak</span></div><div><b id="stMax">0</b><span>Max Streak</span></div></div><h2>Guess distribution</h2><div id="dist"></div><div class="end-actions" id="endActions" hidden><div><small>Next Wordle</small><div id="countdown">--:--:--</div></div><button id="shareBtn">Share</button></div></div></div>
+<div class="overlay" id="settingsOverlay" hidden><div class="modal"><button class="close" data-close aria-label="Close">×</button><h2>Settings</h2><div class="setting"><div>Dark theme<small>Use a dark background</small></div><button class="switch" id="darkToggle" role="switch" aria-checked="false" aria-label="Dark theme"></button></div><div class="setting"><div>High contrast mode<small>For improved color vision</small></div><button class="switch" id="hcToggle" role="switch" aria-checked="false" aria-label="High contrast mode"></button></div></div></div>
+<div class="overlay" id="winOverlay" hidden><div class="win-stage"><div class="pack pack-top"></div><div class="pack pack-bottom"></div><div class="holo-card"><div class="holo-inner"><div class="holo-rarity">✦ HOLOGRAPHIC RARE ✦</div><div class="holo-title">You Win!</div><div class="holo-word" id="holoWord"></div><div class="holo-meta" id="holoMeta"></div><div class="holo-stars">★★★★★</div></div></div><button id="collectBtn">✨ Collect Card ✨</button></div></div>
+<script>
+const DAILY = { "2026-12-25": "eXJyZW0=", "2026-12-26": "dHNvcmY=" };
+const ANSWERS = "cigar rebut sissy humph awake blush focal evade naval serve heath dwarf model karma stink grade quiet bench abate feign major death fresh crust stool colon abase maven lynch wrong night crass grass mouth flirt denim stout panel crimp spade vapor crone spout wring shone heart pearl puppy kazoo press lymph album fling goner gouge watch abhor moult stead alike repel exalt nymph found shirk mazer ovate lobby phony rondo quake rhyme chunk minty stamp credo aphid tryst midge power elope cinch mated blend event augur stare glare braid stank blink brink flint plumb crumb swirl twirl learn yearn meant dealt dream cream gleam steam plead bread tread dread spree three agree treed freer green greed greet sweet fleet sheet sheep sleep sweep creep bleep breed steed speed spied dried tried cried fried pried plied glade blade shade trade waded faded frost carol crane slate trace crate least stare arise raise irate audio adieu ouija later alter alert leant slant plant grant brand stand grand bland gland flake flame blame frame shame stake snake shake quake bravo delta tango mango lemon melon berry cherry peach grape apple olive onion garlic pepper ginger honey sugar candy cocoa coffee tea".split(' ');
+const GUESSES = "about above abuse actor acute admit adopt adore adorn adult after again agent agile aging agree ahead aisle alarm album alert algae alias alien align alike alive alley allow alloy alone aloud alpha altar alter amber amend ample amuse angel angle angry ankle annex annoy anode antic anvil aorta apart aphid aping apple apply apron aptly arbor ardor arena argue arise armor aroma arose array arrow arson ashen aside askew aspen asset astir atlas atoll atone attic audio audit augur auntie aural auric avail avert avoid await awake award aware awash awful awoke axial axiom axion azure bacon badge badly bagel baggy bailer baiter baker baler balmy banal banjo barge baron barre basal basic basil basin basis bask bassy baste batch bathe baton batty bawdy bayou beach beady beak beaming bean bear beast beat beau beaver becalm become bedbug beefy beep beer beet befit begat beget begin begun behalf behave behind beige being belch belie bell belly below belt bench bendy benny bent beret berry berth beset besot best betel bevel bevvy bewail beyond bezel bhang bialy bible bicep biddy bide bield bien bier bigot bilge bilk bill billy bimbo bind binge bingo biome birch bird birth bison bitty black blade blame bland blank blare blast blaze bleak bleat bleed bleep blend bless blimp blind blink blip bliss blitz bloat block bloke blond blood bloom blot blow bluer blues bluff blunt blur blurt blush board boast boat bobbin bobby bobcat bodice bodily bogey boggy bogus boil bold bole boll bolt bomb bond bone bongo bonk bonnet bonus bony booby book bool boom boon boor boost boot booth booty booze borax bore born boron bosom boss both bother bottle bottom bounce bound bowel bower bowler boxer boyar brace braid brain brake brand brash brass brat brave bravo brawl brawn bread break breed breeze briar bribe brick bride brief brine bring brink briny brio brisk bristle brittle broad brocade broil broke brood brook broom broth brow brown bruise brunch brush brute bubbly buck bucket buckle buddy budge buff bugle build built bulb bulge bulk bulky bull bully bumph bunch bundt bunk bunny bunt buoy burden bureau burger burin burka burke burlap burly burn burp burr burro burrow burst bury bush bushel busily busk bust busy butane butch butler butte button buxom buyer bylaw byline bypass byre byte cabal cabby cabin cable cacao cache cacti caddy cadet cadge cadre cage cagey cahier cain cairn cajole cake calash calico caliph calk call calla calm calve calyx came camel cameo camp canal canard candy caner canid canna canny canoe canon cant canto caper capon capri caput carat carbo carcass card care cargo carib caries carina cariole carl carmine carnal carob carol carom carpal carpi carpus carry carse cart carve casaba casco case cash cashew casing cask casque cassia caste castle castor casual catty cauda caulk causal cause caustic cave cavern caviar cavil cavity cavort cavy cease cedar cedilla ceiba ceil celeb cell cello celom cense censer census cent center cento centu cepheid cerate cereal cerise cerium cerne certain ceruse cervix cesium cess cestus cetic cetyl chafe chaff chain chair chaise chalk champ chance chancery change channel chant chaos chape chapel chaplet chappy char chard charge chariot charity charl charley charm chart chase chasm chaste chat chateau chattel chatter chatty chauffer cheap cheat check cheek cheer cheese cheesy chef chela chelicera chemical chemise chenille cheongsam cherish chernozem cheroot cherry cherub chervil chesil chess chest chetah chevron chevy chew chewy chez chiasma chic chicanery chick chicle chicory chide chief chiffon chigger chignon chigoe chilblain child chili chill chime chimney chimp chin china chinch chine chink chino chintz chip chirality chirk chiro chiron chirp chirpy chirr chisel chit chitchat chiton chitter chive chivy chlamys chloasma chloral chloride chlorine chock chocolate choir choke choker chola chole choler choline cholla chomp chondrite chondrule choo chook choose chop choppy chopstick choral chord chore chorea choree choreo choriamb choric chorine chorion choroid chorology chorus chose chosen chota chough chouse choux chow chowder choy chrematistic chrestomathy chrism christ chroma chromatic chrome chromic chromite chromium chromo chromosome chromous chronic chronicle chronology chronometer chronometry chrysalid chrysalis chrysanthemum chrysolite chrysoprase chub chubby chuck chuckle chud chufa chuff chug chugger chukka chum chummy chump chunk chunky church churl churlish churn churr chute chutney chyle chyme chytrid lucky truck water light night right world great small large happy money power plant earth heart stone river ocean music phone table chair house mouse horse house lucky".split(' ');
+const $ = id => document.getElementById(id);
+function etToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+const TODAY = etToday();
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+function dailyAnswer(){ if(DAILY[TODAY]){ try{return atob(DAILY[TODAY]).split('').reverse().join('').toLowerCase()}catch(e){} } const pool=ANSWERS.filter(w=>/^[a-z]{5}$/.test(w)); return pool[hashStr(TODAY)%pool.length]; }
+const DAILY_ANSWER = dailyAnswer(); let ANSWER = DAILY_ANSWER; let mode='daily'; let practiceDeck=[]; let practicePos=0;
+const VALID = new Set([...ANSWERS,...GUESSES].filter(w=>/^[a-z]{5}$/.test(w))); const wordsReady=fetch('words.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.words)d.words.split(' ').forEach(w=>{if(/^[a-z]{5}$/.test(w))VALID.add(w)});const el=document.getElementById('wordCount');if(el)el.textContent=VALID.size.toLocaleString()+' valid guesses';}).catch(()=>{}); function shuffledPracticeDeck(){ const pool=[...new Set([...ANSWERS,...GUESSES].filter(w=>/^[a-z]{5}$/.test(w)))]; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; } return pool.slice(0,300); }
+const state = {date:TODAY,guesses:[],status:'playing',countedDate:null,stats:{played:0,wins:0,streak:0,maxStreak:0,dist:[0,0,0,0,0,0],lastWin:null,points:0},settings:{dark:false,hc:false}};
+let current='';
+function score(guess, ans){
+  const res=Array(5).fill('absent'), counts={};
+  for(let i=0;i<5;i++){ if(guess[i]===ans[i]) res[i]='correct'; else counts[ans[i]]=(counts[ans[i]]||0)+1; }
+  for(let i=0;i<5;i++){ if(res[i]!=='correct' && counts[guess[i]]>0){ res[i]='present'; counts[guess[i]]--; } }
+  return res;
+}
+function toast(msg, ms){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), ms||1800); }
+function buildBoard(){
+  const b=$('board'); b.innerHTML='';
+  for(let r=0;r<6;r++){ const row=document.createElement('div'); row.className='row';
+    for(let c=0;c<5;c++){ const tile=document.createElement('div'); tile.className='tile'; row.appendChild(tile); }
+    b.appendChild(row); }
+}
+const KB=[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['enter','z','x','c','v','b','n','m','back']];
+function buildKeyboard(){
+  const kb=$('keyboard'); kb.innerHTML='';
+  KB.forEach(row=>{ const div=document.createElement('div'); div.className='kb-row';
+    row.forEach(k=>{ const btn=document.createElement('button'); btn.className='key'+(k.length>1?' wide':''); btn.dataset.key=k; btn.textContent=k==='back'?'⌫':k; btn.setAttribute('aria-label',k); btn.onclick=()=>press(k); div.appendChild(btn); });
+    kb.appendChild(div); });
+}
+function render(){
+  const rows=$('board').children, keyState={};
+  const rank={absent:1,present:2,correct:3};
+  for(let r=0;r<6;r++){
+    const guess = r<state.guesses.length ? state.guesses[r] : (r===state.guesses.length ? current : '');
+    const scored = r<state.guesses.length ? score(state.guesses[r], ANSWER) : null;
+    for(let c=0;c<5;c++){
+      const tile=rows[r].children[c], ch=guess[c]||'';
+      tile.textContent=ch; tile.className='tile'+(ch?' filled':'')+(scored?' '+scored[c]:'');
+      if(scored && (!keyState[ch] || rank[scored[c]]>rank[keyState[ch]])) keyState[ch]=scored[c];
+    }
+  }
+  document.querySelectorAll('.key').forEach(btn=>{ const s=keyState[btn.dataset.key]; btn.className='key'+(btn.dataset.key.length>1?' wide':'')+(s?' '+s:''); });
+}
+function press(k){
+  if(state.status!=='playing') return;
+  if(k==='enter') return submit();
+  if(k==='back'){ current=current.slice(0,-1); }
+  else if(/^[a-z]$/.test(k) && current.length<5){ current+=k; }
+  render();
+}
+function shake(){ const row=$('board').children[state.guesses.length]; if(row){ row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); } }
+async function submit(){ await wordsReady;
+  if(current.length<5){ toast('Not enough letters'); shake(); return; }
+  if(!VALID.has(current) && current!==ANSWER){ toast('Not in word list'); shake(); return; }
+  state.guesses.push(current); const guess=current; current='';
+  if(guess===ANSWER){ state.status='won'; if(mode==='daily') finish(true); }
+  else if(state.guesses.length>=6){ state.status='lost'; if(mode==='daily') finish(false); }
+  render();
+  { const scored=score(guess,ANSWER); if(scored.filter(x=>x==='correct').length===4){ const row=$('board').children[state.guesses.length-1]; row.classList.remove('almost'); void row.offsetWidth; row.classList.add('almost'); toast('So close! 4/5 correct',2200); setTimeout(()=>row.classList.remove('almost'),750); } } if(state.status==='won') setTimeout(()=>{ toast(['Genius','Magnificent','Impressive','Splendid','Great','Phew'][state.guesses.length-1],2500); showWinAnimation(); },500);
+  if(state.status==='lost') setTimeout(()=>{ toast(ANSWER.toUpperCase(),4000); openStats(); },500);
+}
+function yesterdayStr(){ const d=new Date(TODAY+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10); }
+function finish(won){
+  const s=state.stats;
+  if(state.countedDate===TODAY) return;
+  state.countedDate=TODAY;
+  s.played++;
+  if(won){ s.wins++; s.dist[state.guesses.length-1]++; s.streak = (s.lastWin===yesterdayStr()) ? s.streak+1 : 1; s.lastWin=TODAY; s.points=(s.points||0)+[10,8,6,4,2,1][state.guesses.length-1]; }
+  else s.streak=0;
+  s.maxStreak=Math.max(s.maxStreak,s.streak);
+}
+function showWinAnimation(){
+  const o=$('winOverlay');
+  $('holoWord').innerHTML=ANSWER.toUpperCase().split('').map(ch=>'<span>'+ch+'</span>').join('');
+  $('holoMeta').textContent=(mode==='practice'?'Practice · ':'')+'Solved in '+state.guesses.length+(state.guesses.length===1?' guess':' guesses')+' · '+TODAY;
+  o.querySelectorAll('.confetti').forEach(el=>el.remove());
+  const colors=['#ff004c','#ff8a00','#ffee00','#00e676','#00b0ff','#7b2ff7','#ff00c8'];
+  for(let i=0;i<80;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=colors[i%colors.length]; c.style.animationDuration=(2.2+Math.random()*2.4)+'s'; c.style.animationDelay=(Math.random()*.9)+'s'; o.appendChild(c); setTimeout(()=>c.remove(),5600); }
+  o.hidden=true; void o.offsetWidth; o.hidden=false;
+  const card=o.querySelector('.holo-card'); const inner=o.querySelector('.holo-inner'); card.style.setProperty('--tiltX','0deg'); card.style.setProperty('--tiltY','0deg'); o.onpointermove=e=>{ const r=card.getBoundingClientRect(); const x=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2)); const y=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2)); card.style.setProperty('--tiltY',(x*18)+'deg'); card.style.setProperty('--tiltX',(-y*14)+'deg'); card.style.setProperty('--mx',((x/2+.5)*100)+'%'); card.style.setProperty('--my',((y/2+.5)*100)+'%'); inner.style.setProperty('--mx',((x/2+.5)*100)+'%'); inner.style.setProperty('--my',((y/2+.5)*100)+'%'); }; o.onpointerleave=()=>{ card.style.setProperty('--tiltX','0deg'); card.style.setProperty('--tiltY','0deg'); }; $('collectBtn').onclick=()=>{ o.hidden=true; openStats(); };
+}
+function openStats(){
+  const s=state.stats;
+  $('stPlayed').textContent=s.played;
+  $('stWin').textContent=s.played?Math.round(s.wins/s.played*100):0;
+  $('stStreak').textContent=s.streak;
+  $('stMax').textContent=s.maxStreak;
+  const max=Math.max(1,...s.dist);
+  $('dist').innerHTML=s.dist.map((n,i)=>'<div class="dist-row"><span>'+(i+1)+'</span><div class="dist-bar'+((state.status==='won'&&state.guesses.length===i+1)?' hl':'')+'" style="width:'+Math.max(8,n/max*100)+'%">'+n+'</div></div>').join('');
+  $('endActions').hidden = state.status==='playing';
+  $('statsOverlay').hidden=false;
+}
+function shareText(){
+  const emoji={correct:'🟩',present:'🟨',absent:'⬛'};
+  const lines=state.guesses.map(g=>score(g,ANSWER).map(x=>emoji[x]).join(''));
+  return (mode==='practice'?'Wordle Practice':'Wordle '+TODAY)+' '+(state.status==='won'?state.guesses.length:'X')+'/6\n\n'+lines.join('\n');
+}
+$('shareBtn').onclick=async()=>{ const text=shareText(); try{ if(navigator.share){ await navigator.share({text}); } else { await navigator.clipboard.writeText(text); toast('Copied results to clipboard'); } }catch(e){ try{ await navigator.clipboard.writeText(text); toast('Copied results to clipboard'); }catch(_){} } };
+function applySettings(){
+  document.body.classList.toggle('dark',!!state.settings.dark);
+  document.body.classList.toggle('hc',!!state.settings.hc);
+  $('darkToggle').setAttribute('aria-checked',!!state.settings.dark);
+  $('hcToggle').setAttribute('aria-checked',!!state.settings.hc);
+}
+$('darkToggle').onclick=()=>{ state.settings.dark=!state.settings.dark; applySettings(); };
+$('hcToggle').onclick=()=>{ state.settings.hc=!state.settings.hc; applySettings(); };
+$('helpBtn').onclick=()=>$('helpOverlay').hidden=false;
+$('statsBtn').onclick=openStats;
+$('settingsBtn').onclick=()=>$('settingsOverlay').hidden=false;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.overlay').hidden=true);
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }));
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(!document.querySelector('.overlay:not([hidden])')){
+    if(e.key==='Enter') press('enter');
+    else if(e.key==='Backspace') press('back');
+    else if(/^[a-zA-Z]$/.test(e.key)) press(e.key.toLowerCase());
+  } else if(e.key==='Escape'){ document.querySelectorAll('.overlay').forEach(o=>o.hidden=true); }
+});
+function tickCountdown(){
+  const now=new Date();
+  const et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const next=new Date(et); next.setHours(24,0,0,0);
+  let diff=Math.max(0,Math.floor((next-et)/1000));
+  const h=String(Math.floor(diff/3600)).padStart(2,'0'), m=String(Math.floor(diff%3600/60)).padStart(2,'0'), s=String(diff%60).padStart(2,'0');
+  $('countdown').textContent=h+':'+m+':'+s;
+}
+setInterval(tickCountdown,1000); tickCountdown();
+$('dateLine').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+function resetGame(){ state.guesses=[]; state.status='playing'; current=''; document.querySelectorAll('.overlay').forEach(o=>o.hidden=true); render(); } function updateModeUI(){ $('dailyBtn').setAttribute('aria-pressed',mode==='daily'); $('practiceBtn').setAttribute('aria-pressed',mode==='practice'); $('newWordBtn').hidden=mode!=='practice'; $('modeLine').textContent=mode==='practice'?('Practice mode · word '+practicePos+' of '+practiceDeck.length+' · stats not counted'):'Daily puzzle'; } function nextPracticeWord(){ if(!practiceDeck.length||practicePos>=practiceDeck.length){ practiceDeck=shuffledPracticeDeck(); practicePos=0; } ANSWER=practiceDeck[practicePos++]; resetGame(); updateModeUI(); } function setMode(next){ if(next===mode){ if(next==='practice') nextPracticeWord(); return; } mode=next; if(mode==='practice'){ practiceDeck=shuffledPracticeDeck(); practicePos=0; nextPracticeWord(); } else { ANSWER=DAILY_ANSWER; resetGame(); updateModeUI(); } } $('dailyBtn').onclick=()=>setMode('daily'); $('practiceBtn').onclick=()=>setMode('practice'); $('newWordBtn').onclick=()=>{ if(mode==='practice') nextPracticeWord(); }; buildBoard(); buildKeyboard(); applySettings(); updateModeUI(); render();
+</script>
+</body>
+</html>

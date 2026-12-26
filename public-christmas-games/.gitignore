@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+# Nobody's photo belongs in this repository. Players' photos live in the browser of the device they were picked on.
+private-photos/

@@ -1,0 +1,868 @@
+THE NORTH POLE GAMES — ELEVENLABS LINES (FINAL, EIGHT GAMES)
+The complete recording list for the narrator. Voice: Grandfather Joe. 274 lines: 202 fixed lines to record once, and 72 lines with {placeholders}.
+Generate one voiceover per cue block. Save each as assets/audio/<CUE-ID>.mp3 (for example assets/audio/INTRO-05.mp3) and add the file name to assets/audio/manifest.json: {"clips":["OPEN-01.mp3","INTRO-05.mp3"]}. A line that has no clip is spoken by the phone's own voice, so the show never goes silent.
+
+VOICE DIRECTION: Warm, playful, mischievous TV narrator. Big smile, game-show energy, betrayal-teasing grin. Short punchy lines. Honor ellipses as dramatic pauses. Land 'betrayal', team names, and point reveals. Never flat, never rushed. The two safety lines in Game 8 (GAME8-SAFE-01, GAME8-SAFE-02) are the exception: slower, clear, no joke in the voice.
+RECOMMENDED SETTINGS: Eleven Multilingual v2 or Turbo v2.5 for speed; Stability 35-45 (expressive), Similarity 75-85, Style exaggeration 30-50, Speaker boost on, Speed ~1.0. Generate 2-3 takes for INTRO and FINALE cues and pick the most mischievous.
+PLACEHOLDERS in {braces} are filled by the app at runtime. A line with a placeholder is pre-recorded per variant, saved as <CUE-ID>__<values>.mp3 with the values in lowercase and joined by underscores (for example GAME5-RESULT-01__santa.mp3). Lines whose placeholders only ever take a value from a short fixed list (the two team names, the eight game titles and their supplies, the eight box letters) have every variant written out in docs/elevenlabs-cues.json. Lines that carry a contestant's name or a number are left to the phone's voice.
+CAPTIONS: every line below is also the on-screen subtitle, word for word. To change a line, change it here and run: node docs/build-cues.mjs
+CUE IDS are stable: an id never changes meaning. Ids that start with APP- are the host prompts and connecting lines the app needs; they are part of the script and are recorded like any other.
+NAMES: the app asks each contestant for a name, never for a last name (ENTRY-02 and ENTRY-08 say "name", not "full name"). Arwen is listed, shown and spoken as Arwen only. No line in this script contains a contestant's name; names reach the script through {nickname} and are spoken by the phone's voice.
+SECTION TITLES start with # and are not recorded.
+RECORDED: 1353 Grandfather Joe clips are in assets/audio on main. docs/elevenlabs-cues.json says, clip by clip, which of them are still right, which must be generated again because the words changed (v19), which are new, and which files to delete.
+IN THE SCRIPT BUT NOT SPOKEN BY ANY SCREEN TODAY, record last or skip: OPEN-03 (the opening no longer says the betrayal line twice), SWAP-02, FINALE-12, FINALE-13, SYS-02, SYS-03, SYS-04, SYS-07, SYS-08. They belong to features that are not built (play again and reshuffle, freeze rulings, late joiners and dropouts). Every other line below is spoken by the app.
+REMOVED, no longer in the show, do not record and delete any take already made: every line of Christmas Touchdowns (the game was removed; on the six-game list its ids were GAME5-TITLE-01 to GAME5-END-03, plus APP-TD-ENTER-01, APP-TD-FAR-01, APP-TD-ZERO-01, APP-TD-AVERAGE-01); every GAME1- line and every APP-SANTA- line (that game was removed on Dec 16, 2026); the old Grab the Mic lines under GAME6-; APP-MIC-RIGHT-01, APP-MIC-STOLEN-01, APP-MIC-TIME-01, APP-MIC-SLOW-01.
+V19 CHANGES: the show is eight games and eighty points. The game that used the GAME1- and APP-SANTA- ids is removed, with every one of its lines. The other games keep their cue ids exactly as they were (GAME2- is still Rock Paper Scissors, GAME9- is still Grab the Mic): the id is a fixed name, not the game's position. Only the words that count games changed: the seven game titles, INTRO-05, FINALE-01, APP-HUB-PLAN-01 and the up-next lines. V18 changes still apply: Tic Tac Toe is winner-only, Ping Pong Roll is Ball Roll, Cup Hands is Chopstick Cup, Grab the Mic gives ten seconds to think and asks for three words of any song.
+FOR THE API: docs/elevenlabs-cues.json has every line as one record: id, exact text, status (new / re-record / unchanged, against the list and the clips on main), and the exact text and target file name of every clip. Its generate_now list is exactly what to generate for v19, and its delete_files list is what to remove. It also lists the removed ids, which must never be generated. It is made from this file and the suite checks the two agree. No key belongs in either file.
+
+# 0. OPENING SCREEN
+
+OPEN-01
+Hi! Welcome to the North Pole Games.
+
+OPEN-02
+Contestants… your host is waiting. Press start when you're ready to be identified.
+
+OPEN-03
+Tonight will be filled with laughter, fun, and most importantly… betrayal.
+
+APP-SOUND-01
+Sound check. Santa is ready.
+
+# 1. CONTESTANT ENTRY
+
+ENTRY-01
+We will start the night by identifying all of you contestants.
+
+ENTRY-02
+One at a time. Step up, and give us your name.
+
+ENTRY-03
+Scanning… scanning…
+
+ENTRY-04
+Identity confirmed. Welcome, {nickname}!
+
+ENTRY-05
+Or should we call you… {nickname}?
+
+ENTRY-06
+{nickname} it is. Take your place in the lineup.
+
+ENTRY-07
+You don't look like {entered_name}?
+
+ENTRY-08
+Nice try. Real name, contestant. Who are you really?
+
+ENTRY-09
+{nickname} is already in the lineup. One of you is lying… and honestly, we love that.
+
+ENTRY-10
+Look at this lineup. Heroes. Villains. And at least one future traitor.
+
+ENTRY-11
+Next contestant. Step into the scanner.
+
+ENTRY-12
+We have enough contestants to begin… but the scanner stays open. Who else dares?
+
+ENTRY-13
+No show? No problem. The Games wait for no one.
+
+ENTRY-14
+Contestants identified. Every single one of you… accounted for.
+
+APP-ENTRY-NICK-01
+Fine. Tell the scanner what you answer to.
+
+APP-ENTRY-MIN-01
+Not so fast. The Games need at least {count_words} contestants.
+
+APP-ENTRY-FULL-01
+The lineup is full. That is plenty of suspects.
+
+# 2. HOST READY AND COUNTDOWN
+
+READY-01
+Host, scan the code when your contestants are ready. No pressure. Everyone is watching.
+
+READY-02
+Any moment now. The betrayal isn't going to schedule itself.
+
+READY-03
+Ready! Then let the North Pole Games… begin!
+
+READY-04
+Three… two… one…
+
+READY-05
+Welcome, contestants. To the night you'll be talking about until next Christmas.
+
+APP-READY-SCAN-01
+Scanner armed. Host, point your phone at the TV.
+
+APP-READY-HOLD-01
+No camera tonight? Fine. Host, hold the button and swear you are ready.
+
+APP-READY-BACK-01
+One more contestant? The scanner reopens.
+
+# 3. INTRO SPEECH AND TEAM DELEGATION
+
+INTRO-01
+Hi! Welcome to the North Pole Games. Tonight will be filled with laughter, fun, and most importantly… betrayal.
+
+INTRO-02
+We will start the night by identifying all of you contestants. You will be delegated to either Team Grinch or Team Santa!
+
+INTRO-03
+Throughout the games, you will be swapping between teammates creating challenges for yourself.
+
+INTRO-04
+Leaderboards will be shown and contestants can choose to sell their games for the betterment of their teams or try to win it all.
+
+INTRO-05
+Eight games. Eighty points. Ten points in every game. Nobody runs away with this night.
+
+INTRO-06
+And one of you will be named Most Valuable Player. Yes, we're keeping receipts.
+
+INTRO-07
+Now… the delegation. When your name is called, your team is chosen. No appeals. Santa has spoken.
+
+INTRO-08
+{nickname}… Team Santa!
+
+INTRO-09
+{nickname}… Team Grinch!
+
+INTRO-10
+Team Santa. Team Grinch. Look around. These are your people… for now.
+
+INTRO-11
+Teams are locked. Points are real. Friendships are… negotiable.
+
+APP-DRAFT-ERR-01
+Those pairs cannot all be honored. Host, fix the list and we go again.
+
+APP-DRAFT-ROSTER-01
+Team Santa: {names}.
+
+APP-DRAFT-ROSTER-02
+Team Grinch: {names}.
+
+APP-DRAFT-REVIEW-01
+Host, last chance to meddle. Trade two, re-roll, or lock them in.
+
+APP-DRAFT-SWAP-01
+{player_a} and {player_b} trade places. Already? Bold.
+
+APP-DRAFT-REROLL-01
+A re-roll! Santa shuffles the list again.
+
+APP-DRAFT-UNLOCK-01
+Teams unlocked. Somebody had second thoughts.
+
+# 4. SCOREBOARD, SWAP AND SELL (between games)
+
+APP-HUB-NEXT-01
+Up next, game {game_number_words}: {game_title}. Ten points on the table.
+
+APP-HUB-SUPPLIES-01
+You will need {supplies}.
+
+APP-HUB-PLAN-01
+Remember: a sell offer before every game from two to eight, and a swap after games two and four.
+
+BOARD-01
+To the leaderboard. Let's see who's thriving… and who's plotting.
+
+BOARD-02
+Team Santa, {santa_points_words}. Team Grinch, {grinch_points_words}.
+
+BOARD-03
+Team Santa leads. Enjoy it. The Grinch is patient.
+
+BOARD-04
+Team Grinch leads. Santa is checking his list… twice.
+
+BOARD-05
+Dead even. Nobody blink.
+
+BOARD-06
+It's close. One game changes everything. One betrayal changes more.
+
+BOARD-07
+A commanding lead. Which, in these Games, is exactly when it gets interesting.
+
+APP-ROUND-BOARD-01
+To the leaderboard.
+
+SWAP-01
+But wait. Before the next game… a swap is on the table.
+
+SWAP-02
+Teammates can change. Loyalties can move. Choose carefully, {nickname}.
+
+SWAP-03
+It's official. {nickname} changes sides! Yesterday's teammate, today's problem.
+
+SWAP-04
+No swap. Loyalty holds… this time.
+
+SWAP-05
+The window closes. Teams stand as they are.
+
+APP-SWAP-HOW-01
+Each team sends one of its own across. Thirty seconds to choose.
+
+APP-SWAP-SENDS-01
+Team {team} sends {nickname}.
+
+APP-SWAP-LOT-01
+No decision from Team {team}. The North Pole chooses… {nickname}.
+
+APP-SWAP-NONE-01
+Everyone who could cross has crossed once already.
+
+SELL-01
+Now, a choice. You can sell this game… for the betterment of your team.
+
+SELL-02
+Sell, and your team gains. Or refuse, and try to win it all yourself. {offer_text}
+
+SELL-03
+Sold! {nickname} takes the deal. Smart? Selfless? Suspicious? All three.
+
+SELL-04
+No deal! {nickname} wants it all. Greedy. Glorious. Very Christmas.
+
+SELL-05
+The clock is ticking, {nickname}. Sell… or swing?
+
+SELL-06
+Teammates, you may plead your case. Briefly. And with feeling.
+
+APP-SELL-TERMS-01
+Sell: your team banks four points now, you sit this one out, and the other team can win six at most. Refuse: play for all ten.
+
+APP-SELL-NONE-01
+No one left to tempt. This game is played for all ten.
+
+APP-SELL-WAIT-01
+Time is up. Host, we need an answer.
+
+APP-ROUND-SOLD-01
+{nickname} watches from the side. Team {team} holds four. Team {other_team} plays for six.
+
+APP-RULES-READY-01
+Host, tap Begin when the room is ready.
+
+APP-ROUND-POINTS-01
+Team Santa takes {santa_game_points_words}. Team Grinch takes {grinch_game_points_words}.
+
+# 5. GAME 1: CHRISTMAS ROCK PAPER SCISSORS (champion 5, runner-up 3, semifinalists 1 each)
+
+GAME2-TITLE-01
+Game one. Christmas Rock Paper Scissors.
+
+GAME2-SETUP-01
+A single-elimination bracket. Win, and advance. Lose, and judge everyone else.
+
+GAME2-RULES-01
+Santa is a fist. Jolly. Immovable.
+
+GAME2-RULES-02
+Reindeer is an open hand, fingers spread. Antlers up.
+
+GAME2-RULES-03
+Elf is two fingers. Pointed ears. Sneaky.
+
+GAME2-RULES-04
+Santa beats Elf. Elf beats Reindeer. Reindeer beats Santa. Yes, really.
+
+GAME2-RULES-05
+Best of three throws. First to two. Ties don't count.
+
+GAME2-PEN-01
+Throw late, and you lose that throw. Santa rewards the bold, not the copycats.
+
+GAME2-RULES-06
+Three ties in a row? Both of you must change gestures. No hiding.
+
+GAME2-SCORE-01
+Champion's team, five points. Runner-up, three. Semifinalists, one each.
+
+GAME2-READY-01
+Find your opponent. Shake out those hands. Betrayal is a hand gesture now.
+
+GAME2-LIVE-01
+{player_a} versus {player_b}. Step up.
+
+GAME2-LIVE-02
+Rock… paper… scissors… shoot!
+
+GAME2-RESULT-01
+{nickname} takes the throw!
+
+GAME2-RESULT-02
+Tie! Throw again.
+
+GAME2-RESULT-03
+{nickname} advances! The bracket trembles.
+
+GAME2-RESULT-04
+{nickname} is out. Your judging era begins.
+
+GAME2-RESULT-05
+{nickname} gets a bye. Lucky. Suspiciously lucky.
+
+GAME2-LIVE-03
+Semifinal. One win from the final. No pressure.
+
+GAME2-LIVE-04
+The final. Two contestants. One champion. Hands ready.
+
+GAME2-END-01
+Champion! {nickname} rules the bracket!
+
+GAME2-END-02
+Five to the champion's team, three to the runner-up, one to each semifinalist. Leaderboard, please.
+
+# 6. GAME 2: MATCH THE CUP (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)
+
+GAME3-TITLE-01
+Game two. Match the Cup.
+
+GAME3-SETUP-01
+Eight boxes. A through H. Inside: two candy canes, two ornaments, two cups, two gifts. In pairs. Hidden.
+
+GAME3-RULES-01
+Teams take turns. Pick two boxes. Find a matching pair, and score.
+
+GAME3-RULES-02
+No match? The boxes close. And everyone pretends they'll remember.
+
+GAME3-RULES-03
+Teams alternate every turn, even after a match. No hogging the vault.
+
+GAME3-PEN-01
+No peeking. No hints. The vault keeps its secrets, and so will you.
+
+GAME3-SCORE-01
+Two points per pair. Most pairs earns two bonus points. A tie splits them. Ten total.
+
+GAME3-READY-01
+Memories ready? Friendships ready to be tested by cardboard?
+
+GAME3-LIVE-01
+Team {team}, your turn. Pick two boxes.
+
+GAME3-LIVE-02
+Box {letter}. Locked in. And the second?
+
+GAME3-LIVE-03
+Two boxes chosen. Let's see what the vault gives you…
+
+GAME3-RESULT-01
+It's a match! Two points to Team {team}!
+
+GAME3-RESULT-02
+No match. The vault laughs quietly.
+
+GAME3-RESULT-03
+One pair left. Everyone knows. Nobody say it.
+
+GAME3-END-01
+All pairs found. The vault is empty, the secrets are out.
+
+GAME3-END-02
+Most pairs bonus goes to Team {team}. Leaderboard, reveal yourselves.
+
+APP-CUP-ORDER-01
+Team {team}, you are behind, so you choose. First, or second?
+
+APP-CUP-COIN-01
+Dead even, so the vault flips a coin. Team {team}, first or second?
+
+APP-CUP-CALL-01
+Who called that pair? Host, tap the mastermind.
+
+APP-CUP-PAIR-01
+It is a match! A pair for Team {team}.
+
+APP-CUP-TIE-01
+Two pairs each, so the bonus is split. Five points apiece. Leaderboard, reveal yourselves.
+
+# 7. GAME 3: CANDY CANE SNIPER (10 points split by team hit rate)
+
+GAME4-TITLE-01
+Game three. Candy Cane Sniper.
+
+GAME4-SETUP-01
+One throwing line. One bucket. Mini candy canes. Six feet of destiny.
+
+GAME4-POS-01
+Everyone throws. Three canes each. Teams alternate, snake order.
+
+GAME4-RULES-01
+Underhand toss. It has to land in, and stay in. Bounce-ins count.
+
+GAME4-RULES-02
+Rim out? That's a miss. The bucket has standards.
+
+GAME4-PEN-01
+Foot over the line before you release? Fault. One retry per player. Then it counts as a miss.
+
+GAME4-RULES-03
+Nobody retrieves until both throwers finish. Underhand only. Never toward a person.
+
+GAME4-SCORE-01
+Ten points split by team hit rate. Bigger team, no free lunch.
+
+GAME4-READY-01
+Snipers, to the line. Candy canes are not a contact sport.
+
+GAME4-LIVE-01
+{nickname}, your three canes. Make them count.
+
+GAME4-RESULT-01
+In! It stays! Hit for {nickname}!
+
+GAME4-RESULT-02
+Out. The bucket remains unmoved.
+
+GAME4-RESULT-03
+Fault! Foot over the line. One retry, {nickname}.
+
+GAME4-RESULT-04
+Three for three! {nickname} is a menace with a candy cane.
+
+GAME4-RESULT-05
+Zero. Bold strategy. The bucket sends its regards.
+
+GAME4-END-01
+Sniping complete. Let's count what stayed in.
+
+GAME4-END-02
+By hit rate: Team Santa {santa_game_points_words}, Team Grinch {grinch_game_points_words}.
+
+GAME4-END-03
+Nobody hit a thing. Five points each. Santa is stunned.
+
+APP-SNIPE-AGAIN-01
+Foot over the line again, {nickname}. That one is a miss.
+
+# 8. GAME 4: TEAM TIC TAC TOE (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)
+
+GAME5-TITLE-01
+Game four. Team Tic Tac Toe.
+
+GAME5-SETUP-01
+A real grid, taped on the floor. Three by three. Team Santa plays X. Team Grinch plays O.
+
+GAME5-POS-01
+Each team lines up at the table. One cup, standing on the edge.
+
+GAME5-RULES-01
+On your turn, flip the cup. One try. It has to land upside down.
+
+GAME5-RULES-02
+Land it, and you carry your team's mark to the grid and set it down.
+
+GAME5-RULES-03
+Miss, and you place nothing. Either way the turn passes, and your next teammate steps up.
+
+GAME5-RULES-04
+Three in a row wins the game. A full grid with no line is a draw.
+
+GAME5-SCORE-01
+The winning team takes seven points. The other team takes three. A draw is five each. Ten total.
+
+GAME5-READY-01
+Cups on the edge. Markers in hand. Strategy optional.
+
+APP-TTT-HOST-01
+Teams, play. Host, when it is over, tap the winner.
+
+GAME5-RESULT-01
+Three in a row! Team {team} takes the board!
+
+GAME5-RESULT-02
+No line. That board is a draw.
+
+GAME5-END-01
+That's Team Tic Tac Toe. Three in a row has never been this stressful.
+
+GAME5-END-02
+Team {team} wins it. Seven points.
+
+GAME5-END-03
+A draw. Five points each.
+
+# 9. GAME 5: BALL ROLL (a real table; the host taps each roll; 10 points split by each team's average roll)
+
+GAME6-TITLE-01
+Game five. Ball Roll.
+
+GAME6-SETUP-01
+One table. Three zones taped at the far end. One point, two points, and at the very edge, three.
+
+GAME6-POS-01
+Roller at the near end. One ball. One roll. Everyone gets a turn.
+
+GAME6-RULES-01
+Roll the ball along the table. Where it stops is what you score.
+
+GAME6-RULES-02
+Stop short of the tape, and it's zero. Roll off the table, and it's zero. Greed has a price.
+
+GAME6-PEN-01
+It's a roll, not a throw. The ball stays on the table from the moment you let go.
+
+GAME6-SCORE-01
+Each team's average roll splits the ten points. A bigger team gets no bigger share.
+
+GAME6-READY-01
+Soft hands. Steady nerves. Nobody sneeze.
+
+GAME6-LIVE-01
+{nickname}, you're up. One roll.
+
+APP-PONG-HOST-01
+Host, tap the zone where the ball stopped.
+
+GAME6-RESULT-01
+Three points! Right on the edge. Outrageous.
+
+GAME6-RESULT-02
+Two points. Very tidy.
+
+GAME6-RESULT-03
+One point. It counts.
+
+GAME6-RESULT-04
+Zero. The table giveth, and the table taketh away.
+
+GAME6-END-01
+That's Ball Roll. Physics remains undefeated.
+
+GAME6-END-02
+Team Santa averages {santa_average_words} a roll. Team Grinch, {grinch_average_words}.
+
+GAME6-END-03
+Nobody scored a single point. Five each, and we never speak of this again.
+
+# 10. GAME 6: CHOPSTICK CUP (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)
+
+GAME7-TITLE-01
+Game six. Chopstick Cup.
+
+GAME7-SETUP-01
+Two cups. One pile of small items in the middle. Host's choice. Marshmallows are traditional.
+
+GAME7-POS-01
+One player from each team at the table. One pair of chopsticks each. No fingers. No thumbs.
+
+GAME7-RULES-01
+You have fifteen seconds. Pick items up with your chopsticks and drop them into your team's cup.
+
+GAME7-RULES-02
+When time is called, chopsticks down. The host counts your cup, and the next teammate steps in. Everyone gets one turn.
+
+GAME7-PEN-01
+Chopsticks only. Drop it on the way, and it stays dropped. Only what is in the cup counts.
+
+GAME7-SCORE-01
+Every count goes on your team's tally. Items per player split the ten points, so a bigger team gets no bigger share.
+
+GAME7-READY-01
+Chopsticks up. Dignity off.
+
+GAME7-LIVE-01
+Leg {leg_words}. {player_a} for Team Santa. {player_b} for Team Grinch. Chopsticks ready.
+
+GAME7-LIVE-02
+Leg {leg_words}. {nickname} goes alone for Team {team}. Chopsticks ready.
+
+GAME7-LIVE-03
+Fifteen seconds. Go!
+
+GAME7-LIVE-04
+Five seconds!
+
+GAME7-RESULT-01
+Time! Chopsticks down. Step away from the cup.
+
+GAME7-LIVE-05
+That's everyone. Here comes the tally.
+
+APP-HANDS-COUNT-01
+Host, count them out loud, then lock it in.
+
+APP-HANDS-BAD-01
+That count does not add up. Whole numbers only, host.
+
+GAME7-RESULT-03
+{player_a}, {santa_count_words}. {player_b}, {grinch_count_words}.
+
+GAME7-RESULT-04
+{nickname}, {count_words}.
+
+GAME7-RESULT-02
+Team Santa, {santa_count_words} in all. Team Grinch, {grinch_count_words}.
+
+GAME7-END-01
+That's Chopstick Cup. Fine motor skills: deeply underrated.
+
+GAME7-END-02
+Nothing in either cup. Remarkable. Five points each.
+
+# 11. GAME 7: WRAP A TEAMMATE (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)
+
+GAME8-TITLE-01
+Game seven. Wrap a Teammate.
+
+GAME8-SETUP-01
+Each team gets wrapping paper and tape. And one teammate brave enough to become a gift.
+
+GAME8-POS-01
+Choose who gets wrapped. They stand still. Everyone else on the team wraps.
+
+GAME8-RULES-01
+You have two minutes. The whole team wraps at once. Neat, festive, and covered from the shoulders down.
+
+GAME8-SAFE-01
+Safety first. The face, the mouth, the nose and the neck stay uncovered. Always.
+
+GAME8-SAFE-02
+Tape goes on paper only. Never on skin. Never on hair. Nothing tight. If your gift says stop, you stop.
+
+GAME8-RULES-02
+When time is up, hands off. The host judges the best wrapped teammate. Bows count. Rips do not.
+
+GAME8-SCORE-01
+The winning team takes seven points. The other takes three. Too close to call is five each.
+
+GAME8-READY-01
+Wrappers, ready. Gifts, deep breath. You agreed to this.
+
+GAME8-LIVE-01
+Host, tap the teammate each team is wrapping.
+
+GAME8-LIVE-02
+Team {team} will wrap {nickname}. Brave. Possibly foolish.
+
+APP-WRAP-NEED-01
+Each team needs a gift. Host, tap the teammate being wrapped.
+
+GAME8-LIVE-03
+Two minutes on the clock. Faces clear. Tape on paper only. Wrap!
+
+GAME8-LIVE-04
+One minute left.
+
+GAME8-LIVE-05
+Ten seconds!
+
+GAME8-RESULT-01
+Time! Hands off the gifts. Step back and admire what you have done.
+
+GAME8-LIVE-06
+Host, inspect the gifts. Then choose your winner.
+
+GAME8-RESULT-02
+The better wrapping belongs to… Team {team}!
+
+GAME8-RESULT-03
+Too close to call. The host declares a tie.
+
+GAME8-END-01
+That's Wrap a Teammate. Please unwrap your friends. Gently.
+
+# 12. GAME 8: GRAB THE MIC (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)
+
+GAME9-TITLE-01
+Final game. Grab the Mic.
+
+GAME9-SETUP-01
+One microphone. Center stage. Twenty words waiting in the dark. Maximum drama.
+
+GAME9-POS-01
+No racing for it. The North Pole picks the singer. When your name is called, the mic is yours.
+
+GAME9-RULES-01
+A word appears. It is only your spark. You get ten seconds to think of a song.
+
+GAME9-RULES-02
+Then sing three words of a real song. Any song. Three words in a row. No humming your way out.
+
+GAME9-RULES-03
+No song repeats tonight. Your shower playlist has limits.
+
+GAME9-PEN-01
+No song, a repeated song, or silence, and the other team gets one steal. Five seconds. Anyone may sing.
+
+GAME9-RULES-04
+Both teams get the same number of turns, and everyone sings at least once.
+
+GAME9-SCORE-01
+Every song you land counts for your team. Songs landed split the ten points. Everything can still change.
+
+GAME9-READY-01
+Voices warmed? Friendships warmed? Here we go.
+
+GAME9-LIVE-01
+{nickname}, the mic is yours. Singing for Team {team}.
+
+GAME9-LIVE-02
+Your word is on the screen. Ten seconds to think.
+
+GAME9-LIVE-04
+Time. Three words. Sing!
+
+GAME9-LIVE-03
+Last word of the night. Make it count.
+
+GAME9-RESULT-01
+That's correct! That one counts for Team {team}!
+
+GAME9-RESULT-02
+No! Team {other_team}, steal chance. Five seconds. Anyone may sing.
+
+GAME9-RESULT-03
+Too slow! Team {other_team}, steal chance. Five seconds. Anyone may sing.
+
+GAME9-RESULT-04
+Stolen! That one counts for Team {team}. Betrayal, but make it musical.
+
+GAME9-RESULT-05
+No steal. Nobody scores. Silence wins this one.
+
+APP-MIC-THIEF-01
+Who stole it? Host, tap the singer.
+
+GAME9-END-01
+That's Grab the Mic. Voices cracked. Legends made.
+
+GAME9-END-02
+Team Santa landed {santa_count_words}. Team Grinch landed {grinch_count_words}.
+
+GAME9-END-03
+Not one song landed. Five points each. Silence wins.
+
+# 13. FINALE: SUDDEN DEATH, WINNER, MVP, CLOSE
+
+FINALE-01
+Contestants. Eight games are done. The leaderboard has spoken.
+
+APP-END-01
+The host has called time. {games_played} played. The leaderboard has spoken.
+
+FINALE-02
+Final score. Team Santa, {santa_points_words}. Team Grinch, {grinch_points_words}.
+
+FINALE-03
+We are tied. Of course we are. One sudden-death word decides the North Pole Games.
+
+FINALE-04
+Each team, nominate one singer. First clean grab, correct line, wins it all. Wrong or late loses on the spot.
+
+APP-SUDDEN-SENDS-01
+Team {team} sends {nickname}.
+
+APP-SUDDEN-GO-01
+The word is on the screen. Go!
+
+APP-SUDDEN-AGAIN-01
+Both hands, same time. A new word. Hands on knees.
+
+FINALE-05
+Champions of the North Pole Games… Team {winning_team}!
+
+FINALE-06
+Team {losing_team}, you fought, you swapped, you schemed. Santa respects it.
+
+FINALE-07
+And now, Most Valuable Player. We kept the receipts all night.
+
+FINALE-08
+MVP… {mvp_nickname}!
+
+FINALE-09
+A shared MVP. Even the receipts couldn't split you two.
+
+APP-FINALE-RECAP-01
+Tonight: {swap_words} changed sides, and {sell_words} sold. We kept the receipts.
+
+APP-FINALE-QUIET-01
+No swaps, no sales. A suspiciously loyal evening.
+
+APP-FINALE-NOMVP-01
+No MVP tonight. Nobody earned a single receipt. Remarkable.
+
+APP-FINALE-PHOTO-01
+Photo moment. Winners, hold that pose. Everyone else, look happy for them.
+
+FINALE-10
+Laughter. Fun. And yes… betrayal. Exactly as promised.
+
+FINALE-11
+Thank you for playing the North Pole Games. Same time next Christmas? Bring your grudges.
+
+FINALE-12
+Play again with the same teams, reshuffle the delegation, or start over. Host, choose our fate.
+
+FINALE-13
+Reshuffle! New teams, new betrayals. The scanner awaits.
+
+FINALE-14
+Start over. New contestants, clean slate, same questionable loyalties.
+
+# 14. SYSTEM: FREEZE, PAUSE, UNDO, CORRECTIONS, RECOVERY
+
+SYS-01
+Freeze! Everyone hold. The host will rule, and the host is always right. Allegedly.
+
+SYS-02
+Ruling: replay it. No points, no grudges. Well, minimal grudges.
+
+SYS-03
+Ruling: the point stands. Moving on, contestants.
+
+SYS-04
+We pause. Hydrate. Plot quietly. The leaderboard will wait.
+
+SYS-05
+We're back. Where were we? Ah yes. Betrayal.
+
+SYS-06
+We're back, exactly where we left off. Nobody move, nobody gained a point in the dark.
+
+SYS-07
+A late contestant joins the Games! {nickname}, welcome. Your team awaits.
+
+SYS-08
+{nickname} steps out. Your points and your legend remain.
+
+SYS-09
+Undo! That point never happened. History is written by the host.
+
+SYS-10
+Skipping ahead. You all look very trustworthy.
+
+SYS-11
+Once more, for the contestants in the back.
+
+SYS-12
+Team {team} cannot be caught. The trophy is decided. Now we play for MVP, pride, and chaos.
+
+APP-SCORE-ADD-01
+Host correction. {points_words} to Team {team}.
+
+APP-SCORE-TAKE-01
+Host correction. {points_words} off Team {team}.
+
+APP-UNDO-01
+Undone. Like it never happened.

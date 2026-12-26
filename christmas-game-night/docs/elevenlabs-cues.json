@@ -1,0 +1,3256 @@
+{
+ "about": "The North Pole Games: the narrator script as one record per line, for generating clips with the ElevenLabs API. Made from docs/elevenlabs-lines.txt, which stays the source of the words. No key or account detail belongs in this file.",
+ "show": "Eight games, 80 points",
+ "voice": "Grandfather Joe",
+ "script_date": "2026-12-16",
+ "how_to_use": [
+  "For every record in \"cues\" with \"generate\": true, make one clip for each entry in \"files\": send \"text\" exactly as written, save the result to \"file\".",
+  "Records with \"generate\": false have an empty \"files\" list. The app speaks those lines with the device voice, so the show never goes silent.",
+  "After generating, list every file name you made in assets/audio/manifest.json as {\"clips\":[\"OPEN-01.mp3\", ...]}. File names are case-sensitive on the live site; use them exactly as written here.",
+  "For v19, \"generate_now\" is the whole job: each entry is one clip, send \"text\", save to \"file\" (it replaces any file of that name). Then delete every file in \"delete_files\" and rewrite the manifest.",
+  "When the generate_now clips are in assets/audio, add \"words\": \"v19\" to the manifest: {\"words\":\"v19\",\"clips\":[...]}. Until that field is there the app does not play any clip of a line whose words changed (it would be the old words in Joe's voice); the device voice says those lines instead.",
+  "delete_files lists every clip on main that no line uses any more: the clips of the game that was removed (every GAME1- and APP-SANTA- file), the removed Tic Tac Toe lines, old up-next lines, and name or number variants of lines whose words changed. Variants of a changed line can be generated again under the same file name from the new words.",
+  "\"removed\" lists the ids that are no longer in the show. Never generate anything for them."
+ ],
+ "status": {
+  "new": "This id is not on the recording list on main. No clip exists.",
+  "re-record": "The id was on that list and the words have changed, or the clip already in the repo is in the old voice. Replace any take you have.",
+  "unchanged": "Same id and same words as the list on main. Its clips on main are still right. (A line whose words did not change can still have one variant that did, for example the up-next line for a renamed game: go by \"have\" on each file.)"
+ },
+ "counts": {
+  "cues": 274,
+  "new": 0,
+  "re-record": 10,
+  "unchanged": 264,
+  "generate": 215,
+  "device_voice": 50,
+  "not_spoken": 9,
+  "files": 252,
+  "have": 234,
+  "generate_now": 18,
+  "delete_files": 273,
+  "removed": 35
+ },
+ "generate_now": [
+  {
+   "id": "INTRO-05",
+   "text": "Eight games. Eighty points. Ten points in every game. Nobody runs away with this night.",
+   "file": "assets/audio/INTRO-05.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game one: Christmas Rock Paper Scissors. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__one_christmas-rock-paper-scissors.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game two: Match the Cup. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__two_match-the-cup.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game three: Candy Cane Sniper. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__three_candy-cane-sniper.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game four: Team Tic Tac Toe. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__four_team-tic-tac-toe.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game five: Ball Roll. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__five_ball-roll.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game six: Chopstick Cup. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__six_chopstick-cup.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game seven: Wrap a Teammate. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__seven_wrap-a-teammate.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "text": "Up next, game eight: Grab the Mic. Ten points on the table.",
+   "file": "assets/audio/APP-HUB-NEXT-01__eight_grab-the-mic.mp3",
+   "why": "new"
+  },
+  {
+   "id": "APP-HUB-PLAN-01",
+   "text": "Remember: a sell offer before every game from two to eight, and a swap after games two and four.",
+   "file": "assets/audio/APP-HUB-PLAN-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME2-TITLE-01",
+   "text": "Game one. Christmas Rock Paper Scissors.",
+   "file": "assets/audio/GAME2-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME3-TITLE-01",
+   "text": "Game two. Match the Cup.",
+   "file": "assets/audio/GAME3-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME4-TITLE-01",
+   "text": "Game three. Candy Cane Sniper.",
+   "file": "assets/audio/GAME4-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME5-TITLE-01",
+   "text": "Game four. Team Tic Tac Toe.",
+   "file": "assets/audio/GAME5-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME6-TITLE-01",
+   "text": "Game five. Ball Roll.",
+   "file": "assets/audio/GAME6-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME7-TITLE-01",
+   "text": "Game six. Chopstick Cup.",
+   "file": "assets/audio/GAME7-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "GAME8-TITLE-01",
+   "text": "Game seven. Wrap a Teammate.",
+   "file": "assets/audio/GAME8-TITLE-01.mp3",
+   "why": "words changed"
+  },
+  {
+   "id": "FINALE-01",
+   "text": "Contestants. Eight games are done. The leaderboard has spoken.",
+   "file": "assets/audio/FINALE-01.mp3",
+   "why": "words changed"
+  }
+ ],
+ "delete_files": [
+  "assets/audio/APP-HUB-NEXT-01__eight_wrap-a-teammate.mp3",
+  "assets/audio/APP-HUB-NEXT-01__five_team-tic-tac-toe.mp3",
+  "assets/audio/APP-HUB-NEXT-01__four_candy-cane-sniper.mp3",
+  "assets/audio/APP-HUB-NEXT-01__nine_grab-the-mic.mp3",
+  "assets/audio/APP-HUB-NEXT-01__one_santa-says.mp3",
+  "assets/audio/APP-HUB-NEXT-01__seven_chopstick-cup.mp3",
+  "assets/audio/APP-HUB-NEXT-01__seven_cup-hands.mp3",
+  "assets/audio/APP-HUB-NEXT-01__six_ball-roll.mp3",
+  "assets/audio/APP-HUB-NEXT-01__six_ping-pong-roll.mp3",
+  "assets/audio/APP-HUB-NEXT-01__three_match-the-cup.mp3",
+  "assets/audio/APP-HUB-NEXT-01__two_christmas-rock-paper-scissors.mp3",
+  "assets/audio/APP-HUB-SUPPLIES-01__4-cups-2-bowls-and-the-host-s-pick-of-small-items-like-marshmallows.mp3",
+  "assets/audio/APP-HUB-SUPPLIES-01__an-open-floor-nothing-else.mp3",
+  "assets/audio/APP-HUB-SUPPLIES-01__the-table-with-its-3-taped-zones-and-a-ping-pong-ball.mp3",
+  "assets/audio/APP-SANTA-HOST-01.mp3",
+  "assets/audio/APP-SANTA-PAUSE-01.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__freeze.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__hands-on-knees.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__point-at-santa.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__spin-around.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__touch-the-floor.mp3",
+  "assets/audio/APP-SANTA-SAYS-01__touch-your-shoulders.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__clap-twice.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__freeze.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__hands-in-the-air.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__hands-on-heads.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__hands-on-knees.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__point-at-santa.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__spin-around.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__touch-the-floor.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__touch-your-nose.mp3",
+  "assets/audio/APP-SANTA-TRAP-01__touch-your-shoulders.mp3",
+  "assets/audio/GAME1-COUNT-01.mp3",
+  "assets/audio/GAME1-END-01.mp3",
+  "assets/audio/GAME1-HEAT-01__grinch.mp3",
+  "assets/audio/GAME1-HEAT-01__santa.mp3",
+  "assets/audio/GAME1-LIVE-01.mp3",
+  "assets/audio/GAME1-LIVE-02.mp3",
+  "assets/audio/GAME1-LIVE-03.mp3",
+  "assets/audio/GAME1-LIVE-04.mp3",
+  "assets/audio/GAME1-POS-01.mp3",
+  "assets/audio/GAME1-READY-01.mp3",
+  "assets/audio/GAME1-RULES-01.mp3",
+  "assets/audio/GAME1-RULES-02.mp3",
+  "assets/audio/GAME1-RULES-03.mp3",
+  "assets/audio/GAME1-RULES-04.mp3",
+  "assets/audio/GAME1-SCORE-01.mp3",
+  "assets/audio/GAME1-SETUP-01.mp3",
+  "assets/audio/GAME1-TITLE-01.mp3",
+  "assets/audio/GAME5-LIVE-02.mp3",
+  "assets/audio/GAME5-LIVE-03.mp3",
+  "assets/audio/GAME5-LIVE-04.mp3",
+  "assets/audio/GAME5-RESULT-03.mp3",
+  "assets/audio/GAME5-RULES-05.mp3",
+  "assets/audio/game1-end-02__eight-points_two-points.mp3",
+  "assets/audio/game1-end-02__five-points_five-points.mp3",
+  "assets/audio/game1-end-02__four-points_six-points.mp3",
+  "assets/audio/game1-end-02__nine-points_one-point.mp3",
+  "assets/audio/game1-end-02__one-point_nine-points.mp3",
+  "assets/audio/game1-end-02__seven-points_three-points.mp3",
+  "assets/audio/game1-end-02__six-points_four-points.mp3",
+  "assets/audio/game1-end-02__ten-points_zero-points.mp3",
+  "assets/audio/game1-end-02__three-points_seven-points.mp3",
+  "assets/audio/game1-end-02__two-points_eight-points.mp3",
+  "assets/audio/game1-end-02__zero-points_ten-points.mp3",
+  "assets/audio/game1-final-02__arwen_grinch.mp3",
+  "assets/audio/game1-final-02__arwen_santa.mp3",
+  "assets/audio/game1-final-02__brian_grinch.mp3",
+  "assets/audio/game1-final-02__brian_santa.mp3",
+  "assets/audio/game1-final-02__eli_grinch.mp3",
+  "assets/audio/game1-final-02__eli_santa.mp3",
+  "assets/audio/game1-final-02__ethan_grinch.mp3",
+  "assets/audio/game1-final-02__ethan_santa.mp3",
+  "assets/audio/game1-final-02__kaden_grinch.mp3",
+  "assets/audio/game1-final-02__kaden_santa.mp3",
+  "assets/audio/game1-final-02__kady_grinch.mp3",
+  "assets/audio/game1-final-02__kady_santa.mp3",
+  "assets/audio/game1-final-02__karrie_grinch.mp3",
+  "assets/audio/game1-final-02__karrie_santa.mp3",
+  "assets/audio/game1-final-02__kayla_grinch.mp3",
+  "assets/audio/game1-final-02__kayla_santa.mp3",
+  "assets/audio/game1-final-02__kev_grinch.mp3",
+  "assets/audio/game1-final-02__kev_santa.mp3",
+  "assets/audio/game1-final-02__kevin_grinch.mp3",
+  "assets/audio/game1-final-02__kevin_santa.mp3",
+  "assets/audio/game1-final-02__mckhoi_grinch.mp3",
+  "assets/audio/game1-final-02__mckhoi_santa.mp3",
+  "assets/audio/game1-final-02__my_grinch.mp3",
+  "assets/audio/game1-final-02__my_santa.mp3",
+  "assets/audio/game1-final-02__mykhanh_grinch.mp3",
+  "assets/audio/game1-final-02__mykhanh_santa.mp3",
+  "assets/audio/game1-final-02__natalia_grinch.mp3",
+  "assets/audio/game1-final-02__natalia_santa.mp3",
+  "assets/audio/game1-final-02__shirley_grinch.mp3",
+  "assets/audio/game1-final-02__shirley_santa.mp3",
+  "assets/audio/game1-final-02__tali_grinch.mp3",
+  "assets/audio/game1-final-02__tali_santa.mp3",
+  "assets/audio/game1-heat-02__arwen_grinch.mp3",
+  "assets/audio/game1-heat-02__arwen_santa.mp3",
+  "assets/audio/game1-heat-02__brian_grinch.mp3",
+  "assets/audio/game1-heat-02__brian_santa.mp3",
+  "assets/audio/game1-heat-02__eli_grinch.mp3",
+  "assets/audio/game1-heat-02__eli_santa.mp3",
+  "assets/audio/game1-heat-02__ethan_grinch.mp3",
+  "assets/audio/game1-heat-02__ethan_santa.mp3",
+  "assets/audio/game1-heat-02__kaden_grinch.mp3",
+  "assets/audio/game1-heat-02__kaden_santa.mp3",
+  "assets/audio/game1-heat-02__kady_grinch.mp3",
+  "assets/audio/game1-heat-02__kady_santa.mp3",
+  "assets/audio/game1-heat-02__karrie_grinch.mp3",
+  "assets/audio/game1-heat-02__karrie_santa.mp3",
+  "assets/audio/game1-heat-02__kayla_grinch.mp3",
+  "assets/audio/game1-heat-02__kayla_santa.mp3",
+  "assets/audio/game1-heat-02__kev_grinch.mp3",
+  "assets/audio/game1-heat-02__kev_santa.mp3",
+  "assets/audio/game1-heat-02__kevin_grinch.mp3",
+  "assets/audio/game1-heat-02__kevin_santa.mp3",
+  "assets/audio/game1-heat-02__mckhoi_grinch.mp3",
+  "assets/audio/game1-heat-02__mckhoi_santa.mp3",
+  "assets/audio/game1-heat-02__my_grinch.mp3",
+  "assets/audio/game1-heat-02__my_santa.mp3",
+  "assets/audio/game1-heat-02__mykhanh_grinch.mp3",
+  "assets/audio/game1-heat-02__mykhanh_santa.mp3",
+  "assets/audio/game1-heat-02__natalia_grinch.mp3",
+  "assets/audio/game1-heat-02__natalia_santa.mp3",
+  "assets/audio/game1-heat-02__shirley_grinch.mp3",
+  "assets/audio/game1-heat-02__shirley_santa.mp3",
+  "assets/audio/game1-heat-02__tali_grinch.mp3",
+  "assets/audio/game1-heat-02__tali_santa.mp3",
+  "assets/audio/game1-heat-03__arwen_grinch.mp3",
+  "assets/audio/game1-heat-03__arwen_santa.mp3",
+  "assets/audio/game1-heat-03__brian_grinch.mp3",
+  "assets/audio/game1-heat-03__brian_santa.mp3",
+  "assets/audio/game1-heat-03__eli_grinch.mp3",
+  "assets/audio/game1-heat-03__eli_santa.mp3",
+  "assets/audio/game1-heat-03__ethan_grinch.mp3",
+  "assets/audio/game1-heat-03__ethan_santa.mp3",
+  "assets/audio/game1-heat-03__kaden_grinch.mp3",
+  "assets/audio/game1-heat-03__kaden_santa.mp3",
+  "assets/audio/game1-heat-03__kady_grinch.mp3",
+  "assets/audio/game1-heat-03__kady_santa.mp3",
+  "assets/audio/game1-heat-03__karrie_grinch.mp3",
+  "assets/audio/game1-heat-03__karrie_santa.mp3",
+  "assets/audio/game1-heat-03__kayla_grinch.mp3",
+  "assets/audio/game1-heat-03__kayla_santa.mp3",
+  "assets/audio/game1-heat-03__kev_grinch.mp3",
+  "assets/audio/game1-heat-03__kev_santa.mp3",
+  "assets/audio/game1-heat-03__kevin_grinch.mp3",
+  "assets/audio/game1-heat-03__kevin_santa.mp3",
+  "assets/audio/game1-heat-03__mckhoi_grinch.mp3",
+  "assets/audio/game1-heat-03__mckhoi_santa.mp3",
+  "assets/audio/game1-heat-03__my_grinch.mp3",
+  "assets/audio/game1-heat-03__my_santa.mp3",
+  "assets/audio/game1-heat-03__mykhanh_grinch.mp3",
+  "assets/audio/game1-heat-03__mykhanh_santa.mp3",
+  "assets/audio/game1-heat-03__natalia_grinch.mp3",
+  "assets/audio/game1-heat-03__natalia_santa.mp3",
+  "assets/audio/game1-heat-03__shirley_grinch.mp3",
+  "assets/audio/game1-heat-03__shirley_santa.mp3",
+  "assets/audio/game1-heat-03__tali_grinch.mp3",
+  "assets/audio/game1-heat-03__tali_santa.mp3",
+  "assets/audio/game1-out-01__arwen_five.mp3",
+  "assets/audio/game1-out-01__arwen_four.mp3",
+  "assets/audio/game1-out-01__arwen_six.mp3",
+  "assets/audio/game1-out-01__arwen_three.mp3",
+  "assets/audio/game1-out-01__arwen_two.mp3",
+  "assets/audio/game1-out-01__brian_five.mp3",
+  "assets/audio/game1-out-01__brian_four.mp3",
+  "assets/audio/game1-out-01__brian_six.mp3",
+  "assets/audio/game1-out-01__brian_three.mp3",
+  "assets/audio/game1-out-01__brian_two.mp3",
+  "assets/audio/game1-out-01__eli_five.mp3",
+  "assets/audio/game1-out-01__eli_four.mp3",
+  "assets/audio/game1-out-01__eli_six.mp3",
+  "assets/audio/game1-out-01__eli_three.mp3",
+  "assets/audio/game1-out-01__eli_two.mp3",
+  "assets/audio/game1-out-01__ethan_five.mp3",
+  "assets/audio/game1-out-01__ethan_four.mp3",
+  "assets/audio/game1-out-01__ethan_six.mp3",
+  "assets/audio/game1-out-01__ethan_three.mp3",
+  "assets/audio/game1-out-01__ethan_two.mp3",
+  "assets/audio/game1-out-01__kaden_five.mp3",
+  "assets/audio/game1-out-01__kaden_four.mp3",
+  "assets/audio/game1-out-01__kaden_six.mp3",
+  "assets/audio/game1-out-01__kaden_three.mp3",
+  "assets/audio/game1-out-01__kaden_two.mp3",
+  "assets/audio/game1-out-01__kady_five.mp3",
+  "assets/audio/game1-out-01__kady_four.mp3",
+  "assets/audio/game1-out-01__kady_six.mp3",
+  "assets/audio/game1-out-01__kady_three.mp3",
+  "assets/audio/game1-out-01__kady_two.mp3",
+  "assets/audio/game1-out-01__karrie_five.mp3",
+  "assets/audio/game1-out-01__karrie_four.mp3",
+  "assets/audio/game1-out-01__karrie_six.mp3",
+  "assets/audio/game1-out-01__karrie_three.mp3",
+  "assets/audio/game1-out-01__karrie_two.mp3",
+  "assets/audio/game1-out-01__kayla_five.mp3",
+  "assets/audio/game1-out-01__kayla_four.mp3",
+  "assets/audio/game1-out-01__kayla_six.mp3",
+  "assets/audio/game1-out-01__kayla_three.mp3",
+  "assets/audio/game1-out-01__kayla_two.mp3",
+  "assets/audio/game1-out-01__kev_five.mp3",
+  "assets/audio/game1-out-01__kev_four.mp3",
+  "assets/audio/game1-out-01__kev_six.mp3",
+  "assets/audio/game1-out-01__kev_three.mp3",
+  "assets/audio/game1-out-01__kev_two.mp3",
+  "assets/audio/game1-out-01__kevin_five.mp3",
+  "assets/audio/game1-out-01__kevin_four.mp3",
+  "assets/audio/game1-out-01__kevin_six.mp3",
+  "assets/audio/game1-out-01__kevin_three.mp3",
+  "assets/audio/game1-out-01__kevin_two.mp3",
+  "assets/audio/game1-out-01__mckhoi_five.mp3",
+  "assets/audio/game1-out-01__mckhoi_four.mp3",
+  "assets/audio/game1-out-01__mckhoi_six.mp3",
+  "assets/audio/game1-out-01__mckhoi_three.mp3",
+  "assets/audio/game1-out-01__mckhoi_two.mp3",
+  "assets/audio/game1-out-01__my_five.mp3",
+  "assets/audio/game1-out-01__my_four.mp3",
+  "assets/audio/game1-out-01__my_six.mp3",
+  "assets/audio/game1-out-01__my_three.mp3",
+  "assets/audio/game1-out-01__my_two.mp3",
+  "assets/audio/game1-out-01__mykhanh_five.mp3",
+  "assets/audio/game1-out-01__mykhanh_four.mp3",
+  "assets/audio/game1-out-01__mykhanh_six.mp3",
+  "assets/audio/game1-out-01__mykhanh_three.mp3",
+  "assets/audio/game1-out-01__mykhanh_two.mp3",
+  "assets/audio/game1-out-01__natalia_five.mp3",
+  "assets/audio/game1-out-01__natalia_four.mp3",
+  "assets/audio/game1-out-01__natalia_six.mp3",
+  "assets/audio/game1-out-01__natalia_three.mp3",
+  "assets/audio/game1-out-01__natalia_two.mp3",
+  "assets/audio/game1-out-01__shirley_five.mp3",
+  "assets/audio/game1-out-01__shirley_four.mp3",
+  "assets/audio/game1-out-01__shirley_six.mp3",
+  "assets/audio/game1-out-01__shirley_three.mp3",
+  "assets/audio/game1-out-01__shirley_two.mp3",
+  "assets/audio/game1-out-01__tali_five.mp3",
+  "assets/audio/game1-out-01__tali_four.mp3",
+  "assets/audio/game1-out-01__tali_six.mp3",
+  "assets/audio/game1-out-01__tali_three.mp3",
+  "assets/audio/game1-out-01__tali_two.mp3",
+  "assets/audio/game5-live-01__arwen_grinch.mp3",
+  "assets/audio/game5-live-01__arwen_santa.mp3",
+  "assets/audio/game5-live-01__brian_grinch.mp3",
+  "assets/audio/game5-live-01__brian_santa.mp3",
+  "assets/audio/game5-live-01__eli_grinch.mp3",
+  "assets/audio/game5-live-01__eli_santa.mp3",
+  "assets/audio/game5-live-01__ethan_grinch.mp3",
+  "assets/audio/game5-live-01__ethan_santa.mp3",
+  "assets/audio/game5-live-01__kaden_grinch.mp3",
+  "assets/audio/game5-live-01__kaden_santa.mp3",
+  "assets/audio/game5-live-01__kady_grinch.mp3",
+  "assets/audio/game5-live-01__kady_santa.mp3",
+  "assets/audio/game5-live-01__karrie_grinch.mp3",
+  "assets/audio/game5-live-01__karrie_santa.mp3",
+  "assets/audio/game5-live-01__kayla_grinch.mp3",
+  "assets/audio/game5-live-01__kayla_santa.mp3",
+  "assets/audio/game5-live-01__kev_grinch.mp3",
+  "assets/audio/game5-live-01__kev_santa.mp3",
+  "assets/audio/game5-live-01__kevin_grinch.mp3",
+  "assets/audio/game5-live-01__kevin_santa.mp3",
+  "assets/audio/game5-live-01__mckhoi_grinch.mp3",
+  "assets/audio/game5-live-01__mckhoi_santa.mp3",
+  "assets/audio/game5-live-01__my_grinch.mp3",
+  "assets/audio/game5-live-01__my_santa.mp3",
+  "assets/audio/game5-live-01__mykhanh_grinch.mp3",
+  "assets/audio/game5-live-01__mykhanh_santa.mp3",
+  "assets/audio/game5-live-01__natalia_grinch.mp3",
+  "assets/audio/game5-live-01__natalia_santa.mp3",
+  "assets/audio/game5-live-01__shirley_grinch.mp3",
+  "assets/audio/game5-live-01__shirley_santa.mp3",
+  "assets/audio/game5-live-01__tali_grinch.mp3",
+  "assets/audio/game5-live-01__tali_santa.mp3"
+ ],
+ "cues": [
+  {
+   "id": "OPEN-01",
+   "section": "0. Opening Screen",
+   "status": "unchanged",
+   "text": "Hi! Welcome to the North Pole Games.",
+   "generate": true,
+   "files": [
+    { "text": "Hi! Welcome to the North Pole Games.", "file": "assets/audio/OPEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "OPEN-02",
+   "section": "0. Opening Screen",
+   "status": "unchanged",
+   "text": "Contestants… your host is waiting. Press start when you're ready to be identified.",
+   "generate": true,
+   "files": [
+    { "text": "Contestants… your host is waiting. Press start when you're ready to be identified.", "file": "assets/audio/OPEN-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "OPEN-03",
+   "section": "0. Opening Screen",
+   "status": "unchanged",
+   "text": "Tonight will be filled with laughter, fun, and most importantly… betrayal.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "APP-SOUND-01",
+   "section": "0. Opening Screen",
+   "status": "unchanged",
+   "text": "Sound check. Santa is ready.",
+   "generate": true,
+   "files": [
+    { "text": "Sound check. Santa is ready.", "file": "assets/audio/APP-SOUND-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-01",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "We will start the night by identifying all of you contestants.",
+   "generate": true,
+   "files": [
+    { "text": "We will start the night by identifying all of you contestants.", "file": "assets/audio/ENTRY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-02",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "One at a time. Step up, and give us your name.",
+   "generate": true,
+   "files": [
+    { "text": "One at a time. Step up, and give us your name.", "file": "assets/audio/ENTRY-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-03",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Scanning… scanning…",
+   "generate": true,
+   "files": [
+    { "text": "Scanning… scanning…", "file": "assets/audio/ENTRY-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-04",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Identity confirmed. Welcome, {nickname}!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "ENTRY-05",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Or should we call you… {nickname}?",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "ENTRY-06",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "{nickname} it is. Take your place in the lineup.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "ENTRY-07",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "You don't look like {entered_name}?",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "ENTRY-08",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Nice try. Real name, contestant. Who are you really?",
+   "generate": true,
+   "files": [
+    { "text": "Nice try. Real name, contestant. Who are you really?", "file": "assets/audio/ENTRY-08.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-09",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "{nickname} is already in the lineup. One of you is lying… and honestly, we love that.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "ENTRY-10",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Look at this lineup. Heroes. Villains. And at least one future traitor.",
+   "generate": true,
+   "files": [
+    { "text": "Look at this lineup. Heroes. Villains. And at least one future traitor.", "file": "assets/audio/ENTRY-10.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-11",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Next contestant. Step into the scanner.",
+   "generate": true,
+   "files": [
+    { "text": "Next contestant. Step into the scanner.", "file": "assets/audio/ENTRY-11.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-12",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "We have enough contestants to begin… but the scanner stays open. Who else dares?",
+   "generate": true,
+   "files": [
+    { "text": "We have enough contestants to begin… but the scanner stays open. Who else dares?", "file": "assets/audio/ENTRY-12.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-13",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "No show? No problem. The Games wait for no one.",
+   "generate": true,
+   "files": [
+    { "text": "No show? No problem. The Games wait for no one.", "file": "assets/audio/ENTRY-13.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "ENTRY-14",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Contestants identified. Every single one of you… accounted for.",
+   "generate": true,
+   "files": [
+    { "text": "Contestants identified. Every single one of you… accounted for.", "file": "assets/audio/ENTRY-14.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-ENTRY-NICK-01",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Fine. Tell the scanner what you answer to.",
+   "generate": true,
+   "files": [
+    { "text": "Fine. Tell the scanner what you answer to.", "file": "assets/audio/APP-ENTRY-NICK-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-ENTRY-MIN-01",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "Not so fast. The Games need at least {count_words} contestants.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "APP-ENTRY-FULL-01",
+   "section": "1. Contestant Entry",
+   "status": "unchanged",
+   "text": "The lineup is full. That is plenty of suspects.",
+   "generate": true,
+   "files": [
+    { "text": "The lineup is full. That is plenty of suspects.", "file": "assets/audio/APP-ENTRY-FULL-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "READY-01",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Host, scan the code when your contestants are ready. No pressure. Everyone is watching.",
+   "generate": true,
+   "files": [
+    { "text": "Host, scan the code when your contestants are ready. No pressure. Everyone is watching.", "file": "assets/audio/READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "READY-02",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Any moment now. The betrayal isn't going to schedule itself.",
+   "generate": true,
+   "files": [
+    { "text": "Any moment now. The betrayal isn't going to schedule itself.", "file": "assets/audio/READY-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "READY-03",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Ready! Then let the North Pole Games… begin!",
+   "generate": true,
+   "files": [
+    { "text": "Ready! Then let the North Pole Games… begin!", "file": "assets/audio/READY-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "READY-04",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Three… two… one…",
+   "generate": true,
+   "files": [
+    { "text": "Three… two… one…", "file": "assets/audio/READY-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "READY-05",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Welcome, contestants. To the night you'll be talking about until next Christmas.",
+   "generate": true,
+   "files": [
+    { "text": "Welcome, contestants. To the night you'll be talking about until next Christmas.", "file": "assets/audio/READY-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-READY-SCAN-01",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "Scanner armed. Host, point your phone at the TV.",
+   "generate": true,
+   "files": [
+    { "text": "Scanner armed. Host, point your phone at the TV.", "file": "assets/audio/APP-READY-SCAN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-READY-HOLD-01",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "No camera tonight? Fine. Host, hold the button and swear you are ready.",
+   "generate": true,
+   "files": [
+    { "text": "No camera tonight? Fine. Host, hold the button and swear you are ready.", "file": "assets/audio/APP-READY-HOLD-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-READY-BACK-01",
+   "section": "2. Host Ready and Countdown",
+   "status": "unchanged",
+   "text": "One more contestant? The scanner reopens.",
+   "generate": true,
+   "files": [
+    { "text": "One more contestant? The scanner reopens.", "file": "assets/audio/APP-READY-BACK-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Hi! Welcome to the North Pole Games. Tonight will be filled with laughter, fun, and most importantly… betrayal.",
+   "generate": true,
+   "files": [
+    { "text": "Hi! Welcome to the North Pole Games. Tonight will be filled with laughter, fun, and most importantly… betrayal.", "file": "assets/audio/INTRO-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-02",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "We will start the night by identifying all of you contestants. You will be delegated to either Team Grinch or Team Santa!",
+   "generate": true,
+   "files": [
+    { "text": "We will start the night by identifying all of you contestants. You will be delegated to either Team Grinch or Team Santa!", "file": "assets/audio/INTRO-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-03",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Throughout the games, you will be swapping between teammates creating challenges for yourself.",
+   "generate": true,
+   "files": [
+    { "text": "Throughout the games, you will be swapping between teammates creating challenges for yourself.", "file": "assets/audio/INTRO-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-04",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Leaderboards will be shown and contestants can choose to sell their games for the betterment of their teams or try to win it all.",
+   "generate": true,
+   "files": [
+    { "text": "Leaderboards will be shown and contestants can choose to sell their games for the betterment of their teams or try to win it all.", "file": "assets/audio/INTRO-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-05",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "re-record",
+   "previous_text": "Nine games. Ninety points. Ten points in every game. Nobody runs away with this night.",
+   "text": "Eight games. Eighty points. Ten points in every game. Nobody runs away with this night.",
+   "generate": true,
+   "files": [
+    { "text": "Eight games. Eighty points. Ten points in every game. Nobody runs away with this night.", "file": "assets/audio/INTRO-05.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "INTRO-06",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "And one of you will be named Most Valuable Player. Yes, we're keeping receipts.",
+   "generate": true,
+   "files": [
+    { "text": "And one of you will be named Most Valuable Player. Yes, we're keeping receipts.", "file": "assets/audio/INTRO-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-07",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Now… the delegation. When your name is called, your team is chosen. No appeals. Santa has spoken.",
+   "generate": true,
+   "files": [
+    { "text": "Now… the delegation. When your name is called, your team is chosen. No appeals. Santa has spoken.", "file": "assets/audio/INTRO-07.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-08",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "{nickname}… Team Santa!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "INTRO-09",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "{nickname}… Team Grinch!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "INTRO-10",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Team Santa. Team Grinch. Look around. These are your people… for now.",
+   "generate": true,
+   "files": [
+    { "text": "Team Santa. Team Grinch. Look around. These are your people… for now.", "file": "assets/audio/INTRO-10.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "INTRO-11",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Teams are locked. Points are real. Friendships are… negotiable.",
+   "generate": true,
+   "files": [
+    { "text": "Teams are locked. Points are real. Friendships are… negotiable.", "file": "assets/audio/INTRO-11.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-DRAFT-ERR-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Those pairs cannot all be honored. Host, fix the list and we go again.",
+   "generate": true,
+   "files": [
+    { "text": "Those pairs cannot all be honored. Host, fix the list and we go again.", "file": "assets/audio/APP-DRAFT-ERR-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-DRAFT-ROSTER-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Team Santa: {names}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-DRAFT-ROSTER-02",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Team Grinch: {names}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-DRAFT-REVIEW-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Host, last chance to meddle. Trade two, re-roll, or lock them in.",
+   "generate": true,
+   "files": [
+    { "text": "Host, last chance to meddle. Trade two, re-roll, or lock them in.", "file": "assets/audio/APP-DRAFT-REVIEW-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-DRAFT-SWAP-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "{player_a} and {player_b} trade places. Already? Bold.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-DRAFT-REROLL-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "A re-roll! Santa shuffles the list again.",
+   "generate": true,
+   "files": [
+    { "text": "A re-roll! Santa shuffles the list again.", "file": "assets/audio/APP-DRAFT-REROLL-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-DRAFT-UNLOCK-01",
+   "section": "3. Intro Speech and Team Delegation",
+   "status": "unchanged",
+   "text": "Teams unlocked. Somebody had second thoughts.",
+   "generate": true,
+   "files": [
+    { "text": "Teams unlocked. Somebody had second thoughts.", "file": "assets/audio/APP-DRAFT-UNLOCK-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-HUB-NEXT-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Up next, game {game_number_words}: {game_title}. Ten points on the table.",
+   "generate": true,
+   "files": [
+    { "values": { "game_number_words": "one", "game_title": "Christmas Rock Paper Scissors" }, "text": "Up next, game one: Christmas Rock Paper Scissors. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__one_christmas-rock-paper-scissors.mp3", "have": false },
+    { "values": { "game_number_words": "two", "game_title": "Match the Cup" }, "text": "Up next, game two: Match the Cup. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__two_match-the-cup.mp3", "have": false },
+    { "values": { "game_number_words": "three", "game_title": "Candy Cane Sniper" }, "text": "Up next, game three: Candy Cane Sniper. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__three_candy-cane-sniper.mp3", "have": false },
+    { "values": { "game_number_words": "four", "game_title": "Team Tic Tac Toe" }, "text": "Up next, game four: Team Tic Tac Toe. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__four_team-tic-tac-toe.mp3", "have": false },
+    { "values": { "game_number_words": "five", "game_title": "Ball Roll" }, "text": "Up next, game five: Ball Roll. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__five_ball-roll.mp3", "have": false },
+    { "values": { "game_number_words": "six", "game_title": "Chopstick Cup" }, "text": "Up next, game six: Chopstick Cup. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__six_chopstick-cup.mp3", "have": false },
+    { "values": { "game_number_words": "seven", "game_title": "Wrap a Teammate" }, "text": "Up next, game seven: Wrap a Teammate. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__seven_wrap-a-teammate.mp3", "have": false },
+    { "values": { "game_number_words": "eight", "game_title": "Grab the Mic" }, "text": "Up next, game eight: Grab the Mic. Ten points on the table.", "file": "assets/audio/APP-HUB-NEXT-01__eight_grab-the-mic.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "APP-HUB-SUPPLIES-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "You will need {supplies}.",
+   "generate": true,
+   "files": [
+    { "values": { "supplies": "just your hands" }, "text": "You will need just your hands.", "file": "assets/audio/APP-HUB-SUPPLIES-01__just-your-hands.mp3", "have": true },
+    { "values": { "supplies": "eight boxes labeled A to H" }, "text": "You will need eight boxes labeled A to H.", "file": "assets/audio/APP-HUB-SUPPLIES-01__eight-boxes-labeled-a-to-h.mp3", "have": true },
+    { "values": { "supplies": "mini candy canes, a bucket or stocking and tape for the throwing line" }, "text": "You will need mini candy canes, a bucket or stocking and tape for the throwing line.", "file": "assets/audio/APP-HUB-SUPPLIES-01__mini-candy-canes-a-bucket-or-stocking-and-tape-for-the-throwing-line.mp3", "have": true },
+    { "values": { "supplies": "the taped 3 by 3 floor grid, 5 X and 5 O markers and 2 flip cups" }, "text": "You will need the taped 3 by 3 floor grid, 5 X and 5 O markers and 2 flip cups.", "file": "assets/audio/APP-HUB-SUPPLIES-01__the-taped-3-by-3-floor-grid-5-x-and-5-o-markers-and-2-flip-cups.mp3", "have": true },
+    { "values": { "supplies": "the table with its 3 taped zones and a small ball" }, "text": "You will need the table with its 3 taped zones and a small ball.", "file": "assets/audio/APP-HUB-SUPPLIES-01__the-table-with-its-3-taped-zones-and-a-small-ball.mp3", "have": true },
+    { "values": { "supplies": "2 pairs of chopsticks, 2 cups and the host's pick of small items, like marshmallows" }, "text": "You will need 2 pairs of chopsticks, 2 cups and the host's pick of small items, like marshmallows.", "file": "assets/audio/APP-HUB-SUPPLIES-01__2-pairs-of-chopsticks-2-cups-and-the-host-s-pick-of-small-items-like-marshmallows.mp3", "have": true },
+    { "values": { "supplies": "2 rolls of paper a team, 1 roll of tape a team and no scissors" }, "text": "You will need 2 rolls of paper a team, 1 roll of tape a team and no scissors.", "file": "assets/audio/APP-HUB-SUPPLIES-01__2-rolls-of-paper-a-team-1-roll-of-tape-a-team-and-no-scissors.mp3", "have": true },
+    { "values": { "supplies": "one microphone" }, "text": "You will need one microphone.", "file": "assets/audio/APP-HUB-SUPPLIES-01__one-microphone.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-HUB-PLAN-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "re-record",
+   "previous_text": "Remember: a sell offer before every game from two to nine, and a swap after games two and four.",
+   "text": "Remember: a sell offer before every game from two to eight, and a swap after games two and four.",
+   "generate": true,
+   "files": [
+    { "text": "Remember: a sell offer before every game from two to eight, and a swap after games two and four.", "file": "assets/audio/APP-HUB-PLAN-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "BOARD-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "To the leaderboard. Let's see who's thriving… and who's plotting.",
+   "generate": true,
+   "files": [
+    { "text": "To the leaderboard. Let's see who's thriving… and who's plotting.", "file": "assets/audio/BOARD-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "BOARD-02",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Team Santa, {santa_points_words}. Team Grinch, {grinch_points_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "BOARD-03",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Team Santa leads. Enjoy it. The Grinch is patient.",
+   "generate": true,
+   "files": [
+    { "text": "Team Santa leads. Enjoy it. The Grinch is patient.", "file": "assets/audio/BOARD-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "BOARD-04",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Team Grinch leads. Santa is checking his list… twice.",
+   "generate": true,
+   "files": [
+    { "text": "Team Grinch leads. Santa is checking his list… twice.", "file": "assets/audio/BOARD-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "BOARD-05",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Dead even. Nobody blink.",
+   "generate": true,
+   "files": [
+    { "text": "Dead even. Nobody blink.", "file": "assets/audio/BOARD-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "BOARD-06",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "It's close. One game changes everything. One betrayal changes more.",
+   "generate": true,
+   "files": [
+    { "text": "It's close. One game changes everything. One betrayal changes more.", "file": "assets/audio/BOARD-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "BOARD-07",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "A commanding lead. Which, in these Games, is exactly when it gets interesting.",
+   "generate": true,
+   "files": [
+    { "text": "A commanding lead. Which, in these Games, is exactly when it gets interesting.", "file": "assets/audio/BOARD-07.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-ROUND-BOARD-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "To the leaderboard.",
+   "generate": true,
+   "files": [
+    { "text": "To the leaderboard.", "file": "assets/audio/APP-ROUND-BOARD-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SWAP-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "But wait. Before the next game… a swap is on the table.",
+   "generate": true,
+   "files": [
+    { "text": "But wait. Before the next game… a swap is on the table.", "file": "assets/audio/SWAP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SWAP-02",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Teammates can change. Loyalties can move. Choose carefully, {nickname}.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SWAP-03",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "It's official. {nickname} changes sides! Yesterday's teammate, today's problem.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "SWAP-04",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "No swap. Loyalty holds… this time.",
+   "generate": true,
+   "files": [
+    { "text": "No swap. Loyalty holds… this time.", "file": "assets/audio/SWAP-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SWAP-05",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "The window closes. Teams stand as they are.",
+   "generate": true,
+   "files": [
+    { "text": "The window closes. Teams stand as they are.", "file": "assets/audio/SWAP-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SWAP-HOW-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Each team sends one of its own across. Thirty seconds to choose.",
+   "generate": true,
+   "files": [
+    { "text": "Each team sends one of its own across. Thirty seconds to choose.", "file": "assets/audio/APP-SWAP-HOW-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SWAP-SENDS-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Team {team} sends {nickname}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-SWAP-LOT-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "No decision from Team {team}. The North Pole chooses… {nickname}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-SWAP-NONE-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Everyone who could cross has crossed once already.",
+   "generate": true,
+   "files": [
+    { "text": "Everyone who could cross has crossed once already.", "file": "assets/audio/APP-SWAP-NONE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SELL-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Now, a choice. You can sell this game… for the betterment of your team.",
+   "generate": true,
+   "files": [
+    { "text": "Now, a choice. You can sell this game… for the betterment of your team.", "file": "assets/audio/SELL-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SELL-02",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Sell, and your team gains. Or refuse, and try to win it all yourself. {offer_text}",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries the sell offer, which changes with the score.",
+   "files": []
+  },
+  {
+   "id": "SELL-03",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Sold! {nickname} takes the deal. Smart? Selfless? Suspicious? All three.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "SELL-04",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "No deal! {nickname} wants it all. Greedy. Glorious. Very Christmas.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "SELL-05",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "The clock is ticking, {nickname}. Sell… or swing?",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "SELL-06",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Teammates, you may plead your case. Briefly. And with feeling.",
+   "generate": true,
+   "files": [
+    { "text": "Teammates, you may plead your case. Briefly. And with feeling.", "file": "assets/audio/SELL-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SELL-TERMS-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Sell: your team banks four points now, you sit this one out, and the other team can win six at most. Refuse: play for all ten.",
+   "generate": true,
+   "files": [
+    { "text": "Sell: your team banks four points now, you sit this one out, and the other team can win six at most. Refuse: play for all ten.", "file": "assets/audio/APP-SELL-TERMS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SELL-NONE-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "No one left to tempt. This game is played for all ten.",
+   "generate": true,
+   "files": [
+    { "text": "No one left to tempt. This game is played for all ten.", "file": "assets/audio/APP-SELL-NONE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SELL-WAIT-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Time is up. Host, we need an answer.",
+   "generate": true,
+   "files": [
+    { "text": "Time is up. Host, we need an answer.", "file": "assets/audio/APP-SELL-WAIT-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-ROUND-SOLD-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "{nickname} watches from the side. Team {team} holds four. Team {other_team} plays for six.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-RULES-READY-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Host, tap Begin when the room is ready.",
+   "generate": true,
+   "files": [
+    { "text": "Host, tap Begin when the room is ready.", "file": "assets/audio/APP-RULES-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-ROUND-POINTS-01",
+   "section": "4. Scoreboard, Swap and Sell (between games)",
+   "status": "unchanged",
+   "text": "Team Santa takes {santa_game_points_words}. Team Grinch takes {grinch_game_points_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "GAME2-TITLE-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "re-record",
+   "previous_text": "Game two. Christmas Rock Paper Scissors.",
+   "text": "Game one. Christmas Rock Paper Scissors.",
+   "generate": true,
+   "files": [
+    { "text": "Game one. Christmas Rock Paper Scissors.", "file": "assets/audio/GAME2-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME2-SETUP-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "A single-elimination bracket. Win, and advance. Lose, and judge everyone else.",
+   "generate": true,
+   "files": [
+    { "text": "A single-elimination bracket. Win, and advance. Lose, and judge everyone else.", "file": "assets/audio/GAME2-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Santa is a fist. Jolly. Immovable.",
+   "generate": true,
+   "files": [
+    { "text": "Santa is a fist. Jolly. Immovable.", "file": "assets/audio/GAME2-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-02",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Reindeer is an open hand, fingers spread. Antlers up.",
+   "generate": true,
+   "files": [
+    { "text": "Reindeer is an open hand, fingers spread. Antlers up.", "file": "assets/audio/GAME2-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-03",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Elf is two fingers. Pointed ears. Sneaky.",
+   "generate": true,
+   "files": [
+    { "text": "Elf is two fingers. Pointed ears. Sneaky.", "file": "assets/audio/GAME2-RULES-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-04",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Santa beats Elf. Elf beats Reindeer. Reindeer beats Santa. Yes, really.",
+   "generate": true,
+   "files": [
+    { "text": "Santa beats Elf. Elf beats Reindeer. Reindeer beats Santa. Yes, really.", "file": "assets/audio/GAME2-RULES-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-05",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Best of three throws. First to two. Ties don't count.",
+   "generate": true,
+   "files": [
+    { "text": "Best of three throws. First to two. Ties don't count.", "file": "assets/audio/GAME2-RULES-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-PEN-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Throw late, and you lose that throw. Santa rewards the bold, not the copycats.",
+   "generate": true,
+   "files": [
+    { "text": "Throw late, and you lose that throw. Santa rewards the bold, not the copycats.", "file": "assets/audio/GAME2-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RULES-06",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Three ties in a row? Both of you must change gestures. No hiding.",
+   "generate": true,
+   "files": [
+    { "text": "Three ties in a row? Both of you must change gestures. No hiding.", "file": "assets/audio/GAME2-RULES-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-SCORE-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Champion's team, five points. Runner-up, three. Semifinalists, one each.",
+   "generate": true,
+   "files": [
+    { "text": "Champion's team, five points. Runner-up, three. Semifinalists, one each.", "file": "assets/audio/GAME2-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-READY-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Find your opponent. Shake out those hands. Betrayal is a hand gesture now.",
+   "generate": true,
+   "files": [
+    { "text": "Find your opponent. Shake out those hands. Betrayal is a hand gesture now.", "file": "assets/audio/GAME2-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-LIVE-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "{player_a} versus {player_b}. Step up.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-LIVE-02",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Rock… paper… scissors… shoot!",
+   "generate": true,
+   "files": [
+    { "text": "Rock… paper… scissors… shoot!", "file": "assets/audio/GAME2-LIVE-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RESULT-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "{nickname} takes the throw!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-RESULT-02",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Tie! Throw again.",
+   "generate": true,
+   "files": [
+    { "text": "Tie! Throw again.", "file": "assets/audio/GAME2-RESULT-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-RESULT-03",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "{nickname} advances! The bracket trembles.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-RESULT-04",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "{nickname} is out. Your judging era begins.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-RESULT-05",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "{nickname} gets a bye. Lucky. Suspiciously lucky.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-LIVE-03",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Semifinal. One win from the final. No pressure.",
+   "generate": true,
+   "files": [
+    { "text": "Semifinal. One win from the final. No pressure.", "file": "assets/audio/GAME2-LIVE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-LIVE-04",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "The final. Two contestants. One champion. Hands ready.",
+   "generate": true,
+   "files": [
+    { "text": "The final. Two contestants. One champion. Hands ready.", "file": "assets/audio/GAME2-LIVE-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME2-END-01",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Champion! {nickname} rules the bracket!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME2-END-02",
+   "section": "5. Game 1: Christmas Rock Paper Scissors (champion 5, runner-up 3, semifinalists 1 each)",
+   "status": "unchanged",
+   "text": "Five to the champion's team, three to the runner-up, one to each semifinalist. Leaderboard, please.",
+   "generate": true,
+   "files": [
+    { "text": "Five to the champion's team, three to the runner-up, one to each semifinalist. Leaderboard, please.", "file": "assets/audio/GAME2-END-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-TITLE-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "re-record",
+   "previous_text": "Game three. Match the Cup.",
+   "text": "Game two. Match the Cup.",
+   "generate": true,
+   "files": [
+    { "text": "Game two. Match the Cup.", "file": "assets/audio/GAME3-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME3-SETUP-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Eight boxes. A through H. Inside: two candy canes, two ornaments, two cups, two gifts. In pairs. Hidden.",
+   "generate": true,
+   "files": [
+    { "text": "Eight boxes. A through H. Inside: two candy canes, two ornaments, two cups, two gifts. In pairs. Hidden.", "file": "assets/audio/GAME3-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RULES-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Teams take turns. Pick two boxes. Find a matching pair, and score.",
+   "generate": true,
+   "files": [
+    { "text": "Teams take turns. Pick two boxes. Find a matching pair, and score.", "file": "assets/audio/GAME3-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RULES-02",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "No match? The boxes close. And everyone pretends they'll remember.",
+   "generate": true,
+   "files": [
+    { "text": "No match? The boxes close. And everyone pretends they'll remember.", "file": "assets/audio/GAME3-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RULES-03",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Teams alternate every turn, even after a match. No hogging the vault.",
+   "generate": true,
+   "files": [
+    { "text": "Teams alternate every turn, even after a match. No hogging the vault.", "file": "assets/audio/GAME3-RULES-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-PEN-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "No peeking. No hints. The vault keeps its secrets, and so will you.",
+   "generate": true,
+   "files": [
+    { "text": "No peeking. No hints. The vault keeps its secrets, and so will you.", "file": "assets/audio/GAME3-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-SCORE-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Two points per pair. Most pairs earns two bonus points. A tie splits them. Ten total.",
+   "generate": true,
+   "files": [
+    { "text": "Two points per pair. Most pairs earns two bonus points. A tie splits them. Ten total.", "file": "assets/audio/GAME3-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-READY-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Memories ready? Friendships ready to be tested by cardboard?",
+   "generate": true,
+   "files": [
+    { "text": "Memories ready? Friendships ready to be tested by cardboard?", "file": "assets/audio/GAME3-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-LIVE-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Team {team}, your turn. Pick two boxes.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Team Santa, your turn. Pick two boxes.", "file": "assets/audio/GAME3-LIVE-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Team Grinch, your turn. Pick two boxes.", "file": "assets/audio/GAME3-LIVE-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-LIVE-02",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Box {letter}. Locked in. And the second?",
+   "generate": true,
+   "files": [
+    { "values": { "letter": "A" }, "text": "Box A. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__a.mp3", "have": true },
+    { "values": { "letter": "B" }, "text": "Box B. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__b.mp3", "have": true },
+    { "values": { "letter": "C" }, "text": "Box C. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__c.mp3", "have": true },
+    { "values": { "letter": "D" }, "text": "Box D. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__d.mp3", "have": true },
+    { "values": { "letter": "E" }, "text": "Box E. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__e.mp3", "have": true },
+    { "values": { "letter": "F" }, "text": "Box F. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__f.mp3", "have": true },
+    { "values": { "letter": "G" }, "text": "Box G. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__g.mp3", "have": true },
+    { "values": { "letter": "H" }, "text": "Box H. Locked in. And the second?", "file": "assets/audio/GAME3-LIVE-02__h.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-LIVE-03",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Two boxes chosen. Let's see what the vault gives you…",
+   "generate": true,
+   "files": [
+    { "text": "Two boxes chosen. Let's see what the vault gives you…", "file": "assets/audio/GAME3-LIVE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RESULT-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "It's a match! Two points to Team {team}!",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "It's a match! Two points to Team Santa!", "file": "assets/audio/GAME3-RESULT-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "It's a match! Two points to Team Grinch!", "file": "assets/audio/GAME3-RESULT-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RESULT-02",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "No match. The vault laughs quietly.",
+   "generate": true,
+   "files": [
+    { "text": "No match. The vault laughs quietly.", "file": "assets/audio/GAME3-RESULT-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-RESULT-03",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "One pair left. Everyone knows. Nobody say it.",
+   "generate": true,
+   "files": [
+    { "text": "One pair left. Everyone knows. Nobody say it.", "file": "assets/audio/GAME3-RESULT-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-END-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "All pairs found. The vault is empty, the secrets are out.",
+   "generate": true,
+   "files": [
+    { "text": "All pairs found. The vault is empty, the secrets are out.", "file": "assets/audio/GAME3-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME3-END-02",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Most pairs bonus goes to Team {team}. Leaderboard, reveal yourselves.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Most pairs bonus goes to Team Santa. Leaderboard, reveal yourselves.", "file": "assets/audio/GAME3-END-02__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Most pairs bonus goes to Team Grinch. Leaderboard, reveal yourselves.", "file": "assets/audio/GAME3-END-02__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-CUP-ORDER-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Team {team}, you are behind, so you choose. First, or second?",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Team Santa, you are behind, so you choose. First, or second?", "file": "assets/audio/APP-CUP-ORDER-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Team Grinch, you are behind, so you choose. First, or second?", "file": "assets/audio/APP-CUP-ORDER-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-CUP-COIN-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Dead even, so the vault flips a coin. Team {team}, first or second?",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Dead even, so the vault flips a coin. Team Santa, first or second?", "file": "assets/audio/APP-CUP-COIN-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Dead even, so the vault flips a coin. Team Grinch, first or second?", "file": "assets/audio/APP-CUP-COIN-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-CUP-CALL-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Who called that pair? Host, tap the mastermind.",
+   "generate": true,
+   "files": [
+    { "text": "Who called that pair? Host, tap the mastermind.", "file": "assets/audio/APP-CUP-CALL-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-CUP-PAIR-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "It is a match! A pair for Team {team}.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "It is a match! A pair for Team Santa.", "file": "assets/audio/APP-CUP-PAIR-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "It is a match! A pair for Team Grinch.", "file": "assets/audio/APP-CUP-PAIR-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-CUP-TIE-01",
+   "section": "6. Game 2: Match the Cup (2 a pair, 2 bonus for most pairs, 2-2 is 5 each)",
+   "status": "unchanged",
+   "text": "Two pairs each, so the bonus is split. Five points apiece. Leaderboard, reveal yourselves.",
+   "generate": true,
+   "files": [
+    { "text": "Two pairs each, so the bonus is split. Five points apiece. Leaderboard, reveal yourselves.", "file": "assets/audio/APP-CUP-TIE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-TITLE-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "re-record",
+   "previous_text": "Game four. Candy Cane Sniper.",
+   "text": "Game three. Candy Cane Sniper.",
+   "generate": true,
+   "files": [
+    { "text": "Game three. Candy Cane Sniper.", "file": "assets/audio/GAME4-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME4-SETUP-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "One throwing line. One bucket. Mini candy canes. Six feet of destiny.",
+   "generate": true,
+   "files": [
+    { "text": "One throwing line. One bucket. Mini candy canes. Six feet of destiny.", "file": "assets/audio/GAME4-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-POS-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Everyone throws. Three canes each. Teams alternate, snake order.",
+   "generate": true,
+   "files": [
+    { "text": "Everyone throws. Three canes each. Teams alternate, snake order.", "file": "assets/audio/GAME4-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-RULES-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Underhand toss. It has to land in, and stay in. Bounce-ins count.",
+   "generate": true,
+   "files": [
+    { "text": "Underhand toss. It has to land in, and stay in. Bounce-ins count.", "file": "assets/audio/GAME4-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-RULES-02",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Rim out? That's a miss. The bucket has standards.",
+   "generate": true,
+   "files": [
+    { "text": "Rim out? That's a miss. The bucket has standards.", "file": "assets/audio/GAME4-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-PEN-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Foot over the line before you release? Fault. One retry per player. Then it counts as a miss.",
+   "generate": true,
+   "files": [
+    { "text": "Foot over the line before you release? Fault. One retry per player. Then it counts as a miss.", "file": "assets/audio/GAME4-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-RULES-03",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Nobody retrieves until both throwers finish. Underhand only. Never toward a person.",
+   "generate": true,
+   "files": [
+    { "text": "Nobody retrieves until both throwers finish. Underhand only. Never toward a person.", "file": "assets/audio/GAME4-RULES-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-SCORE-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Ten points split by team hit rate. Bigger team, no free lunch.",
+   "generate": true,
+   "files": [
+    { "text": "Ten points split by team hit rate. Bigger team, no free lunch.", "file": "assets/audio/GAME4-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-READY-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Snipers, to the line. Candy canes are not a contact sport.",
+   "generate": true,
+   "files": [
+    { "text": "Snipers, to the line. Candy canes are not a contact sport.", "file": "assets/audio/GAME4-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-LIVE-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "{nickname}, your three canes. Make them count.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME4-RESULT-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "In! It stays! Hit for {nickname}!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME4-RESULT-02",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Out. The bucket remains unmoved.",
+   "generate": true,
+   "files": [
+    { "text": "Out. The bucket remains unmoved.", "file": "assets/audio/GAME4-RESULT-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-RESULT-03",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Fault! Foot over the line. One retry, {nickname}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME4-RESULT-04",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Three for three! {nickname} is a menace with a candy cane.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME4-RESULT-05",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Zero. Bold strategy. The bucket sends its regards.",
+   "generate": true,
+   "files": [
+    { "text": "Zero. Bold strategy. The bucket sends its regards.", "file": "assets/audio/GAME4-RESULT-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-END-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Sniping complete. Let's count what stayed in.",
+   "generate": true,
+   "files": [
+    { "text": "Sniping complete. Let's count what stayed in.", "file": "assets/audio/GAME4-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME4-END-02",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "By hit rate: Team Santa {santa_game_points_words}, Team Grinch {grinch_game_points_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "GAME4-END-03",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Nobody hit a thing. Five points each. Santa is stunned.",
+   "generate": true,
+   "files": [
+    { "text": "Nobody hit a thing. Five points each. Santa is stunned.", "file": "assets/audio/GAME4-END-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SNIPE-AGAIN-01",
+   "section": "7. Game 3: Candy Cane Sniper (10 points split by team hit rate)",
+   "status": "unchanged",
+   "text": "Foot over the line again, {nickname}. That one is a miss.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME5-TITLE-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "re-record",
+   "previous_text": "Game five. Team Tic Tac Toe.",
+   "text": "Game four. Team Tic Tac Toe.",
+   "generate": true,
+   "files": [
+    { "text": "Game four. Team Tic Tac Toe.", "file": "assets/audio/GAME5-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME5-SETUP-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "A real grid, taped on the floor. Three by three. Team Santa plays X. Team Grinch plays O.",
+   "generate": true,
+   "files": [
+    { "text": "A real grid, taped on the floor. Three by three. Team Santa plays X. Team Grinch plays O.", "file": "assets/audio/GAME5-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-POS-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Each team lines up at the table. One cup, standing on the edge.",
+   "generate": true,
+   "files": [
+    { "text": "Each team lines up at the table. One cup, standing on the edge.", "file": "assets/audio/GAME5-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RULES-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "On your turn, flip the cup. One try. It has to land upside down.",
+   "generate": true,
+   "files": [
+    { "text": "On your turn, flip the cup. One try. It has to land upside down.", "file": "assets/audio/GAME5-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RULES-02",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Land it, and you carry your team's mark to the grid and set it down.",
+   "generate": true,
+   "files": [
+    { "text": "Land it, and you carry your team's mark to the grid and set it down.", "file": "assets/audio/GAME5-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RULES-03",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Miss, and you place nothing. Either way the turn passes, and your next teammate steps up.",
+   "generate": true,
+   "files": [
+    { "text": "Miss, and you place nothing. Either way the turn passes, and your next teammate steps up.", "file": "assets/audio/GAME5-RULES-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RULES-04",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Three in a row wins the game. A full grid with no line is a draw.",
+   "generate": true,
+   "files": [
+    { "text": "Three in a row wins the game. A full grid with no line is a draw.", "file": "assets/audio/GAME5-RULES-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-SCORE-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "The winning team takes seven points. The other team takes three. A draw is five each. Ten total.",
+   "generate": true,
+   "files": [
+    { "text": "The winning team takes seven points. The other team takes three. A draw is five each. Ten total.", "file": "assets/audio/GAME5-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-READY-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Cups on the edge. Markers in hand. Strategy optional.",
+   "generate": true,
+   "files": [
+    { "text": "Cups on the edge. Markers in hand. Strategy optional.", "file": "assets/audio/GAME5-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-TTT-HOST-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Teams, play. Host, when it is over, tap the winner.",
+   "generate": true,
+   "files": [
+    { "text": "Teams, play. Host, when it is over, tap the winner.", "file": "assets/audio/APP-TTT-HOST-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RESULT-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Three in a row! Team {team} takes the board!",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Three in a row! Team Santa takes the board!", "file": "assets/audio/GAME5-RESULT-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Three in a row! Team Grinch takes the board!", "file": "assets/audio/GAME5-RESULT-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-RESULT-02",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "No line. That board is a draw.",
+   "generate": true,
+   "files": [
+    { "text": "No line. That board is a draw.", "file": "assets/audio/GAME5-RESULT-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-END-01",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "That's Team Tic Tac Toe. Three in a row has never been this stressful.",
+   "generate": true,
+   "files": [
+    { "text": "That's Team Tic Tac Toe. Three in a row has never been this stressful.", "file": "assets/audio/GAME5-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-END-02",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "Team {team} wins it. Seven points.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Team Santa wins it. Seven points.", "file": "assets/audio/GAME5-END-02__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Team Grinch wins it. Seven points.", "file": "assets/audio/GAME5-END-02__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME5-END-03",
+   "section": "8. Game 4: Team Tic Tac Toe (a real board in the room; the host taps the winner: 7 and 3, or a draw 5 each)",
+   "status": "unchanged",
+   "text": "A draw. Five points each.",
+   "generate": true,
+   "files": [
+    { "text": "A draw. Five points each.", "file": "assets/audio/GAME5-END-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-TITLE-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "re-record",
+   "previous_text": "Game six. Ball Roll.",
+   "text": "Game five. Ball Roll.",
+   "generate": true,
+   "files": [
+    { "text": "Game five. Ball Roll.", "file": "assets/audio/GAME6-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME6-SETUP-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "One table. Three zones taped at the far end. One point, two points, and at the very edge, three.",
+   "generate": true,
+   "files": [
+    { "text": "One table. Three zones taped at the far end. One point, two points, and at the very edge, three.", "file": "assets/audio/GAME6-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-POS-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Roller at the near end. One ball. One roll. Everyone gets a turn.",
+   "generate": true,
+   "files": [
+    { "text": "Roller at the near end. One ball. One roll. Everyone gets a turn.", "file": "assets/audio/GAME6-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RULES-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Roll the ball along the table. Where it stops is what you score.",
+   "generate": true,
+   "files": [
+    { "text": "Roll the ball along the table. Where it stops is what you score.", "file": "assets/audio/GAME6-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RULES-02",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Stop short of the tape, and it's zero. Roll off the table, and it's zero. Greed has a price.",
+   "generate": true,
+   "files": [
+    { "text": "Stop short of the tape, and it's zero. Roll off the table, and it's zero. Greed has a price.", "file": "assets/audio/GAME6-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-PEN-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "It's a roll, not a throw. The ball stays on the table from the moment you let go.",
+   "generate": true,
+   "files": [
+    { "text": "It's a roll, not a throw. The ball stays on the table from the moment you let go.", "file": "assets/audio/GAME6-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-SCORE-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Each team's average roll splits the ten points. A bigger team gets no bigger share.",
+   "generate": true,
+   "files": [
+    { "text": "Each team's average roll splits the ten points. A bigger team gets no bigger share.", "file": "assets/audio/GAME6-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-READY-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Soft hands. Steady nerves. Nobody sneeze.",
+   "generate": true,
+   "files": [
+    { "text": "Soft hands. Steady nerves. Nobody sneeze.", "file": "assets/audio/GAME6-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-LIVE-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "{nickname}, you're up. One roll.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-PONG-HOST-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Host, tap the zone where the ball stopped.",
+   "generate": true,
+   "files": [
+    { "text": "Host, tap the zone where the ball stopped.", "file": "assets/audio/APP-PONG-HOST-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RESULT-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Three points! Right on the edge. Outrageous.",
+   "generate": true,
+   "files": [
+    { "text": "Three points! Right on the edge. Outrageous.", "file": "assets/audio/GAME6-RESULT-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RESULT-02",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Two points. Very tidy.",
+   "generate": true,
+   "files": [
+    { "text": "Two points. Very tidy.", "file": "assets/audio/GAME6-RESULT-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RESULT-03",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "One point. It counts.",
+   "generate": true,
+   "files": [
+    { "text": "One point. It counts.", "file": "assets/audio/GAME6-RESULT-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-RESULT-04",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Zero. The table giveth, and the table taketh away.",
+   "generate": true,
+   "files": [
+    { "text": "Zero. The table giveth, and the table taketh away.", "file": "assets/audio/GAME6-RESULT-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-END-01",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "That's Ball Roll. Physics remains undefeated.",
+   "generate": true,
+   "files": [
+    { "text": "That's Ball Roll. Physics remains undefeated.", "file": "assets/audio/GAME6-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME6-END-02",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Team Santa averages {santa_average_words} a roll. Team Grinch, {grinch_average_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "GAME6-END-03",
+   "section": "9. Game 5: Ball Roll (a real table; the host taps each roll; 10 points split by each team's average roll)",
+   "status": "unchanged",
+   "text": "Nobody scored a single point. Five each, and we never speak of this again.",
+   "generate": true,
+   "files": [
+    { "text": "Nobody scored a single point. Five each, and we never speak of this again.", "file": "assets/audio/GAME6-END-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-TITLE-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "re-record",
+   "previous_text": "Game seven. Chopstick Cup.",
+   "text": "Game six. Chopstick Cup.",
+   "generate": true,
+   "files": [
+    { "text": "Game six. Chopstick Cup.", "file": "assets/audio/GAME7-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME7-SETUP-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Two cups. One pile of small items in the middle. Host's choice. Marshmallows are traditional.",
+   "generate": true,
+   "files": [
+    { "text": "Two cups. One pile of small items in the middle. Host's choice. Marshmallows are traditional.", "file": "assets/audio/GAME7-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-POS-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "One player from each team at the table. One pair of chopsticks each. No fingers. No thumbs.",
+   "generate": true,
+   "files": [
+    { "text": "One player from each team at the table. One pair of chopsticks each. No fingers. No thumbs.", "file": "assets/audio/GAME7-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-RULES-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "You have fifteen seconds. Pick items up with your chopsticks and drop them into your team's cup.",
+   "generate": true,
+   "files": [
+    { "text": "You have fifteen seconds. Pick items up with your chopsticks and drop them into your team's cup.", "file": "assets/audio/GAME7-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-RULES-02",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "When time is called, chopsticks down. The host counts your cup, and the next teammate steps in. Everyone gets one turn.",
+   "generate": true,
+   "files": [
+    { "text": "When time is called, chopsticks down. The host counts your cup, and the next teammate steps in. Everyone gets one turn.", "file": "assets/audio/GAME7-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-PEN-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Chopsticks only. Drop it on the way, and it stays dropped. Only what is in the cup counts.",
+   "generate": true,
+   "files": [
+    { "text": "Chopsticks only. Drop it on the way, and it stays dropped. Only what is in the cup counts.", "file": "assets/audio/GAME7-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-SCORE-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Every count goes on your team's tally. Items per player split the ten points, so a bigger team gets no bigger share.",
+   "generate": true,
+   "files": [
+    { "text": "Every count goes on your team's tally. Items per player split the ten points, so a bigger team gets no bigger share.", "file": "assets/audio/GAME7-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-READY-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Chopsticks up. Dignity off.",
+   "generate": true,
+   "files": [
+    { "text": "Chopsticks up. Dignity off.", "file": "assets/audio/GAME7-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-LIVE-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Leg {leg_words}. {player_a} for Team Santa. {player_b} for Team Grinch. Chopsticks ready.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME7-LIVE-02",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Leg {leg_words}. {nickname} goes alone for Team {team}. Chopsticks ready.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME7-LIVE-03",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Fifteen seconds. Go!",
+   "generate": true,
+   "files": [
+    { "text": "Fifteen seconds. Go!", "file": "assets/audio/GAME7-LIVE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-LIVE-04",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Five seconds!",
+   "generate": true,
+   "files": [
+    { "text": "Five seconds!", "file": "assets/audio/GAME7-LIVE-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-RESULT-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Time! Chopsticks down. Step away from the cup.",
+   "generate": true,
+   "files": [
+    { "text": "Time! Chopsticks down. Step away from the cup.", "file": "assets/audio/GAME7-RESULT-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-LIVE-05",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "That's everyone. Here comes the tally.",
+   "generate": true,
+   "files": [
+    { "text": "That's everyone. Here comes the tally.", "file": "assets/audio/GAME7-LIVE-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-HANDS-COUNT-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Host, count them out loud, then lock it in.",
+   "generate": true,
+   "files": [
+    { "text": "Host, count them out loud, then lock it in.", "file": "assets/audio/APP-HANDS-COUNT-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-HANDS-BAD-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "That count does not add up. Whole numbers only, host.",
+   "generate": true,
+   "files": [
+    { "text": "That count does not add up. Whole numbers only, host.", "file": "assets/audio/APP-HANDS-BAD-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-RESULT-03",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "{player_a}, {santa_count_words}. {player_b}, {grinch_count_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME7-RESULT-04",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "{nickname}, {count_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME7-RESULT-02",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Team Santa, {santa_count_words} in all. Team Grinch, {grinch_count_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "GAME7-END-01",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "That's Chopstick Cup. Fine motor skills: deeply underrated.",
+   "generate": true,
+   "files": [
+    { "text": "That's Chopstick Cup. Fine motor skills: deeply underrated.", "file": "assets/audio/GAME7-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME7-END-02",
+   "section": "10. Game 6: Chopstick Cup (a real relay; the app keeps the 15-second clock and the tally; 10 points split by items per player)",
+   "status": "unchanged",
+   "text": "Nothing in either cup. Remarkable. Five points each.",
+   "generate": true,
+   "files": [
+    { "text": "Nothing in either cup. Remarkable. Five points each.", "file": "assets/audio/GAME7-END-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-TITLE-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "re-record",
+   "previous_text": "Game eight. Wrap a Teammate.",
+   "text": "Game seven. Wrap a Teammate.",
+   "generate": true,
+   "files": [
+    { "text": "Game seven. Wrap a Teammate.", "file": "assets/audio/GAME8-TITLE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "GAME8-SETUP-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Each team gets wrapping paper and tape. And one teammate brave enough to become a gift.",
+   "generate": true,
+   "files": [
+    { "text": "Each team gets wrapping paper and tape. And one teammate brave enough to become a gift.", "file": "assets/audio/GAME8-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-POS-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Choose who gets wrapped. They stand still. Everyone else on the team wraps.",
+   "generate": true,
+   "files": [
+    { "text": "Choose who gets wrapped. They stand still. Everyone else on the team wraps.", "file": "assets/audio/GAME8-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-RULES-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "You have two minutes. The whole team wraps at once. Neat, festive, and covered from the shoulders down.",
+   "generate": true,
+   "files": [
+    { "text": "You have two minutes. The whole team wraps at once. Neat, festive, and covered from the shoulders down.", "file": "assets/audio/GAME8-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-SAFE-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Safety first. The face, the mouth, the nose and the neck stay uncovered. Always.",
+   "generate": true,
+   "files": [
+    { "text": "Safety first. The face, the mouth, the nose and the neck stay uncovered. Always.", "file": "assets/audio/GAME8-SAFE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-SAFE-02",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Tape goes on paper only. Never on skin. Never on hair. Nothing tight. If your gift says stop, you stop.",
+   "generate": true,
+   "files": [
+    { "text": "Tape goes on paper only. Never on skin. Never on hair. Nothing tight. If your gift says stop, you stop.", "file": "assets/audio/GAME8-SAFE-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-RULES-02",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "When time is up, hands off. The host judges the best wrapped teammate. Bows count. Rips do not.",
+   "generate": true,
+   "files": [
+    { "text": "When time is up, hands off. The host judges the best wrapped teammate. Bows count. Rips do not.", "file": "assets/audio/GAME8-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-SCORE-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "The winning team takes seven points. The other takes three. Too close to call is five each.",
+   "generate": true,
+   "files": [
+    { "text": "The winning team takes seven points. The other takes three. Too close to call is five each.", "file": "assets/audio/GAME8-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-READY-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Wrappers, ready. Gifts, deep breath. You agreed to this.",
+   "generate": true,
+   "files": [
+    { "text": "Wrappers, ready. Gifts, deep breath. You agreed to this.", "file": "assets/audio/GAME8-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Host, tap the teammate each team is wrapping.",
+   "generate": true,
+   "files": [
+    { "text": "Host, tap the teammate each team is wrapping.", "file": "assets/audio/GAME8-LIVE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-02",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Team {team} will wrap {nickname}. Brave. Possibly foolish.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-WRAP-NEED-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Each team needs a gift. Host, tap the teammate being wrapped.",
+   "generate": true,
+   "files": [
+    { "text": "Each team needs a gift. Host, tap the teammate being wrapped.", "file": "assets/audio/APP-WRAP-NEED-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-03",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Two minutes on the clock. Faces clear. Tape on paper only. Wrap!",
+   "generate": true,
+   "files": [
+    { "text": "Two minutes on the clock. Faces clear. Tape on paper only. Wrap!", "file": "assets/audio/GAME8-LIVE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-04",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "One minute left.",
+   "generate": true,
+   "files": [
+    { "text": "One minute left.", "file": "assets/audio/GAME8-LIVE-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-05",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Ten seconds!",
+   "generate": true,
+   "files": [
+    { "text": "Ten seconds!", "file": "assets/audio/GAME8-LIVE-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-RESULT-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Time! Hands off the gifts. Step back and admire what you have done.",
+   "generate": true,
+   "files": [
+    { "text": "Time! Hands off the gifts. Step back and admire what you have done.", "file": "assets/audio/GAME8-RESULT-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-LIVE-06",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Host, inspect the gifts. Then choose your winner.",
+   "generate": true,
+   "files": [
+    { "text": "Host, inspect the gifts. Then choose your winner.", "file": "assets/audio/GAME8-LIVE-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-RESULT-02",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "The better wrapping belongs to… Team {team}!",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "The better wrapping belongs to… Team Santa!", "file": "assets/audio/GAME8-RESULT-02__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "The better wrapping belongs to… Team Grinch!", "file": "assets/audio/GAME8-RESULT-02__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-RESULT-03",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "Too close to call. The host declares a tie.",
+   "generate": true,
+   "files": [
+    { "text": "Too close to call. The host declares a tie.", "file": "assets/audio/GAME8-RESULT-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME8-END-01",
+   "section": "11. Game 7: Wrap a Teammate (the app keeps the two-minute clock; host judges: winner 7, other team 3, tie 5 each)",
+   "status": "unchanged",
+   "text": "That's Wrap a Teammate. Please unwrap your friends. Gently.",
+   "generate": true,
+   "files": [
+    { "text": "That's Wrap a Teammate. Please unwrap your friends. Gently.", "file": "assets/audio/GAME8-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-TITLE-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Final game. Grab the Mic.",
+   "generate": true,
+   "files": [
+    { "text": "Final game. Grab the Mic.", "file": "assets/audio/GAME9-TITLE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-SETUP-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "One microphone. Center stage. Twenty words waiting in the dark. Maximum drama.",
+   "generate": true,
+   "files": [
+    { "text": "One microphone. Center stage. Twenty words waiting in the dark. Maximum drama.", "file": "assets/audio/GAME9-SETUP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-POS-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "No racing for it. The North Pole picks the singer. When your name is called, the mic is yours.",
+   "generate": true,
+   "files": [
+    { "text": "No racing for it. The North Pole picks the singer. When your name is called, the mic is yours.", "file": "assets/audio/GAME9-POS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RULES-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "A word appears. It is only your spark. You get ten seconds to think of a song.",
+   "generate": true,
+   "files": [
+    { "text": "A word appears. It is only your spark. You get ten seconds to think of a song.", "file": "assets/audio/GAME9-RULES-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RULES-02",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Then sing three words of a real song. Any song. Three words in a row. No humming your way out.",
+   "generate": true,
+   "files": [
+    { "text": "Then sing three words of a real song. Any song. Three words in a row. No humming your way out.", "file": "assets/audio/GAME9-RULES-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RULES-03",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "No song repeats tonight. Your shower playlist has limits.",
+   "generate": true,
+   "files": [
+    { "text": "No song repeats tonight. Your shower playlist has limits.", "file": "assets/audio/GAME9-RULES-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-PEN-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "No song, a repeated song, or silence, and the other team gets one steal. Five seconds. Anyone may sing.",
+   "generate": true,
+   "files": [
+    { "text": "No song, a repeated song, or silence, and the other team gets one steal. Five seconds. Anyone may sing.", "file": "assets/audio/GAME9-PEN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RULES-04",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Both teams get the same number of turns, and everyone sings at least once.",
+   "generate": true,
+   "files": [
+    { "text": "Both teams get the same number of turns, and everyone sings at least once.", "file": "assets/audio/GAME9-RULES-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-SCORE-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Every song you land counts for your team. Songs landed split the ten points. Everything can still change.",
+   "generate": true,
+   "files": [
+    { "text": "Every song you land counts for your team. Songs landed split the ten points. Everything can still change.", "file": "assets/audio/GAME9-SCORE-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-READY-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Voices warmed? Friendships warmed? Here we go.",
+   "generate": true,
+   "files": [
+    { "text": "Voices warmed? Friendships warmed? Here we go.", "file": "assets/audio/GAME9-READY-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-LIVE-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "{nickname}, the mic is yours. Singing for Team {team}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "GAME9-LIVE-02",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Your word is on the screen. Ten seconds to think.",
+   "generate": true,
+   "files": [
+    { "text": "Your word is on the screen. Ten seconds to think.", "file": "assets/audio/GAME9-LIVE-02.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-LIVE-04",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Time. Three words. Sing!",
+   "generate": true,
+   "files": [
+    { "text": "Time. Three words. Sing!", "file": "assets/audio/GAME9-LIVE-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-LIVE-03",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Last word of the night. Make it count.",
+   "generate": true,
+   "files": [
+    { "text": "Last word of the night. Make it count.", "file": "assets/audio/GAME9-LIVE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RESULT-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "That's correct! That one counts for Team {team}!",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "That's correct! That one counts for Team Santa!", "file": "assets/audio/GAME9-RESULT-01__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "That's correct! That one counts for Team Grinch!", "file": "assets/audio/GAME9-RESULT-01__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RESULT-02",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "No! Team {other_team}, steal chance. Five seconds. Anyone may sing.",
+   "generate": true,
+   "files": [
+    { "values": { "other_team": "Grinch" }, "text": "No! Team Grinch, steal chance. Five seconds. Anyone may sing.", "file": "assets/audio/GAME9-RESULT-02__grinch.mp3", "have": true },
+    { "values": { "other_team": "Santa" }, "text": "No! Team Santa, steal chance. Five seconds. Anyone may sing.", "file": "assets/audio/GAME9-RESULT-02__santa.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RESULT-03",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Too slow! Team {other_team}, steal chance. Five seconds. Anyone may sing.",
+   "generate": true,
+   "files": [
+    { "values": { "other_team": "Grinch" }, "text": "Too slow! Team Grinch, steal chance. Five seconds. Anyone may sing.", "file": "assets/audio/GAME9-RESULT-03__grinch.mp3", "have": true },
+    { "values": { "other_team": "Santa" }, "text": "Too slow! Team Santa, steal chance. Five seconds. Anyone may sing.", "file": "assets/audio/GAME9-RESULT-03__santa.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RESULT-04",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Stolen! That one counts for Team {team}. Betrayal, but make it musical.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Stolen! That one counts for Team Santa. Betrayal, but make it musical.", "file": "assets/audio/GAME9-RESULT-04__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Stolen! That one counts for Team Grinch. Betrayal, but make it musical.", "file": "assets/audio/GAME9-RESULT-04__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-RESULT-05",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "No steal. Nobody scores. Silence wins this one.",
+   "generate": true,
+   "files": [
+    { "text": "No steal. Nobody scores. Silence wins this one.", "file": "assets/audio/GAME9-RESULT-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-MIC-THIEF-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Who stole it? Host, tap the singer.",
+   "generate": true,
+   "files": [
+    { "text": "Who stole it? Host, tap the singer.", "file": "assets/audio/APP-MIC-THIEF-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-END-01",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "That's Grab the Mic. Voices cracked. Legends made.",
+   "generate": true,
+   "files": [
+    { "text": "That's Grab the Mic. Voices cracked. Legends made.", "file": "assets/audio/GAME9-END-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "GAME9-END-02",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Team Santa landed {santa_count_words}. Team Grinch landed {grinch_count_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "GAME9-END-03",
+   "section": "12. Game 8: Grab the Mic (finale game; ten seconds to think, three words of a song; 10 points split by songs landed)",
+   "status": "unchanged",
+   "text": "Not one song landed. Five points each. Silence wins.",
+   "generate": true,
+   "files": [
+    { "text": "Not one song landed. Five points each. Silence wins.", "file": "assets/audio/GAME9-END-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "re-record",
+   "previous_text": "Contestants. Nine games are done. The leaderboard has spoken.",
+   "text": "Contestants. Eight games are done. The leaderboard has spoken.",
+   "generate": true,
+   "files": [
+    { "text": "Contestants. Eight games are done. The leaderboard has spoken.", "file": "assets/audio/FINALE-01.mp3", "have": false }
+   ]
+  },
+  {
+   "id": "APP-END-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "The host has called time. {games_played} played. The leaderboard has spoken.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "FINALE-02",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Final score. Team Santa, {santa_points_words}. Team Grinch, {grinch_points_words}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "FINALE-03",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "We are tied. Of course we are. One sudden-death word decides the North Pole Games.",
+   "generate": true,
+   "files": [
+    { "text": "We are tied. Of course we are. One sudden-death word decides the North Pole Games.", "file": "assets/audio/FINALE-03.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-04",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Each team, nominate one singer. First clean grab, correct line, wins it all. Wrong or late loses on the spot.",
+   "generate": true,
+   "files": [
+    { "text": "Each team, nominate one singer. First clean grab, correct line, wins it all. Wrong or late loses on the spot.", "file": "assets/audio/FINALE-04.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SUDDEN-SENDS-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Team {team} sends {nickname}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "APP-SUDDEN-GO-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "The word is on the screen. Go!",
+   "generate": true,
+   "files": [
+    { "text": "The word is on the screen. Go!", "file": "assets/audio/APP-SUDDEN-GO-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SUDDEN-AGAIN-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Both hands, same time. A new word. Hands on knees.",
+   "generate": true,
+   "files": [
+    { "text": "Both hands, same time. A new word. Hands on knees.", "file": "assets/audio/APP-SUDDEN-AGAIN-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-05",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Champions of the North Pole Games… Team {winning_team}!",
+   "generate": true,
+   "files": [
+    { "values": { "winning_team": "Santa" }, "text": "Champions of the North Pole Games… Team Santa!", "file": "assets/audio/FINALE-05__santa.mp3", "have": true },
+    { "values": { "winning_team": "Grinch" }, "text": "Champions of the North Pole Games… Team Grinch!", "file": "assets/audio/FINALE-05__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-06",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Team {losing_team}, you fought, you swapped, you schemed. Santa respects it.",
+   "generate": true,
+   "files": [
+    { "values": { "losing_team": "Grinch" }, "text": "Team Grinch, you fought, you swapped, you schemed. Santa respects it.", "file": "assets/audio/FINALE-06__grinch.mp3", "have": true },
+    { "values": { "losing_team": "Santa" }, "text": "Team Santa, you fought, you swapped, you schemed. Santa respects it.", "file": "assets/audio/FINALE-06__santa.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-07",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "And now, Most Valuable Player. We kept the receipts all night.",
+   "generate": true,
+   "files": [
+    { "text": "And now, Most Valuable Player. We kept the receipts all night.", "file": "assets/audio/FINALE-07.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-08",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "MVP… {mvp_nickname}!",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a contestant's name.",
+   "files": []
+  },
+  {
+   "id": "FINALE-09",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "A shared MVP. Even the receipts couldn't split you two.",
+   "generate": true,
+   "files": [
+    { "text": "A shared MVP. Even the receipts couldn't split you two.", "file": "assets/audio/FINALE-09.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-FINALE-RECAP-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Tonight: {swap_words} changed sides, and {sell_words} sold. We kept the receipts.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "APP-FINALE-QUIET-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "No swaps, no sales. A suspiciously loyal evening.",
+   "generate": true,
+   "files": [
+    { "text": "No swaps, no sales. A suspiciously loyal evening.", "file": "assets/audio/APP-FINALE-QUIET-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-FINALE-NOMVP-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "No MVP tonight. Nobody earned a single receipt. Remarkable.",
+   "generate": true,
+   "files": [
+    { "text": "No MVP tonight. Nobody earned a single receipt. Remarkable.", "file": "assets/audio/APP-FINALE-NOMVP-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-FINALE-PHOTO-01",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Photo moment. Winners, hold that pose. Everyone else, look happy for them.",
+   "generate": true,
+   "files": [
+    { "text": "Photo moment. Winners, hold that pose. Everyone else, look happy for them.", "file": "assets/audio/APP-FINALE-PHOTO-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-10",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Laughter. Fun. And yes… betrayal. Exactly as promised.",
+   "generate": true,
+   "files": [
+    { "text": "Laughter. Fun. And yes… betrayal. Exactly as promised.", "file": "assets/audio/FINALE-10.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-11",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Thank you for playing the North Pole Games. Same time next Christmas? Bring your grudges.",
+   "generate": true,
+   "files": [
+    { "text": "Thank you for playing the North Pole Games. Same time next Christmas? Bring your grudges.", "file": "assets/audio/FINALE-11.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "FINALE-12",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Play again with the same teams, reshuffle the delegation, or start over. Host, choose our fate.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "FINALE-13",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Reshuffle! New teams, new betrayals. The scanner awaits.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "FINALE-14",
+   "section": "13. Finale: Sudden Death, Winner, MVP, Close",
+   "status": "unchanged",
+   "text": "Start over. New contestants, clean slate, same questionable loyalties.",
+   "generate": true,
+   "files": [
+    { "text": "Start over. New contestants, clean slate, same questionable loyalties.", "file": "assets/audio/FINALE-14.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-01",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Freeze! Everyone hold. The host will rule, and the host is always right. Allegedly.",
+   "generate": true,
+   "files": [
+    { "text": "Freeze! Everyone hold. The host will rule, and the host is always right. Allegedly.", "file": "assets/audio/SYS-01.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-02",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Ruling: replay it. No points, no grudges. Well, minimal grudges.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SYS-03",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Ruling: the point stands. Moving on, contestants.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SYS-04",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "We pause. Hydrate. Plot quietly. The leaderboard will wait.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SYS-05",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "We're back. Where were we? Ah yes. Betrayal.",
+   "generate": true,
+   "files": [
+    { "text": "We're back. Where were we? Ah yes. Betrayal.", "file": "assets/audio/SYS-05.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-06",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "We're back, exactly where we left off. Nobody move, nobody gained a point in the dark.",
+   "generate": true,
+   "files": [
+    { "text": "We're back, exactly where we left off. Nobody move, nobody gained a point in the dark.", "file": "assets/audio/SYS-06.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-07",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "A late contestant joins the Games! {nickname}, welcome. Your team awaits.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SYS-08",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "{nickname} steps out. Your points and your legend remain.",
+   "generate": false,
+   "reason": "No screen speaks this line today.",
+   "files": []
+  },
+  {
+   "id": "SYS-09",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Undo! That point never happened. History is written by the host.",
+   "generate": true,
+   "files": [
+    { "text": "Undo! That point never happened. History is written by the host.", "file": "assets/audio/SYS-09.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-10",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Skipping ahead. You all look very trustworthy.",
+   "generate": true,
+   "files": [
+    { "text": "Skipping ahead. You all look very trustworthy.", "file": "assets/audio/SYS-10.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-11",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Once more, for the contestants in the back.",
+   "generate": true,
+   "files": [
+    { "text": "Once more, for the contestants in the back.", "file": "assets/audio/SYS-11.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "SYS-12",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Team {team} cannot be caught. The trophy is decided. Now we play for MVP, pride, and chaos.",
+   "generate": true,
+   "files": [
+    { "values": { "team": "Santa" }, "text": "Team Santa cannot be caught. The trophy is decided. Now we play for MVP, pride, and chaos.", "file": "assets/audio/SYS-12__santa.mp3", "have": true },
+    { "values": { "team": "Grinch" }, "text": "Team Grinch cannot be caught. The trophy is decided. Now we play for MVP, pride, and chaos.", "file": "assets/audio/SYS-12__grinch.mp3", "have": true }
+   ]
+  },
+  {
+   "id": "APP-SCORE-ADD-01",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Host correction. {points_words} to Team {team}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "APP-SCORE-TAKE-01",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Host correction. {points_words} off Team {team}.",
+   "generate": false,
+   "reason": "Spoken by the device voice: carries a number that changes with the night.",
+   "files": []
+  },
+  {
+   "id": "APP-UNDO-01",
+   "section": "14. System: Freeze, Pause, Undo, Corrections, Recovery",
+   "status": "unchanged",
+   "text": "Undone. Like it never happened.",
+   "generate": true,
+   "files": [
+    { "text": "Undone. Like it never happened.", "file": "assets/audio/APP-UNDO-01.mp3", "have": true }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "id": "GAME1-TITLE-01"
+  },
+  {
+   "id": "GAME1-SETUP-01"
+  },
+  {
+   "id": "GAME1-POS-01"
+  },
+  {
+   "id": "GAME1-RULES-01"
+  },
+  {
+   "id": "GAME1-RULES-02"
+  },
+  {
+   "id": "GAME1-RULES-03"
+  },
+  {
+   "id": "GAME1-RULES-04"
+  },
+  {
+   "id": "GAME1-SCORE-01"
+  },
+  {
+   "id": "GAME1-READY-01"
+  },
+  {
+   "id": "GAME1-COUNT-01"
+  },
+  {
+   "id": "GAME1-HEAT-01"
+  },
+  {
+   "id": "GAME1-HEAT-02"
+  },
+  {
+   "id": "APP-SANTA-HOST-01"
+  },
+  {
+   "id": "GAME1-LIVE-01"
+  },
+  {
+   "id": "GAME1-LIVE-02"
+  },
+  {
+   "id": "GAME1-LIVE-03"
+  },
+  {
+   "id": "GAME1-LIVE-04"
+  },
+  {
+   "id": "APP-SANTA-SAYS-01"
+  },
+  {
+   "id": "APP-SANTA-TRAP-01"
+  },
+  {
+   "id": "GAME1-OUT-01"
+  },
+  {
+   "id": "GAME1-HEAT-03"
+  },
+  {
+   "id": "GAME1-FINAL-01"
+  },
+  {
+   "id": "GAME1-FINAL-02"
+  },
+  {
+   "id": "APP-SANTA-PAUSE-01"
+  },
+  {
+   "id": "GAME1-END-01"
+  },
+  {
+   "id": "GAME1-END-02"
+  },
+  {
+   "id": "GAME5-RULES-05"
+  },
+  {
+   "id": "GAME5-LIVE-02"
+  },
+  {
+   "id": "GAME5-LIVE-01"
+  },
+  {
+   "id": "GAME5-LIVE-03"
+  },
+  {
+   "id": "GAME5-RESULT-03"
+  },
+  {
+   "id": "GAME5-LIVE-04"
+  },
+  {
+   "id": "GAME1-GRAB-01"
+  },
+  {
+   "id": "GAME1-GRAB-02"
+  },
+  {
+   "id": "APP-SANTA-GRAB-01"
+  }
+ ]
+}
